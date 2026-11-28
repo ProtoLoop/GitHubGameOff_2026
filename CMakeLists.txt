@@ -220,7 +220,13 @@ target_compile_options(gameoff2026 PRIVATE
 set_source_files_properties(src/stb_image.cpp PROPERTIES SKIP_LINTING ON)
 
 if(EMSCRIPTEN)
-    set_target_properties(gameoff2026 PROPERTIES OUTPUT_NAME index SUFFIX ".html")
+    set(GAMEOFF_WEB_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/projects/GraveyardShift")
+    set_target_properties(gameoff2026 PROPERTIES
+        OUTPUT_NAME index
+        SUFFIX ".html"
+        RUNTIME_OUTPUT_DIRECTORY_DEBUG "${GAMEOFF_WEB_OUTPUT}"
+        RUNTIME_OUTPUT_DIRECTORY_RELEASE "${GAMEOFF_WEB_OUTPUT}"
+    )
     set(GAMEOFF_WEB_SHELL "${CMAKE_CURRENT_SOURCE_DIR}/web/index.html")
     set_property(TARGET gameoff2026 APPEND PROPERTY LINK_DEPENDS "${GAMEOFF_WEB_SHELL}")
     target_link_options(gameoff2026 PRIVATE
@@ -235,4 +241,29 @@ if(EMSCRIPTEN)
     target_compile_definitions(gameoff2026 PRIVATE
         EMSCRIPTEN_HAS_UNBOUND_TYPE_NAMES=0
     )
-  endif()
+
+    set(GAMEOFF_PAGES_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/dist/graveyardshift")
+    add_custom_target(stage-pages
+        COMMAND "${CMAKE_COMMAND}" -E echo
+            "$<IF:$<CONFIG:Release>,Staging GitHub Pages files,stage-pages requires the Release configuration>"
+        # Non-Release runs `cmake -E false`, whose exit code 1 stops the target before copying.
+        COMMAND "${CMAKE_COMMAND}" -E "$<IF:$<CONFIG:Release>,true,false>"
+        COMMAND "${CMAKE_COMMAND}" -E chdir "${GAMEOFF_WEB_OUTPUT}/assets"
+            "${CMAKE_COMMAND}" -E true
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${GAMEOFF_PAGES_OUTPUT}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${GAMEOFF_WEB_OUTPUT}/index.html"
+            "${GAMEOFF_WEB_OUTPUT}/index.js"
+            "${GAMEOFF_WEB_OUTPUT}/index.wasm"
+            "${GAMEOFF_WEB_OUTPUT}/level.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+            "${CMAKE_CURRENT_SOURCE_DIR}/ThirdPartyLicenses.txt"
+            "${GAMEOFF_PAGES_OUTPUT}"
+        COMMAND "${CMAKE_COMMAND}" -E rm -rf "${GAMEOFF_PAGES_OUTPUT}/assets"
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory
+            "${GAMEOFF_WEB_OUTPUT}/assets" "${GAMEOFF_PAGES_OUTPUT}/assets"
+        COMMAND "${CMAKE_COMMAND}" -E touch "${GAMEOFF_PAGES_OUTPUT}/.nojekyll"
+        DEPENDS gameoff2026
+        VERBATIM
+    )
+endif()

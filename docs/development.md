@@ -175,16 +175,17 @@ leading slashes from asset paths. Run from `projects/GraveyardShift` so level an
 asset paths resolve within that project. The native debugger uses this working
 directory automatically.
 
-Browser builds load assets over HTTP. The development server serves `/build/`
-from the repository root and all other paths from `projects/GraveyardShift`.
-Requests for `/level.json`, `/assets/`, and `/audio/` therefore resolve within
-the project directory. Both filesystem roots are relative to the server script,
-independent of the working directory used to start it.
+Browser builds load assets over HTTP. The development server serves only
+`projects/GraveyardShift` at `/`, including the generated web files, `level.json`,
+and `assets/` (including `assets/audio/`). The filesystem root is resolved
+relative to the server script, independent of the working directory used to
+start it.
 
-When deploying, publish the project's level and assets at their root-relative
-URLs on the same origin as the game, even if the HTML is hosted in a
-subdirectory. The build does not copy assets or package them into the
-WebAssembly filesystem.
+Browser fetches strip leading slashes from project paths and resolve them
+relative to the page's directory. When deploying, place `level.json` and
+`assets/` beside `index.html`, including when hosting in a subdirectory such as
+a GitHub Pages project site. The build does not copy assets or package them
+into the WebAssembly filesystem.
 
 Sprite sequence names must be unique within a level’s catalog. The C++ loader
 uses explicit `name` values, falling back to the texture filename without its
@@ -240,10 +241,18 @@ cmake --build build/web --config Release
 python3 HttpServer.py
 ```
 
-Open `http://localhost:8000/build/web/Debug/` or
-`http://localhost:8000/build/web/Release/`.
+Open `http://localhost:8000/`.
 Serve the generated files over HTTP rather than opening the HTML as a local
-file. Each configuration produces `index.html`, `index.js`, and `index.wasm`.
+file. Both configurations write `index.html`, `index.js`, and `index.wasm`
+directly into `projects/GraveyardShift`, beside `level.json` and `assets/`.
+Object files and other build intermediates stay in `build/web`. Assets are
+not copied during the build. The generated web files are ignored by Git.
+
+Debug and Release share these output filenames. Build the configuration you
+want to run before opening the page. Ninja Multi-Config relinks when switching
+configurations and reuses unchanged object files, so no clean rebuild is needed.
+Do not build both configurations concurrently into this shared directory.
+
 Keep these files together when hosting the game, and include
 `ThirdPartyLicenses.txt` with distributions.
 
@@ -264,6 +273,29 @@ When migrating an existing web build from a system Emscripten installation,
 remove the generated `build/web` directory once and configure again. Normal
 Debug/Release or native/web switching does not require deleting build directories.
 Do not share CMake build caches between machines or filesystem locations.
+
+### Stage a GitHub Pages deployment
+
+With the `gh-pages` worktree at `dist/graveyardshift`, run:
+
+```sh
+cmake --build build/web --config Release --target stage-pages
+```
+
+This web-only target builds the game first, then copies `index.html`, `index.js`,
+`index.wasm`, `level.json`, `LICENSE`, and `ThirdPartyLicenses.txt` into the
+deployment directory. It replaces the deployed `assets/` directory to remove
+obsolete assets and creates `.nojekyll` so Pages serves the files directly.
+The worktree's `.git` file is preserved. Review, commit, and push the deployment
+changes manually.
+
+Staging rejects non-Release configurations before copying files. Normal game
+builds do not run this target or copy assets.
+
+In VS Code, select Web and Release through **CMake: Select Variant**, then run
+**CMake: Configure** to discover the target. Use **CMake: Set Build Target** to
+select `stage-pages`, followed by **CMake: Build**. Select `gameoff2026` again
+when returning to normal development builds.
 
 ### Web compiler provisioning
 
@@ -422,15 +454,13 @@ terminal when you want to stop the server.
 
 Click the **Run and Debug** icon on the left sidebar, select **Game (Browser)**
 from the dropdown beside the green play button, and press **F5**. This launches
-Chrome with debugging attached, using CMake's currently selected Debug or Release
-configuration at `http://localhost:8000/build/web/Debug/index.html` or
-`http://localhost:8000/build/web/Release/index.html`.
-F5 does not build the game or start the server. Build again after code changes.
-The launch expects port 8000 and build output under `/build/`, matching the
-server routing above. `webRoot` remains set to the repository root for debugger
-source mapping. The browser URL uses
-`cmake.buildType` for the configuration. There are no pre-launch tasks or
-`tasks.json`. Native LLDB launch does not debug WebAssembly.
+Chrome with debugging attached at `http://localhost:8000/`, running the last
+configuration built into `projects/GraveyardShift`.
+F5 does not build the game or start the server. Build again after code changes
+or when switching between Debug and Release.
+The launch expects port 8000. `webRoot` remains set to the repository root for
+debugger source mapping. There are no pre-launch tasks or `tasks.json`.
+Native LLDB launch does not debug WebAssembly.
 
 For C++ browser breakpoints, select **Web Debug** and build. CMake's Debug flags
 pass `-g` during compilation and linking, preserving DWARF debug information in

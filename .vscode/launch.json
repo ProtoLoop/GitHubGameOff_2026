@@ -13,7 +13,7 @@
             "name": "Game (Browser)",
             "type": "chrome",
             "request": "launch",
-            "url": "http://localhost:8000/build/web/${command:cmake.buildType}/index.html",
+            "url": "http://localhost:8000/",
             "webRoot": "${workspaceFolder}"
         }
     ]

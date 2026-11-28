@@ -7,3 +7,7 @@ build
 out
 .vs
 .DS_Store
+/projects/GraveyardShift/index.html
+/projects/GraveyardShift/index.js
+/projects/GraveyardShift/index.wasm
+dist/

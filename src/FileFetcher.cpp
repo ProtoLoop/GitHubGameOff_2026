@@ -2,6 +2,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include "Shortcuts.h"
+
 #include <emscripten/fetch.h>
 #include <limits>
 #else
@@ -133,13 +134,24 @@ FileFetcher::~FileFetcher()
 Result<FetchRequestPtr>
 FileFetcher::Fetch(const FilePath& path)
 {
-    GG_INFO("Fetching: {}", path.c_str());
+    GG_INFO("Fetching: {}", path);
 
     GG_CHECKB(m_FreeList, "Fetch request pool max capacity reached: {}", m_RequestHeap.capacity());
 
     FileFetchRequest* request = m_FreeList;
 
     GG_ASSERT(request->m_Released, "Request has not been released");
+
+    // Strip leading slashes from the path
+
+    std::string_view normalizedPath = path;
+
+    while(!normalizedPath.empty() && normalizedPath.front() == '/')
+    {
+        normalizedPath.remove_prefix(1);
+    }
+
+    GG_TRYB(localPath, FilePath::Create(normalizedPath));
 
 #ifdef __EMSCRIPTEN__
     emscripten_fetch_attr_t attr;
@@ -150,25 +162,16 @@ FileFetcher::Fetch(const FilePath& path)
     attr.onerror = FileFetcher::onError;
     attr.userData = request;
 
-    request->m_Path = path;
-    request->m_Fetch = emscripten_fetch(&attr, path.c_str());
+    request->m_Path = localPath;
+    request->m_Fetch = emscripten_fetch(&attr, localPath.c_str());
     GG_CHECKB(request->m_Fetch, "Failed to initiate fetch");
 
     request->m_Status = FileFetchRequest::Status::Pending;
 
 #else
 
-    std::string_view sv = path;
-
-    while(!sv.empty() && sv.front() == '/')
-    {
-        sv.remove_prefix(1);
-    }
-
-    GG_TRYB(localPath, FilePath::Create(sv))
-
     const FilePtr file(std::fopen(localPath.c_str(), "rb"));
-    GG_CHECKB(file, "Failed to open file: {} - {}", localPath.c_str(), std::strerror(errno));
+    GG_CHECKB(file, "Failed to open file: {} - {}", localPath, std::strerror(errno));
 
     std::vector<std::byte> result;
     std::byte bytes[8192]; // NOLINT(readability-magic-numbers)
@@ -181,7 +184,7 @@ FileFetcher::Fetch(const FilePath& path)
 
         GG_CHECKB(!std::ferror(file.get()),
             "Failed to read file: {} - {}",
-            path.c_str(),
+            path,
             std::strerror(errno));
 
         result.append_range(buffer.first(count));
