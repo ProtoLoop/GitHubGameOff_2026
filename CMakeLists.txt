@@ -1,4 +1,24 @@
 cmake_minimum_required(VERSION 3.27)
+
+# This file has two jobs:
+# 1. Normal configuration (cmake -S ... -B ...) skips this block and continues
+#    below to define the build commands. It does not write version.txt yet.
+# 2. Web builds and deployment staging recursively run a second CMake command:
+#      cmake -DGAMEOFF_VERSION_OUTPUT=<path>/version.txt -P CMakeLists.txt
+#    -D supplies the output path. -P sets CMAKE_SCRIPT_MODE_FILE and runs this
+#    block, which writes a new eight-character random version and then returns.
+#    Returning prevents this second command from configuring the project again.
+# The HTML reads version.txt and adds its value to download URLs. A new version
+# means new URLs, so the browser does not reuse files cached under an old version.
+if(CMAKE_SCRIPT_MODE_FILE)
+    if(NOT DEFINED GAMEOFF_VERSION_OUTPUT)
+        message(FATAL_ERROR "GAMEOFF_VERSION_OUTPUT is required")
+    endif()
+    string(RANDOM LENGTH 8 ALPHABET 0123456789abcdef GAMEOFF_VERSION)
+    file(WRITE "${GAMEOFF_VERSION_OUTPUT}" "${GAMEOFF_VERSION}\n")
+    return()
+endif()
+
 project(gameoff2026 LANGUAGES C CXX)
 
 set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Build configurations" FORCE)
@@ -221,6 +241,18 @@ set_source_files_properties(src/stb_image.cpp PROPERTIES SKIP_LINTING ON)
 
 if(EMSCRIPTEN)
     set(GAMEOFF_WEB_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/projects/GraveyardShift")
+    # Record the command that writes the development version beside index.html.
+    # add_dependencies below makes it run before the game builds, for both Debug
+    # and Release. A custom target runs each time even if no compile or link is
+    # needed. Because this happens first, a failed build can also change the token.
+    # -P runs only the version-writing block at the top of this file.
+    add_custom_target(gameoff-web-version
+        COMMAND "${CMAKE_COMMAND}"
+            "-DGAMEOFF_VERSION_OUTPUT=${GAMEOFF_WEB_OUTPUT}/version.txt"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt"
+        VERBATIM
+    )
+    add_dependencies(gameoff2026 gameoff-web-version)
     set_target_properties(gameoff2026 PROPERTIES
         OUTPUT_NAME index
         SUFFIX ".html"
@@ -243,6 +275,9 @@ if(EMSCRIPTEN)
     )
 
     set(GAMEOFF_PAGES_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/../gh-pages")
+    # DEPENDS gameoff2026 builds the game before these commands run. Staging then
+    # copies the Release files and assets and writes a separate deployment version.
+    # It only prepares files: committing, pushing, and GitHub publishing come later.
     add_custom_target(stage-pages
         COMMAND "${CMAKE_COMMAND}" -E echo
             "$<IF:$<CONFIG:Release>,Staging GitHub Pages files,stage-pages requires the Release configuration>"
@@ -263,6 +298,13 @@ if(EMSCRIPTEN)
         COMMAND "${CMAKE_COMMAND}" -E copy_directory
             "${GAMEOFF_WEB_OUTPUT}/assets" "${GAMEOFF_PAGES_OUTPUT}/assets"
         COMMAND "${CMAKE_COMMAND}" -E touch "${GAMEOFF_PAGES_OUTPUT}/.nojekyll"
+        # After the copies succeed, call the same version-writing block again,
+        # this time writing into gh-pages rather than the development directory.
+        # Generate a new value instead of copying the development version so an
+        # asset-only deployment also gets new download URLs in the browser.
+        COMMAND "${CMAKE_COMMAND}"
+            "-DGAMEOFF_VERSION_OUTPUT=${GAMEOFF_PAGES_OUTPUT}/version.txt"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt"
         DEPENDS gameoff2026
         VERBATIM
     )

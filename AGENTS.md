@@ -119,6 +119,12 @@ When documentation changes are approved:
 - repair affected indexes and links within the approved scope.
 - When writing Markdown, do not use semicolons to punctuate list items.
 
+Decision entries must contain only the final choice, its rationale, and links
+to supporting documentation. Default to one or two short paragraphs. Exclude
+conversation history, troubleshooting, implementation walkthroughs, and
+operating instructions. Before saving, remove material that belongs in code
+comments or the development guide.
+
 Documentation synchronization does not expand approval. If an approved code
 change reveals that additional documentation must change, identify it and
 request expanded approval before editing it.

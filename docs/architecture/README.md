@@ -20,6 +20,12 @@ record concrete expectations for project code. Decisions record why we chose
 one direction over another. System descriptions explain how the parts fit
 together and distinguish current behavior from planned work.
 
+Deployment is covered by the decisions on
+[GitHub Pages and sibling worktrees](decisions.md#github-pages-deployment-and-sibling-worktrees)
+and [browser cache invalidation](decisions.md#browser-cache-invalidation).
+See the development guide for [worktree setup](../development.md#source-and-deployment-worktrees)
+and [staging and publication](../development.md#stage-a-github-pages-deployment).
+
 ## Writing style
 
 Write these documents for developers working in the code:

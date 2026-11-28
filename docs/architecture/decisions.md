@@ -1246,3 +1246,31 @@ This extends [Game-owned props and initial population](#game-owned-props-and-ini
 with deferred activation and follows [clear responsibility](principles.md#make-it-clear-who-is-responsible).
 See the [runtime boundary](../development.md#runtime-boundary) and
 [Game](../../src/Game.h).
+
+## GitHub Pages deployment and sibling worktrees
+
+Date: 2026-11-28. Status: Accepted.
+
+Source lives on `main`. GitHub Pages publishes Release files from `gh-pages`.
+Sibling worktrees keep both branches available without mixing generated files
+into source history. Relative worktree links support different host and
+container paths.
+
+`stage-pages` prepares the deployment files. Committing and pushing remain
+separate steps so changes can be reviewed before publication.
+
+See [worktree setup](../development.md#source-and-deployment-worktrees) and
+[staging and publication](../development.md#stage-a-github-pages-deployment).
+
+## Browser cache invalidation
+
+Date: 2026-11-28. Status: Accepted.
+
+Each web build and deployment generates `version.txt`. The HTML checks it
+before startup and adds the version to page and resource URLs, preventing
+reuse of files from an earlier build.
+
+Development and deployment use the same process. JavaScript handles
+versioning so C++ paths remain unchanged.
+
+See [browser cache behavior](../development.md#browser-cache-behavior).
