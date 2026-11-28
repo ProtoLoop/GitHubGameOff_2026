@@ -1,0 +1,56 @@
+{
+ "name": "shadow_hunter",
+ "cell": 144,
+ "pivot": [
+  72,
+  110
+ ],
+ "rows": [
+  "SW",
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W"
+ ],
+ "frame_ms": 83,
+ "clips": {
+  "hover": {
+   "frames": 8,
+   "loop": true,
+   "file": "shadow_hunter_hover.png"
+  }
+ },
+ "parts": {
+  "body": "body",
+  "legs": "cargo_pants",
+  "feet": "combat_boots",
+  "chest": "hunter_longcoat",
+  "hands": null,
+  "wrists": "rune_bands",
+  "neck": "dog_tags",
+  "face": null,
+  "hair": "short",
+  "offhand": null,
+  "weapon": null
+ },
+ "colours": {
+  "1": "#E2B48C",
+  "2": "#1E1A22",
+  "3": "#30303A",
+  "4": "#44444F",
+  "5": "#3A2E2A",
+  "6": "#9AA0A8",
+  "7": "#D8A93C",
+  "8": "#7B5733",
+  "9": "#1E1E24",
+  "10": "#8A5CFF",
+  "11": "#9FB2C6",
+  "13": "#D9CFB4",
+  "14": "#6E5238",
+  "18": "#D8C8F8",
+  "20": "#5A7A98"
+ }
+}

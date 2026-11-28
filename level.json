@@ -1,0 +1,945 @@
+{
+  "format": "mosaic",
+  "version": 30,
+  "gridSize": 64,
+  "tileSheets": [
+    "/assets/tiles/coast_sand_rocks_02_diff_1k.png",
+    "/assets/tiles/forest_ground_06_diff_1k.png",
+    "/assets/tiles/rock_face_04_diff_1k.png"
+  ],
+  "maskSheets": [
+    "/assets/masks/alpha-set-a.png",
+    "/assets/masks/alpha-set-b.png",
+    "/assets/masks/alpha-set-c.png",
+    "/assets/masks/alpha-set-d.png"
+  ],
+  "maskMode": "random",
+  "sequences": [
+    {
+      "name": "Cemetery_Ancient_Tree_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_001.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_002.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_003.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_004.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Bell_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_001.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Bell_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_002.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Bell_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_003.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Bell_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_001.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_002.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_003.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_001.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_002.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_003.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_001.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_002.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_003.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0,"y":0,"w":1,"h":1}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_001",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_001.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_002",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_002.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_003",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_003.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_004",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_N",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":720,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_NE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":576,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_E",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":432,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_SE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":288,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_S",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":144,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_SW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":0,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_W",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":1008,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Run_NW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_run/warrior_run.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":864,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_N",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":720,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_NE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":576,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_E",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":432,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_SE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":288,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_S",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":144,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_SW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":0,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_W",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":1008,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "Caretaker_Idle_NW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/caretaker_idle/warrior_idle.png",
+      "pivot": {"x":0.5,"y":0.8},
+      "srcRect": {"x":0,"y":864,"w":1728,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.27,"w":0.25,"h":0.57}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_N",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":720,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_NE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":576,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_E",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":432,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_SE",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":288,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_S",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":144,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_SW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":0,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_W",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":1008,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    },
+    {
+      "name": "LostSoul_Hover_NW",
+      "size": {"w":144,"h":144},
+      "tint": {"r":0.5,"g":0.5,"b":1,"a":0.7},
+      "texPath": "/assets/lost_soul_hover/shadow_hunter_hover.png",
+      "pivot": {"x":0.5,"y":0.84},
+      "srcRect": {"x":0,"y":864,"w":1152,"h":144},
+      "collisionRects": [
+        {"x":0.37,"y":0.17,"w":0.25,"h":0.53}
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "name": "Cemetery_Ancient_Tree_001",
+      "sequences": [
+        "Cemetery_Ancient_Tree_001"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_002",
+      "sequences": [
+        "Cemetery_Ancient_Tree_002"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_003",
+      "sequences": [
+        "Cemetery_Ancient_Tree_003"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_004",
+      "sequences": [
+        "Cemetery_Ancient_Tree_004"
+      ]
+    },
+    {
+      "name": "Cemetery_Bell_001",
+      "sequences": [
+        "Cemetery_Bell_001"
+      ]
+    },
+    {
+      "name": "Cemetery_Bell_002",
+      "sequences": [
+        "Cemetery_Bell_002"
+      ]
+    },
+    {
+      "name": "Cemetery_Bell_003",
+      "sequences": [
+        "Cemetery_Bell_003"
+      ]
+    },
+    {
+      "name": "Cemetery_Bell_004",
+      "sequences": [
+        "Cemetery_Bell_004"
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_001",
+      "sequences": [
+        "Cemetery_Stonewall_and_Boundary_001"
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_002",
+      "sequences": [
+        "Cemetery_Stonewall_and_Boundary_002"
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_003",
+      "sequences": [
+        "Cemetery_Stonewall_and_Boundary_003"
+      ]
+    },
+    {
+      "name": "Cemetery_Stonewall_and_Boundary_004",
+      "sequences": [
+        "Cemetery_Stonewall_and_Boundary_004"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_001",
+      "sequences": [
+        "Forgotten_Headstone_001"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_002",
+      "sequences": [
+        "Forgotten_Headstone_002"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_003",
+      "sequences": [
+        "Forgotten_Headstone_003"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_004",
+      "sequences": [
+        "Forgotten_Headstone_004"
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_001",
+      "sequences": [
+        "Gothic_Necropolis_Gate_001"
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_002",
+      "sequences": [
+        "Gothic_Necropolis_Gate_002"
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_003",
+      "sequences": [
+        "Gothic_Necropolis_Gate_003"
+      ]
+    },
+    {
+      "name": "Gothic_Necropolis_Gate_004",
+      "sequences": [
+        "Gothic_Necropolis_Gate_004"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_001",
+      "sequences": [
+        "Noble_Family_Tombstone_001"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_002",
+      "sequences": [
+        "Noble_Family_Tombstone_002"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_003",
+      "sequences": [
+        "Noble_Family_Tombstone_003"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_004",
+      "sequences": [
+        "Noble_Family_Tombstone_004"
+      ]
+    },
+    {
+      "name": "Caretaker_Run",
+      "sequences": [
+        "Caretaker_Run_N",
+        "Caretaker_Run_NE",
+        "Caretaker_Run_E",
+        "Caretaker_Run_SE",
+        "Caretaker_Run_S",
+        "Caretaker_Run_SW",
+        "Caretaker_Run_W",
+        "Caretaker_Run_NW"
+      ]
+    },
+    {
+      "name": "Caretaker_Idle",
+      "sequences": [
+        "Caretaker_Idle_N",
+        "Caretaker_Idle_NE",
+        "Caretaker_Idle_E",
+        "Caretaker_Idle_SE",
+        "Caretaker_Idle_S",
+        "Caretaker_Idle_SW",
+        "Caretaker_Idle_W",
+        "Caretaker_Idle_NW"
+      ]
+    },
+    {
+      "name": "LostSoul_Hover",
+      "sequences": [
+        "LostSoul_Hover_N",
+        "LostSoul_Hover_NE",
+        "LostSoul_Hover_E",
+        "LostSoul_Hover_SE",
+        "LostSoul_Hover_S",
+        "LostSoul_Hover_SW",
+        "LostSoul_Hover_W",
+        "LostSoul_Hover_NW"
+      ]
+    }
+  ],
+  "propTypes": [
+    {"name":"Cemetery_Ancient_Tree_001","sprite":"Cemetery_Ancient_Tree_001","scale":1},
+    {"name":"Cemetery_Ancient_Tree_002","sprite":"Cemetery_Ancient_Tree_002","scale":1},
+    {"name":"Cemetery_Ancient_Tree_003","sprite":"Cemetery_Ancient_Tree_003","scale":1},
+    {"name":"Cemetery_Ancient_Tree_004","sprite":"Cemetery_Ancient_Tree_004","scale":1},
+    {"name":"Cemetery_Bell_001","sprite":"Cemetery_Bell_001","scale":0.25},
+    {"name":"Cemetery_Bell_002","sprite":"Cemetery_Bell_002","scale":0.25},
+    {"name":"Cemetery_Bell_003","sprite":"Cemetery_Bell_003","scale":0.25},
+    {"name":"Cemetery_Bell_004","sprite":"Cemetery_Bell_004","scale":0.25},
+    {"name":"Cemetery_Stonewall_and_Boundary_001","sprite":"Cemetery_Stonewall_and_Boundary_001","scale":0.25},
+    {"name":"Cemetery_Stonewall_and_Boundary_002","sprite":"Cemetery_Stonewall_and_Boundary_002","scale":0.25},
+    {"name":"Cemetery_Stonewall_and_Boundary_003","sprite":"Cemetery_Stonewall_and_Boundary_003","scale":0.25},
+    {"name":"Cemetery_Stonewall_and_Boundary_004","sprite":"Cemetery_Stonewall_and_Boundary_004","scale":0.25},
+    {"name":"Gothic_Necropolis_Gate_001","sprite":"Gothic_Necropolis_Gate_001","scale":0.25},
+    {"name":"Gothic_Necropolis_Gate_002","sprite":"Gothic_Necropolis_Gate_002","scale":0.25},
+    {"name":"Gothic_Necropolis_Gate_003","sprite":"Gothic_Necropolis_Gate_003","scale":0.25},
+    {"name":"Gothic_Necropolis_Gate_004","sprite":"Gothic_Necropolis_Gate_004","scale":0.25}
+  ],
+  "actorTypes": [
+    {"name":"Forgotten_Headstone_001","class":"Tombstone","sprite":"Forgotten_Headstone_001","scale":0.25},
+    {"name":"Forgotten_Headstone_002","class":"Tombstone","sprite":"Forgotten_Headstone_002","scale":0.25},
+    {"name":"Forgotten_Headstone_003","class":"Tombstone","sprite":"Forgotten_Headstone_003","scale":0.25},
+    {"name":"Forgotten_Headstone_004","class":"Tombstone","sprite":"Forgotten_Headstone_004","scale":0.25},
+    {"name":"Noble_Family_Tombstone_001","class":"Tombstone","sprite":"Noble_Family_Tombstone_001","scale":0.25},
+    {"name":"Noble_Family_Tombstone_002","class":"Tombstone","sprite":"Noble_Family_Tombstone_002","scale":0.25},
+    {"name":"Noble_Family_Tombstone_003","class":"Tombstone","sprite":"Noble_Family_Tombstone_003","scale":0.25},
+    {"name":"Noble_Family_Tombstone_004","class":"Tombstone","sprite":"Noble_Family_Tombstone_004","scale":0.25}
+  ],
+  "props": [
+    {
+      "type": "Cemetery_Ancient_Tree_001",
+      "pos": {"x":-5.742,"y":5.151},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":-2.3,"y":-1.369},
+      "rot": 0,
+      "scale": 0.7893715930558983
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":5.886,"y":0.406},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":-8.287,"y":-0.795},
+      "rot": 0,
+      "scale": 0.8315591898788319
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":0.662,"y":5.12},
+      "rot": 0,
+      "scale": 0.7883807442478423
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":2.207,"y":-3.358},
+      "rot": 0,
+      "scale": 0.8519187972860855
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_003",
+      "pos": {"x":-2.825,"y":-5.425},
+      "rot": 0
+    }
+  ],
+  "actors": [
+    {
+      "type": "Noble_Family_Tombstone_003",
+      "pos": {"x":-1.291,"y":4.678},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_003",
+      "pos": {"x":2.387,"y":1.394},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_004",
+      "pos": {"x":2.008,"y":3.881},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_004",
+      "pos": {"x":-3.856,"y":3.574},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_004",
+      "pos": {"x":3.305,"y":-0.262},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_004",
+      "pos": {"x":0.907,"y":-3.175},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_004",
+      "pos": {"x":-4.887,"y":0.886},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_004",
+      "pos": {"x":4.163,"y":4.939},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_002",
+      "pos": {"x":-7.377,"y":3.839},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_002",
+      "pos": {"x":5.381,"y":-2.077},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_002",
+      "pos": {"x":-6.301,"y":-2.741},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_002",
+      "pos": {"x":-1.177,"y":-1.842},
+      "rot": 0
+    }
+  ],
+  "layers": [
+    {
+      "sheet": 0,
+      "cells": []
+    },
+    {
+      "sheet": 1,
+      "cells": [
+        1703,
+        1755,
+        1756,
+        1758,
+        1759,
+        1760,
+        1761,
+        1817,
+        1818,
+        1819,
+        1820,
+        1821,
+        1825,
+        1826,
+        1881,
+        1885,
+        1890,
+        1948,
+        1949,
+        1951,
+        1952,
+        1953,
+        1954,
+        2011,
+        2012,
+        2014,
+        2015,
+        2017,
+        2018,
+        2075,
+        2078,
+        2139,
+        2140,
+        2142,
+        2143,
+        2204,
+        2205,
+        2206,
+        2207
+      ]
+    },
+    {
+      "sheet": 2,
+      "cells": [
+        1755,
+        1757,
+        1759,
+        1819,
+        1820,
+        1821,
+        1822,
+        1824,
+        1881,
+        1882,
+        1886,
+        1888,
+        1890,
+        1891,
+        1892,
+        1948,
+        1952,
+        1953,
+        1954,
+        1956,
+        2009,
+        2011,
+        2012,
+        2016,
+        2017,
+        2019,
+        2020,
+        2079,
+        2080,
+        2082,
+        2083,
+        2140,
+        2142,
+        2143,
+        2204,
+        2205,
+        2206
+      ]
+    }
+  ],
+  "extensions": {
+    "audioClips": [
+      {"name":"LostSoulCollect","filePath":"/assets/audio/dragon-studio-christmas-twinkle-effect-451850.mp3"},
+      {"name":"LostSoulDropoff","filePath":"/assets/audio/u_jt9vdte8nd-magic-church-bell-293423.mp3"},
+      {"name":"LostSoulSpawn","filePath":"/assets/audio/dragon-studio-simple-whoosh-02-433006.mp3"},
+      {"name":"Crickets","filePath":"/assets/audio/crickets/blender_abstract-crickets-395138_loop.mp3"},
+      {"name":"Crow1","filePath":"/assets/audio/crows/kave_msri-crow-sfx-318131.mp3"},
+      {"name":"Crow2","filePath":"/assets/audio/crows/poorartistt-crow-sound-effect-no-copyright-410801.mp3"},
+      {"name":"Owl1","filePath":"/assets/audio/owls/bible_images-tawny-owl-hooting-sound-effect-384538.mp3"},
+      {"name":"Owl2","filePath":"/assets/audio/owls/lazychillzone-owl-hooting-1-232347.mp3"},
+      {"name":"Owl3","filePath":"/assets/audio/owls/universfield-owl-hoot-02-139676.mp3"},
+      {"name":"Wolf1","filePath":"/assets/audio/wolves/dragon-studio-howling-in-the-distance-515982.mp3"},
+      {"name":"Wolf2","filePath":"/assets/audio/wolves/dragon-studio-wolf-howl-3-631453.mp3"},
+      {"name":"Wolf3","filePath":"/assets/audio/wolves/dragon-studio-wolf-howl-359873.mp3"},
+      {"name":"Wolf4","filePath":"/assets/audio/wolves/freesound_community-dogs-howling-yelping-distance-far-05-37394.mp3"},
+      {"name":"Peacock1","filePath":"/assets/audio/peacocks/alex_jauk-nearby-peacock-call-220346.mp3"},
+      {"name":"Peacock2","filePath":"/assets/audio/peacocks/tanweraman-peacock-call-sound-effect-238053.mp3"},
+      {"name":"Dog1","filePath":"/assets/audio/dogs/dragon-studio-distant-dog-barking-472373.mp3"},
+      {"name":"Footstep1","filePath":"/assets/audio/footsteps/footstep1.mp3"},
+      {"name":"Footstep2","filePath":"/assets/audio/footsteps/footstep2.mp3"},
+      {"name":"Footstep3","filePath":"/assets/audio/footsteps/footstep3.mp3"},
+      {"name":"Footstep4","filePath":"/assets/audio/footsteps/footstep4.mp3"},
+      {"name":"Footstep5","filePath":"/assets/audio/footsteps/footstep5.mp3"},
+      {"name":"Footstep6","filePath":"/assets/audio/footsteps/footstep6.mp3"}
+    ]
+  },
+  "editor": {
+    "activeLayer": 1,
+    "view": {"zoom":0.8748475478088603,"scrollLeft":1242,"scrollTop":1303.5,"showGrid":false}
+  }
+}

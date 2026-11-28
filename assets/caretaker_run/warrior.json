@@ -1,0 +1,56 @@
+{
+ "name": "warrior",
+ "cell": 144,
+ "pivot": [
+  72,
+  110
+ ],
+ "rows": [
+  "SW",
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W"
+ ],
+ "frame_ms": 83,
+ "clips": {
+  "run": {
+   "frames": 12,
+   "loop": true,
+   "file": "warrior_run.png"
+  }
+ },
+ "parts": {
+  "body": "body",
+  "legs": "leather_pants",
+  "feet": "short_boots",
+  "chest": "scoundrel",
+  "shoulders": "round_pads",
+  "wrists": "vambraces",
+  "hands": "leather_gloves",
+  "waist": "wide_belt",
+  "hair": "short",
+  "weapon": null,
+  "offhand": null
+ },
+ "colours": {
+  "1": "#E2B48C",
+  "2": "#5A3A22",
+  "3": "#8E2F2B",
+  "4": "#4A4F6A",
+  "5": "#7A5230",
+  "6": "#87929E",
+  "7": "#D8A93C",
+  "8": "#7B5733",
+  "9": "#332B38",
+  "10": "#F2A02E",
+  "11": "#9FB2C6",
+  "13": "#D9CFB4",
+  "14": "#6E5238",
+  "18": "#D8C8F8",
+  "20": "#5A7A98"
+ }
+}
