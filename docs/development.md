@@ -23,6 +23,12 @@ the browser through Emscripten. Windows and Linux support is planned.
 
 ## Daily workflow
 
+The project folder contains two sibling Git worktrees: `main/` for `main`
+and `gh-pages/` for `gh-pages`. Run the commands in this guide from `main/`,
+which is the source repository root. Open `main/` in VS Code, then use
+**File → Add Folder to Workspace…** to add `gh-pages/` to the same window.
+Each worktree has its own changes and commits.
+
 After completing the [setup](#prerequisites), use VS Code's Command Palette:
 
 1. Select your platform and Debug/Release configuration with **CMake: Select Variant**.
@@ -276,7 +282,8 @@ Do not share CMake build caches between machines or filesystem locations.
 
 ### Stage a GitHub Pages deployment
 
-With the `gh-pages` worktree at `dist/graveyardshift`, run:
+With the `gh-pages` worktree at `../gh-pages` beside the source checkout, run
+from `main/`:
 
 ```sh
 cmake --build build/web --config Release --target stage-pages

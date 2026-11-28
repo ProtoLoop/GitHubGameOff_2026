@@ -242,7 +242,7 @@ if(EMSCRIPTEN)
         EMSCRIPTEN_HAS_UNBOUND_TYPE_NAMES=0
     )
 
-    set(GAMEOFF_PAGES_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/dist/graveyardshift")
+    set(GAMEOFF_PAGES_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/../gh-pages")
     add_custom_target(stage-pages
         COMMAND "${CMAKE_COMMAND}" -E echo
             "$<IF:$<CONFIG:Release>,Staging GitHub Pages files,stage-pages requires the Release configuration>"
