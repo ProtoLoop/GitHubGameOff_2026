@@ -7,7 +7,7 @@
             "request": "launch",
             "expressions": "native",
             "program": "${command:cmake.launchTargetPath}",
-            "cwd": "${workspaceFolder}/projects/project1"
+            "cwd": "${workspaceFolder}/projects/GraveyardShift"
         },
         {
             "name": "Game (Browser)",

@@ -171,12 +171,12 @@ notice is included in [ThirdPartyLicenses.txt](../ThirdPartyLicenses.txt).
 ## Asset locations
 
 Native builds read assets from disk relative to the working directory, stripping
-leading slashes from asset paths. Run from `projects/project1` so level and
+leading slashes from asset paths. Run from `projects/GraveyardShift` so level and
 asset paths resolve within that project. The native debugger uses this working
 directory automatically.
 
 Browser builds load assets over HTTP. The development server serves `/build/`
-from the repository root and all other paths from `projects/project1`.
+from the repository root and all other paths from `projects/GraveyardShift`.
 Requests for `/level.json`, `/assets/`, and `/audio/` therefore resolve within
 the project directory. Both filesystem roots are relative to the server script,
 independent of the working directory used to start it.
