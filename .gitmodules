@@ -16,3 +16,6 @@
 [submodule "thirdparty/SDL_mixer"]
 	path = thirdparty/SDL_mixer
 	url = https://github.com/libsdl-org/SDL_mixer.git
+[submodule "thirdparty/SDL_ttf"]
+	path = thirdparty/SDL_ttf
+	url = https://github.com/libsdl-org/SDL_ttf.git

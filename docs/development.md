@@ -278,9 +278,14 @@ and [HTML shell](../web/index.html) for implementation details.
 
 Game builds use Ninja Multi-Config with separate native and web caches.
 [CMakeLists.txt](../CMakeLists.txt) defines the `gameoff2026` target, compiler
-policy, and dependency options. Pinned submodules supply SDL, SDL_mixer, stb,
-jsmn, Dawn, and GLM. Audio supports WAV, MP3, and Ogg Vorbis through bundled
-decoders. Include [ThirdPartyLicenses.txt](../ThirdPartyLicenses.txt) in distributions.
+policy, and dependency options. Pinned submodules supply SDL, SDL_mixer, SDL_ttf,
+stb, jsmn, Dawn, and GLM. Audio supports WAV, MP3, and Ogg Vorbis through bundled
+decoders. SDL_ttf is pinned to 3.2.2 and linked statically with its bundled
+FreeType dependency. HarfBuzz shaping, SVG color emoji, samples, and SDL_ttf
+installation and packaging are disabled. FreeType's external zlib, bzip2, PNG,
+Brotli, and HarfBuzz dependencies are disabled. Initialize nested dependencies
+with `git submodule update --init --recursive`.
+Include [ThirdPartyLicenses.txt](../ThirdPartyLicenses.txt) in distributions.
 
 ### Runtime boundary
 
