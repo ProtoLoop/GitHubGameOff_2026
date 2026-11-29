@@ -195,6 +195,10 @@ set(GAMEOFF_SOURCES
     src/EntityId.h
     src/FileFetcher.h
     src/FileFetcher.cpp
+    src/Font.h
+    src/Font.cpp
+    src/FontLoader.h
+    src/FontLoader.cpp
     src/Game.h
     src/Game.cpp
     src/Geometry2D.h

@@ -318,12 +318,15 @@ wgpu::Texture
 CreateTexture(const wgpu::Device& gpuDevice,
     const uint32_t width,
     const uint32_t height,
+    const uint32_t rowPitch,
+    wgpu::TextureFormat format,
     std::span<const std::byte> data,
     const std::string_view name)
 {
     GG_ASSERT(width > 0 && height > 0);
-    GG_ASSERT(4uz * width * height == data.size(),
-        "Texture data size does not match width * height * 4");
+    GG_ASSERT(rowPitch >= width * 4, "Row pitch is less than the width of the texture in bytes");
+    GG_ASSERT(data.size() / rowPitch == height,
+        "Texture data size does not match rowPitch * height");
 
     const wgpu::TextureDescriptor desc //
         {
@@ -336,7 +339,7 @@ CreateTexture(const wgpu::Device& gpuDevice,
                 .height = height,
                 .depthOrArrayLayers = 1,
             },
-            .format = kDefaultTextureFormat,
+            .format = format,
             .mipLevelCount = 1,
             .sampleCount = 1,
         };
@@ -351,7 +354,7 @@ CreateTexture(const wgpu::Device& gpuDevice,
 
         const wgpu::TexelCopyBufferLayout layout //
             {
-                .bytesPerRow = width * 4,
+                .bytesPerRow = rowPitch,
                 .rowsPerImage = height,
             };
 
@@ -518,8 +521,13 @@ WebGpu::Update()
                     std::byte{ 255 },
                 };
 
-            m_DefaultTexture =
-                ::CreateTexture(m_Device, 2, 2, kDefaultTextureData, "DefaultTexture");
+            m_DefaultTexture = ::CreateTexture(m_Device,
+                2,
+                2,
+                2 * 4,
+                kDefaultTextureFormat,
+                kDefaultTextureData,
+                "DefaultTexture");
             GG_CHECK(m_DefaultTexture, "Failed to create default texture");
 
             m_Stage = Stage::Ready;
@@ -566,23 +574,39 @@ WebGpu::GetQueue() const
 wgpu::Texture
 WebGpu::CreateTexture(const uint32_t width,
     const uint32_t height,
+    const uint32_t rowPitch,
     std::span<const std::byte> data,
     const std::string_view name) const
 {
     GG_ASSERT(IsReady());
 
-    return ::CreateTexture(m_Device, width, height, data, name);
+    return ::CreateTexture(m_Device, width, height, rowPitch, kDefaultTextureFormat, data, name);
 }
 
 wgpu::Texture
 WebGpu::CreateTexture(const uint32_t width,
     const uint32_t height,
+    const uint32_t rowPitch,
+    wgpu::TextureFormat format,
+    std::span<const std::byte> data,
+    const std::string_view name) const
+{
+    GG_ASSERT(IsReady());
+
+    return ::CreateTexture(m_Device, width, height, rowPitch, format, data, name);
+}
+
+wgpu::Texture
+WebGpu::CreateTexture(const uint32_t width,
+    const uint32_t height,
+    const uint32_t rowPitch,
     std::span<std::span<const std::byte>> data,
     const std::string_view name) const
 {
     GG_ASSERT(IsReady());
 
     GG_ASSERT(width > 0 && height > 0);
+    GG_ASSERT(rowPitch >= width * 4, "Row pitch is less than the width of the texture in bytes");
     GG_ASSERT(!data.empty(), "Texture array data cannot be empty");
 
     const wgpu::TextureDescriptor desc //
@@ -606,8 +630,8 @@ WebGpu::CreateTexture(const uint32_t width,
 
     for(size_t i = 0; i < data.size(); ++i)
     {
-        GG_ASSERT(4uz * width * height == data[i].size(),
-            "Texture data size does not match width * height * 4 at layer: {}",
+        GG_ASSERT(data[i].size() / rowPitch == height,
+            "Texture data size does not match rowPitch * height at layer: {}",
             i);
 
         const wgpu::TexelCopyTextureInfo dest //
@@ -617,7 +641,7 @@ WebGpu::CreateTexture(const uint32_t width,
 
         const wgpu::TexelCopyBufferLayout layout //
             {
-                .bytesPerRow = width * 4,
+                .bytesPerRow = rowPitch,
                 .rowsPerImage = height,
             };
 

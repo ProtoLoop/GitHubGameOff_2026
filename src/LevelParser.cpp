@@ -51,14 +51,7 @@ ParseSpriteSequence(const JsonObject& sequence)
     {
         // If the name is not specified, derive it from the texture path.
 
-        name = texPath;
-        // Remove the directory and extension to get the stem of the file path.
-        name.remove_prefix(name.find_last_of('/') + 1);
-        const size_t extension = name.find_last_of('.');
-        if(extension != std::string_view::npos && extension > 0)
-        {
-            name = name.substr(0, extension);
-        }
+        name = texPath.GetStem();
 
         GG_TRY(resName, ResourceName::Create(name));
 

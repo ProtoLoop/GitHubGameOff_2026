@@ -5,6 +5,7 @@
 #include "Result.h"
 
 #include <cstddef>
+#include <memory.h>
 
 class AudioPlayer;
 struct AudioClipDef;
@@ -13,6 +14,13 @@ class AudioClipLoader
 {
 public:
     static constexpr size_t kMaxArrayLayers = 16;
+
+    AudioClipLoader() = delete;
+    ~AudioClipLoader() = default;
+    AudioClipLoader(const AudioClipLoader&) = delete;
+    AudioClipLoader& operator=(const AudioClipLoader&) = delete;
+    AudioClipLoader(AudioClipLoader&&) = default;
+    AudioClipLoader& operator=(AudioClipLoader&&) = default;
 
     /// Loads an audio clip from the given path.
     static Result<AudioClipLoader> Load(

@@ -20,6 +20,13 @@ class TextureLoader
 public:
     static constexpr size_t kMaxArrayLayers = 16;
 
+    TextureLoader() = delete;
+    ~TextureLoader() = default;
+    TextureLoader(const TextureLoader&) = delete;
+    TextureLoader& operator=(const TextureLoader&) = delete;
+    TextureLoader(TextureLoader&&) = default;
+    TextureLoader& operator=(TextureLoader&&) = default;
+
     /// Loads an image from the given path and creates a single layer texture..
     static Result<TextureLoader> Load(const FilePath& path,
         FileFetcher& fileFetcher,

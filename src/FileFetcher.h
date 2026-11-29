@@ -49,7 +49,7 @@ public:
     /// Requires a successful request whose data has not been taken.
     /// The returned span is valid until TakeData() succeeds or the request is released.
     /// The FileFetcher must outlive the request and any use of the span.
-    Result<std::span<const std::byte>> GetData() const; // FIXME(KB) - implement borrowing semantics correctly
+    Result<std::span<const std::byte>> BorrowData() const; // FIXME(KB) - implement borrowing semantics correctly
 
     /// Returns independently owned bytes and consumes the request's data.
     /// Requires a successful request whose data has not been taken.

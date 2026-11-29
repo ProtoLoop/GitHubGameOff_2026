@@ -36,12 +36,22 @@ public:
     /// Creates a single layer texture.
     wgpu::Texture CreateTexture(const uint32_t width,
         const uint32_t height,
+        const uint32_t rowPitch,
+        std::span<const std::byte> data,
+        const std::string_view name) const;
+
+    /// Creates a single layer texture with a specified format.
+    wgpu::Texture CreateTexture(const uint32_t width,
+        const uint32_t height,
+        const uint32_t rowPitch,
+        wgpu::TextureFormat format,
         std::span<const std::byte> data,
         const std::string_view name) const;
 
     /// Creates multilayer texture. Each element in `data` represents a layer.
     wgpu::Texture CreateTexture(const uint32_t width,
         const uint32_t height,
+        const uint32_t rowPitch,
         std::span<std::span<const std::byte>> data,
         const std::string_view name) const;
 

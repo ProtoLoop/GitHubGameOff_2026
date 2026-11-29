@@ -66,7 +66,7 @@ FileFetchRequest::~FileFetchRequest()
 }
 
 Result<std::span<const std::byte>>
-FileFetchRequest::GetData() const
+FileFetchRequest::BorrowData() const
 {
     GG_CHECKB(!IsPending(), "Request is still pending");
     GG_CHECKB(m_Status != Status::Taken, "Data has already been taken");

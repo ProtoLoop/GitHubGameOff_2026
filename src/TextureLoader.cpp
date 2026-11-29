@@ -9,12 +9,6 @@
 #include <ranges>
 #include <stb_image.h>
 
-#ifdef __EMSCRIPTEN__
-#include <emscripten/fetch.h>
-#include <limits>
-#include <span>
-#endif
-
 namespace
 {
 constexpr int kNumTextureChannels = 4;
@@ -35,7 +29,7 @@ using StbiImagePtr = std::unique_ptr<stbi_uc, stbiDeleter>;
 Result<StbiImagePtr>
 LoadImageFromMemory(const FetchRequestPtr& rqstPtr, int* x, int* y)
 {
-    auto dataResult = rqstPtr->GetData();
+    auto dataResult = rqstPtr->BorrowData();
     GG_CHECKB(dataResult, "Failed to get fetch data");
     GG_CHECKB(dataResult->size() <= std::numeric_limits<int>::max(),
         "Data size exceeds maximum allowed size");
@@ -152,7 +146,7 @@ TextureLoader::Take()
         m_FetchRequests.clear();
     };
 
-    uint32_t width = 0, height = 0;
+    uint32_t width = 0, height = 0, rowPitch = 0;
 
     InlineVector<std::span<const std::byte>, TextureLoader::kMaxArrayLayers> imageData;
 
@@ -175,8 +169,9 @@ TextureLoader::Take()
 
         width = w;
         height = h;
+        rowPitch = width * kNumTextureChannels;
 
-        const size_t size = scast<size_t>(width) * scast<size_t>(height) * kNumTextureChannels;
+        const size_t size = scast<size_t>(rowPitch) * scast<size_t>(height);
         const std::byte* imageBytes = recast<const std::byte*>(imageResult->get());
         const std::span<const std::byte> imageSpan(imageBytes, size);
 
@@ -187,5 +182,5 @@ TextureLoader::Take()
         stbiImages.push_back(std::move(*imageResult));
     }
 
-    return m_WebGpu->CreateTexture(width, height, imageData, m_Label);
+    return m_WebGpu->CreateTexture(width, height, rowPitch, imageData, m_Label);
 }
