@@ -12,19 +12,19 @@
 class CellMap;
 class Level;
 class WebGpu;
+class Font;
 
 class Renderer
 {
 public:
-
     static constexpr size_t kMaxSpritesPerFrame = 1024;
     static constexpr size_t kMaxRectanglesPerFrame = kMaxSpritesPerFrame * 3 / 2;
 
     enum class ProjectionType
     {
-        Orthographic,   // 1:1 aspect ratio, top-down view (square tiles)
-        Isometric,      // 2:1 aspect ratio, angled top-down view (diamond shaped tiles)
-        ThreeQuarter    // 3/4 view, commonly used in isometric games (rectangular tiles)
+        Orthographic, // 1:1 aspect ratio, top-down view (square tiles)
+        Isometric,    // 2:1 aspect ratio, angled top-down view (diamond shaped tiles)
+        ThreeQuarter  // 3/4 view (rectangular tiles)
     };
 
     struct Params
@@ -56,15 +56,27 @@ public:
 
     /// Queues a sprite for the next Render() call.
     /// Transform rotation does not rotate the sprite.
+    /// Sprites queued here are given priority zero.
     /// Returns an error if the queue is full.
     Result<> QueueSprite(const SpriteFrame& spriteFrame, const Transform2D& transform);
+
+    /// Queues a sprite for the next Render() call.
+    /// Transform rotation does not rotate the sprite.
+    /// Higher priority sprites are rendered on top of lower priority ones.
+    /// Returns an error if the queue is full.
+    Result<> QueueSprite(
+        const SpriteFrame& spriteFrame, const Transform2D& transform, const uint32_t priority);
 
     /// Queues a rectangle for the next Render() call.
     /// Transform rotation does not rotate the rectangle.
     /// Returns an error if the queue is full.
-    Result<> QueueRectangle(const Rectf& rectangle,
-        const Transform2D& transform,
-        const glm::vec4& color);
+    Result<> QueueRectangle(
+        const Rectf& rectangle, const Transform2D& transform, const glm::vec4& color);
+
+    /// Renders the text using the specified font and font size.
+    /// Returns a texture containing the rendered text.
+    Result<wgpu::Texture> RenderText(
+        const Font& font, const std::string_view text, const float fontSize) const;
 
     Result<wgpu::BindGroup> CreateSpriteTextureBindGroup(const wgpu::Texture& texture);
 
@@ -82,28 +94,30 @@ private:
 
     struct alignas(k16ByteAlignment) GpuSpriteState
     {
-        glm::vec2 cellXY{};   // Map space cell coordinates of the sprite.
+        glm::vec2 cellXY{};  // Map space cell coordinates of the sprite.
         glm::vec2 pivot{};   // Pivot point of the sprite.
-        glm::vec4 tint{};   // Color tint for the sprite.
+        glm::vec4 tint{};    // Color tint for the sprite.
         glm::vec4 srcRect{}; // Source rectangle in the texture (x, y, w, h)
         glm::vec4 dstRect{}; // Destination rectangle in screen pixels
     };
 
     struct alignas(k16ByteAlignment) GpuRectangleState
     {
-        glm::vec4 xywh{};    // x, y, width, height in pixels
-        glm::vec4 color{};   // linear RGBA outline color
-        glm::vec2 cellXY{};  // Anchor point of the rectangle in cell coordinates (x, y) - where the pivot point lies in map space
+        glm::vec4 xywh{};   // x, y, width, height in pixels
+        glm::vec4 color{};  // linear RGBA outline color
+        glm::vec2 cellXY{}; // Anchor point of the rectangle in cell coordinates (x, y) - where the
+                            // pivot point lies in map space
         uint32_t pad0{};
         uint32_t pad1{};
     };
 
     struct alignas(k16ByteAlignment) GpuCellMapParams
     {
-        glm::mat2x2 proj{};                 // projection matrix (isometric, orthographic, etc)
-        glm::vec3 lightDir = glm::normalize(glm::vec3(-1, -1, -2)); // Direction of the light in world space
-        uint32_t cellMapCellsPerSide{ 0 };  // Number of cells along each axis in the map
-        glm::vec2 viewXY{};                 // Camera view position in map space
+        glm::mat2x2 proj{}; // projection matrix (isometric, orthographic, etc)
+        glm::vec3 lightDir =
+            glm::normalize(glm::vec3(-1, -1, -2)); // Direction of the light in world space
+        uint32_t cellMapCellsPerSide{ 0 };         // Number of cells along each axis in the map
+        glm::vec2 viewXY{};                        // Camera view position in map space
         uint32_t pad0{};
         uint32_t pad1{};
     };
@@ -113,13 +127,16 @@ private:
         Transform2D Transform;
         SpriteFrame SpriteFrame;
         size_t SortTieBreaker{};
+        // Render priority.
+        // Higher priority sprites are rendered on top of lower priority ones.
+        uint32_t Priority{};
     };
 
     struct RectangleDrawRecord
     {
         Transform2D Transform;
-        Rectf Rectangle{0,0,0,0};
-        glm::vec4 color{1, 0, 1, 1};   // linear RGBA color for the rectangle
+        Rectf Rectangle{ 0, 0, 0, 0 };
+        glm::vec4 color{ 1, 0, 1, 1 }; // linear RGBA color for the rectangle
     };
 
     // NOLINTBEGIN(readability-magic-numbers)

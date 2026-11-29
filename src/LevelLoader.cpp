@@ -1,8 +1,12 @@
 #include "LevelLoader.h"
 
+#include "AudioClipLoader.h"
+#include "Font.h"
+#include "FontLoader.h"
 #include "Level.h"
 #include "Prop.h"
 #include "Renderer.h"
+#include "ResourceDefs.h"
 #include "Sprite.h"
 
 namespace
@@ -202,6 +206,22 @@ PruneSpriteSequences(const LevelDef& levelDef)
     return pruned;
 }
 } // namespace
+LevelLoader::LevelLoader(CellMapLoader&& cellMapLoader,
+    SpriteSequenceLoader&& spriteSeqLoader,
+    BoundedVector<AudioClipLoader>&& audioClipLoaders,
+    BoundedVector<FontLoader>&& fontLoaders,
+    BoundedVector<SpriteDef>&& spriteDefs)
+    : m_CellMapLoader(std::move(cellMapLoader)),
+      m_SpriteSeqLoader(std::move(spriteSeqLoader)),
+      m_AudioClipLoaders(std::move(audioClipLoaders)),
+      m_FontLoaders(std::move(fontLoaders)),
+      m_SpriteDefs(std::move(spriteDefs))
+{
+}
+
+LevelLoader::~LevelLoader() = default;
+LevelLoader::LevelLoader(LevelLoader&&) noexcept = default;
+LevelLoader& LevelLoader::operator=(LevelLoader&&) noexcept= default;
 
 Result<LevelLoader>
 LevelLoader::Load(const LevelDef& levelDef,
@@ -256,9 +276,20 @@ LevelLoader::Load(const LevelDef& levelDef,
         audioClipLoaders.push_back(std::move(*audioClipLoadResult));
     }
 
+    // Load the fonts.
+    BoundedVector<FontLoader> fontLoaders(levelDef.FontDefs.size());
+
+    for(const FontDef& fontDef : levelDef.FontDefs)
+    {
+        auto fontLoadResult = FontLoader::Load(fontDef, fileFetcher);
+        GG_CHECK(fontLoadResult, "Failed to load font");
+        fontLoaders.push_back(std::move(*fontLoadResult));
+    }
+
     return LevelLoader(std::move(*cellResult),
         std::move(*spriteSeqLoadResult),
         std::move(audioClipLoaders),
+        std::move(fontLoaders),
         std::move(spriteDefs));
 }
 
@@ -277,6 +308,15 @@ LevelLoader::IsPending() const
             return true;
         }
     }
+
+    for(const FontLoader& fontLoader : m_FontLoaders)
+    {
+        if(fontLoader.IsPending())
+        {
+            return true;
+        }
+    }
+
     return false;
 }
 
@@ -322,11 +362,15 @@ LevelLoader::Take()
 
     auto audioClipsResult = BuildAudioClips();
     GG_CHECK(audioClipsResult, "Failed to build audio clips");
+    
+    auto fontsResult = BuildFonts();
+    GG_CHECK(fontsResult, "Failed to build fonts");
 
     return std::unique_ptr<Level>(new Level(std::move(*cellMapResult),
         std::move(*spriteSeqsResult),
         std::move(*spritesResult),
-        std::move(*audioClipsResult)));
+        std::move(*audioClipsResult),
+        std::move(*fontsResult)));
 }
 
 // private:
@@ -378,4 +422,19 @@ LevelLoader::BuildAudioClips()
     }
 
     return audioClips;
+}
+
+Result<BoundedVector<Font>>
+LevelLoader::BuildFonts()
+{
+    BoundedVector<Font> fonts(m_FontLoaders.size());
+
+    for(FontLoader& fontLoader : m_FontLoaders)
+    {
+        auto fontResult = fontLoader.Take();
+        GG_CHECK(fontResult, "Failed to load font");
+        fonts.push_back(std::move(*fontResult));
+    }
+
+    return fonts;
 }

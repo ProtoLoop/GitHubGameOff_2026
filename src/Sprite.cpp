@@ -1,7 +1,6 @@
 #include "Sprite.h"
 
 #include "Angle.h"
-#include "Transform2D.h"
 
 namespace
 {
@@ -113,6 +112,20 @@ Sprite::Sprite(const ResourceName& name, BoundedVector<const SpriteFrameSequence
 {
 }
 
+Sprite::Sprite(const ResourceName& name, wgpu::Texture texture, wgpu::BindGroup bindGroup)
+    : m_Name(name),
+      m_SpriteSequences(0),
+      m_Texture(std::move(texture)),
+      m_BindGroup(std::move(bindGroup))
+{
+}
+
+Result<Sprite>
+Sprite::Create(const ResourceName& name, wgpu::Texture texture, wgpu::BindGroup bindGroup)
+{
+    return Sprite(name, std::move(texture), std::move(bindGroup));
+}
+
 const ResourceName&
 Sprite::GetName() const
 {
@@ -128,20 +141,34 @@ Sprite::CreateInstance() const
 SpriteFrame
 Sprite::GetFrame(const float phase, const Angle& angle) const
 {
-    const size_t dirCount = m_SpriteSequences.size();
-    const float fdir = angle.ToTurns() * static_cast<float>(dirCount);
-    const size_t direction = static_cast<size_t>(std::round(fdir)) % dirCount;
+    if(!m_SpriteSequences.empty())
+    {
+        const size_t dirCount = m_SpriteSequences.size();
+        const float fdir = angle.ToTurns() * static_cast<float>(dirCount);
+        const size_t direction = static_cast<size_t>(std::round(fdir)) % dirCount;
 
-    const SpriteFrameSequence& sequence = *m_SpriteSequences[direction];
+        const SpriteFrameSequence& sequence = *m_SpriteSequences[direction];
 
-    const uint32_t framesPerDirection = sequence.GetFrameCount();
-    const float normalizedPhase = phase - std::floor(phase);
-    const uint32_t frame = GG_VERIFYB(framesPerDirection > 0, "No frames available")
-        ? static_cast<uint32_t>(normalizedPhase * static_cast<float>(framesPerDirection))
-            % framesPerDirection
-        : 0;
+        const uint32_t framesPerDirection = sequence.GetFrameCount();
+        const float normalizedPhase = phase - std::floor(phase);
+        const uint32_t frame = GG_VERIFYB(framesPerDirection > 0, "No frames available")
+            ? static_cast<uint32_t>(normalizedPhase * static_cast<float>(framesPerDirection))
+                % framesPerDirection
+            : 0;
 
-    return *sequence.GetFrame(frame);
+        return *sequence.GetFrame(frame);
+    }
+
+    GG_ASSERT(m_BindGroup);
+
+    const Rect rect{ 0, 0, m_Texture.GetWidth(), m_Texture.GetHeight() };
+
+    return SpriteFrame(m_BindGroup,
+        rect,
+        {},
+        rect,
+        glm::vec2{ 0, 0 },
+        glm::vec4{ 1, 1, 1, 1 });
 }
 
 /// Sprite::Instance

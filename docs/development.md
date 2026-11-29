@@ -76,8 +76,11 @@ cmake --build Mosaic/build
 python3 Mosaic/server.py --projects-root projects
 ```
 
-Open **http://localhost:8000/**. If the game server is already using that port,
-stop it or add `--port 8001` to the Mosaic command and open port 8001 instead.
+Build Mosaic before starting the server, which serves the generated files in
+`Mosaic/build/dist`. CMake provisions Deno automatically.
+
+Open **http://localhost:8001/**. If port 8001 is already in use, add
+`--port 8002` to the Mosaic command and open http://localhost:8002/ instead.
 
 Run the application and HTTP server tests with:
 
@@ -303,6 +306,37 @@ For ownership and lifecycle details, see the decisions on
 [initial population](architecture/decisions.md#game-owned-props-and-initial-population),
 [deferred entity changes](architecture/decisions.md#deferred-entity-changes-and-borrowed-registries),
 and [audio ownership](architecture/decisions.md#level-owned-audio-resources-and-game-owned-playback).
+
+### Fonts and text
+
+Declare font resources in `level.json` under `extensions.fonts`:
+
+```json
+{
+  "extensions": {
+    "fonts": [
+      {
+        "name": "TitleFont",
+        "filePath": "/assets/fonts/Eater/Eater-Regular.ttf"
+      }
+    ]
+  }
+}
+```
+
+Each entry requires a resource name and file path. Paths resolve within the
+project, following the same rules as other assets. Mosaic preserves these
+definitions as opaque extension data.
+
+The parser allows fonts to be omitted, but the game currently requires
+`TitleFont` to create its title sprite during startup. A missing font or a
+failure to load it prevents startup.
+
+`Level` owns loaded fonts. `Renderer::RenderText()` uses SDL_ttf to produce a
+texture, which can be used to create a single-image sprite. Game owns the
+generated title sprite.
+
+See [font ownership and text rendering](architecture/decisions.md#level-owned-fonts-and-renderer-text-generation).
 
 ## Maintaining this guide
 

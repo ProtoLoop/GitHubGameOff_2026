@@ -4,6 +4,7 @@
 #include "Result.h"
 
 class Font;
+struct FontDef;
 
 /// Loads a font resource.
 class FontLoader
@@ -16,7 +17,7 @@ public:
     FontLoader(FontLoader&&) = default;
     FontLoader& operator=(FontLoader&&) = default;
 
-    static Result<FontLoader> Load(const FilePath& path, FileFetcher& fileFetcher);
+    static Result<FontLoader> Load(const FontDef& fontDef, FileFetcher& fileFetcher);
 
     bool IsPending() const;
 
@@ -30,6 +31,7 @@ private:
           m_FetchRequest(std::move(fetchRequest))
     {
     }
+
     ResourceName m_Name;
     FetchRequestPtr m_FetchRequest;
 

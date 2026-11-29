@@ -1,8 +1,6 @@
 #pragma once
 
-#include "AudioClipLoader.h"
 #include "CellMap.h"
-#include "ResourceDefs.h"
 #include "Sprite.h"
 #include "SpriteSequenceLoader.h"
 
@@ -10,16 +8,23 @@
 
 class Level;
 class Prop;
+class AudioPlayer;
+class AudioClipLoader;
+class AudioClip;
+class Font;
+class FontLoader;
+struct LevelDef;
+struct SpriteDef;
 
 class LevelLoader
 {
 public:
     LevelLoader() = delete;
-    ~LevelLoader() = default;
+    ~LevelLoader();
     LevelLoader(const LevelLoader&) = delete;
     LevelLoader& operator=(const LevelLoader&) = delete;
-    LevelLoader(LevelLoader&&) = default;
-    LevelLoader& operator=(LevelLoader&&) = default;
+    LevelLoader(LevelLoader&&) noexcept;
+    LevelLoader& operator=(LevelLoader&&) noexcept;
 
     static Result<LevelLoader> Load(const LevelDef& levelDef,
         FileFetcher& fileFetcher,
@@ -37,22 +42,19 @@ private:
     LevelLoader(CellMapLoader&& cellMapLoader,
         SpriteSequenceLoader&& spriteSeqLoader,
         BoundedVector<AudioClipLoader>&& audioClipLoaders,
-        BoundedVector<SpriteDef>&& spriteDefs)
-        : m_CellMapLoader(std::move(cellMapLoader)),
-          m_SpriteSeqLoader(std::move(spriteSeqLoader)),
-          m_AudioClipLoaders(std::move(audioClipLoaders)),
-          m_SpriteDefs(std::move(spriteDefs))
-    {
-    }
+        BoundedVector<FontLoader>&& fontLoaders,
+        BoundedVector<SpriteDef>&& spriteDefs);
 
     Result<BoundedVector<Sprite>> BuildSprites(
         const std::span<const SpriteFrameSequence> spriteFrameSeqs) const;
 
     Result<BoundedVector<AudioClip>> BuildAudioClips();
+    Result<BoundedVector<Font>> BuildFonts();
 
     CellMapLoader m_CellMapLoader;
     SpriteSequenceLoader m_SpriteSeqLoader;
     BoundedVector<AudioClipLoader> m_AudioClipLoaders;
+    BoundedVector<FontLoader> m_FontLoaders;
     BoundedVector<SpriteDef> m_SpriteDefs;
 
     bool m_Taken{ false };

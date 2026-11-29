@@ -2,6 +2,7 @@
 
 #include "Defer.h"
 #include "Font.h"
+#include "ResourceDefs.h"
 
 #include <SDL3/SDL_iostream.h>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -14,18 +15,14 @@ constexpr float kDefaultFontSize = 32.0f;
 } // namespace
 
 Result<FontLoader>
-FontLoader::Load(const FilePath& path, FileFetcher& fileFetcher)
+FontLoader::Load(const FontDef& fontDef, FileFetcher& fileFetcher)
 {
     // Create the resource name from the file path
 
-    const std::string_view stem = path.GetStem();
+    auto fetchResult = fileFetcher.Fetch(fontDef.FilePath);
+    GG_CHECK(fetchResult, "Failed to fetch file: {}", fontDef.FilePath);
 
-    GG_TRY(resName, ResourceName::Create(stem));
-
-    auto fetchResult = fileFetcher.Fetch(path);
-    GG_CHECK(fetchResult, "Failed to fetch file: {}", path);
-
-    return FontLoader(resName, std::move(*fetchResult));
+    return FontLoader(fontDef.Name, std::move(*fetchResult));
 }
 
 bool
@@ -79,5 +76,8 @@ FontLoader::Take()
         /*ptsize=*/kDefaultFontSize);
     GG_CHECKB(font, "Failed to load font: {}", SDL_GetError());
 
-    return Font(m_Name, Font::FontPtr(font), std::move(ioStreamPtr), std::move(*dataResult));
+    return Font(m_Name,
+        Font::FontPtr(font),
+        std::move(ioStreamPtr),
+        std::move(*dataResult));
 }

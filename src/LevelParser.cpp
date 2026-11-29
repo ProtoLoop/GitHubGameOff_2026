@@ -642,6 +642,60 @@ ParseAudioClips(const JsonObject& jobj)
 
     return audioClips;
 }
+
+Result<BoundedVector<FontDef>>
+ParseFonts(const JsonObject& jobj)
+{
+    JsonObject extensionsObj;
+    if(!jobj.TryGetObject("extensions", extensionsObj))
+    {
+        // Extensions object is optional - continue if not present.
+        return BoundedVector<FontDef>(0);
+    }
+
+    JsonArray fontsArray;
+    if(!extensionsObj.TryGetArray("fonts", fontsArray))
+    {
+        // Fonts array is optional - return an empty vector if not present.
+        return BoundedVector<FontDef>(0);
+    }
+
+    const size_t count = fontsArray.size();
+
+    BoundedVector<FontDef> fonts(count);
+
+    for(const JsonValue& value : fontsArray)
+    {
+        JsonObject font;
+        GG_CHECKB(value.TryGetObject(font),
+            "Failed to get font object (line:{})",
+            value.GetLine());
+
+        std::string_view nameStr;
+        GG_CHECKB(font.TryGetString("name", nameStr),
+            "Missing font name (line:{})",
+            font.GetLine());
+
+        GG_TRY(resName,
+            ResourceName::Create(nameStr),
+            "Failed to create resource name from {}",
+            nameStr);
+
+        std::string_view filePathStr;
+        GG_CHECKB(font.TryGetString("filePath", filePathStr),
+            "Missing font file path (line:{})",
+            font.GetLine());
+
+        GG_TRYB(filePath,
+            FilePath::Create(filePathStr),
+            "Failed to create file path from {}",
+            filePathStr);
+
+        fonts.push_back(FontDef{ .Name = resName, .FilePath = filePath });
+    }
+
+    return fonts;
+}
 } // namespace
 
 LevelParser::LevelParser(FetchRequestPtr&& fetchRequest)
@@ -809,6 +863,11 @@ LevelParser::Parse(std::vector<std::byte>&& data)
     auto audioClipDefsResult = ParseAudioClips(jobj);
     GG_CHECK(audioClipDefsResult, "Failed to parse audio clips (line:{})", jobj.GetLine());
 
+    // Fonts
+    // fonts is optional - it can be absent in the JSON
+    auto fontDefsResult = ParseFonts(jobj);
+    GG_CHECK(fontDefsResult, "Failed to parse fonts (line:{})", jobj.GetLine());
+    
     ParsedLevel parsedLevel(*optGridSize,
         std::move(*optTileSheetPaths),
         std::move(*optMaskSheetPaths),
@@ -819,7 +878,8 @@ LevelParser::Parse(std::vector<std::byte>&& data)
         std::move(*actorTypeDefsResult),
         std::move(*propDefsResult),
         std::move(*actorDefsResult),
-        std::move(*audioClipDefsResult));
+        std::move(*audioClipDefsResult),
+        std::move(*fontDefsResult));
 
     m_ParsedLevel = std::move(parsedLevel);
 

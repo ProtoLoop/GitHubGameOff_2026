@@ -30,7 +30,8 @@ private:
         BoundedVector<ActorTypeDef>&& actorTypeDefs,
         BoundedVector<PropInstanceDef>&& propInstDefs,
         BoundedVector<ActorInstanceDef>&& actorInstDefs,
-        BoundedVector<AudioClipDef>&& audioClipDefs)
+        BoundedVector<AudioClipDef>&& audioClipDefs,
+        BoundedVector<FontDef>&& fontDefs)
         : m_CellsPerSide(cellsPerSide),
           m_TileSheetPaths(std::move(tileSheetPaths)),
           m_MaskSheetPaths(std::move(maskSheetPaths)),
@@ -41,7 +42,8 @@ private:
           m_ActorTypeDefs(std::move(actorTypeDefs)),
           m_PropInstDefs(std::move(propInstDefs)),
           m_ActorInstDefs(std::move(actorInstDefs)),
-          m_AudioClipDefs(std::move(audioClipDefs))
+          m_AudioClipDefs(std::move(audioClipDefs)),
+          m_FontDefs(std::move(fontDefs))
     {
     }
 
@@ -56,6 +58,7 @@ private:
     BoundedVector<PropInstanceDef> m_PropInstDefs;
     BoundedVector<ActorInstanceDef> m_ActorInstDefs;
     BoundedVector<AudioClipDef> m_AudioClipDefs;
+    BoundedVector<FontDef> m_FontDefs;
     LevelDef m_LevelDef //
         {
             .CellMapDef //
@@ -71,6 +74,7 @@ private:
             .PropInstDefs{ m_PropInstDefs },
             .ActorInstDefs{ m_ActorInstDefs },
             .AudioClipDefs{ m_AudioClipDefs },
+            .FontDefs{ m_FontDefs },
         };
 };
 

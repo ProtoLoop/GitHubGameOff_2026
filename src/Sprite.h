@@ -28,7 +28,7 @@ public:
     /// Returns the size (width and height) of the sprite.
     glm::uvec2 GetSize() const { return m_SrcRect.Size(); }
 
-    /// Returns the rectangle defining the sprite within the texture atlas.
+    /// Returns the rectangle defining the bounds of the sprite within the texture atlas.
     const Rect& GetSrcRect() const { return m_SrcRect; }
 
     /// Returns the collision rectangles of the sprite.
@@ -56,6 +56,7 @@ public:
 
 private:
     friend class SpriteFrameSequence;
+    friend class Sprite;
 
     /// Constructs a sprite with the given bind group and rectangle.
     /// bindGroup is the bind group for the sprite's texture.
@@ -70,8 +71,10 @@ private:
         const glm::vec2& pivot,
         const glm::vec4& tint);
 
-    wgpu::BindGroup m_TextureBindGroup; // Bind group for the sprite's texture.
-    Rect m_SrcRect;                     // Source rectangle within the texture atlas.
+    // Bind group for the sprite's texture.
+    wgpu::BindGroup m_TextureBindGroup;
+    // Source rectangle within the texture atlas for the sprite.
+    Rect m_SrcRect;
     // Collection of collision rectangles of the sprite.
     // Collision rectangles are in "pivot-relative" space.
     // Pivot-relative space means that the origin (0,0) is at the sprite's pivot point.
@@ -83,6 +86,7 @@ private:
     glm::vec4 m_Tint;
 };
 
+/// Represents a sequence of sprite frames for a particular facing direction.
 class SpriteFrameSequence
 {
 public:
@@ -108,6 +112,7 @@ public:
 
 private:
     friend class SpriteSequenceLoader;
+    friend class Sprite;
 
     SpriteFrameSequence(const ResourceName& name,
         wgpu::BindGroup bindGroup,
@@ -140,6 +145,8 @@ private:
 /// and subsequent indices advance by 1 / (sequence count) turns.
 /// Playback selects the nearest direction based on the angle. Each sequence's frame count
 /// spans one complete animation cycle.
+///
+/// A sprite can also consist of a single image without multiple sequences.
 class Sprite
 {
 public:
@@ -152,6 +159,10 @@ public:
     Sprite(Sprite&&) = default;
     Sprite& operator=(Sprite&&) = default;
 
+    /// Convenience function to create a sprite from a single image texture.
+    static Result<Sprite> Create(
+        const ResourceName& name, wgpu::Texture texture, wgpu::BindGroup bindGroup);
+
     /// Returns the name of the sprite.
     const ResourceName& GetName() const;
 
@@ -162,6 +173,8 @@ public:
     /// Returns the sprite frame corresponding to the given phase and angle.
     /// phase is a value between 0 and 1 representing the progress through a sequence.
     /// angle is the direction (which maps to a sequence) for which to retrieve the sprite.
+    ///
+    /// For single-image sprites, the phase and angle are ignored.
     SpriteFrame GetFrame(const float phase, const Angle& angle) const;
 
 private:
@@ -169,9 +182,14 @@ private:
 
     Sprite(const ResourceName& name, BoundedVector<const SpriteFrameSequence*>&& spriteSeqs);
 
+    Sprite(const ResourceName& name, wgpu::Texture texture, wgpu::BindGroup bindGroup);
+
     ResourceName m_Name;
     // FIXME(KB) - borrow storage from global array of sequences.
     BoundedVector<const SpriteFrameSequence*> m_SpriteSequences;
+
+    wgpu::Texture m_Texture;
+    wgpu::BindGroup m_BindGroup;
 };
 
 /// Represents an instance of a sprite.

@@ -5,7 +5,7 @@
 #include <expected>
 #include <functional>
 
-template<class T = void>
+template<typename T = void>
 class [[nodiscard]] Result;
 
 template<>
@@ -51,7 +51,7 @@ private:
     }
 };
 
-template<class T>
+template<typename T>
 class [[nodiscard]] Result<T&>
 {
     using Ref = std::reference_wrapper<T>;
@@ -74,7 +74,7 @@ public:
     /// Borrows an existing object without extending its lifetime.
     /// Deducing U through U& rejects rvalues, even when T is const.
     /// Requiring U* to convert to T* rejects conversions that create temporaries.
-    template<class U>
+    template<typename U>
     // Exclude Result itself from being used as U
         requires(!std::is_same_v<std::remove_cvref_t<U>, Result>)
     // NOLINTNEXTLINE(google-explicit-constructor)
@@ -112,7 +112,7 @@ private:
     }
 };
 
-template<class T>
+template<typename T>
 class [[nodiscard]] Result
 {
     using Storage = std::expected<T, Result<>::ErrorType>;

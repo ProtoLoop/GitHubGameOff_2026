@@ -1295,3 +1295,20 @@ Date: 2026-11-29. Status: Accepted.
 tested on GitHub Pages using the same deployment process.
 
 See [staging and publication](../development.md#stage-a-github-pages-deployment).
+
+## Level-owned fonts and renderer text generation
+
+Date: 2026-11-29. Status: Accepted.
+
+`Level` owns font resources loaded from application-owned level extensions.
+`Font` manages the loaded font and its backing storage. `Renderer` converts
+text into GPU textures using SDL_ttf, keeping GPU resource creation with the
+rendering system.
+
+Generated text uses single-image sprites so it can share sprite submission
+and rendering. The caller owns these sprites and controls their lifetime
+independently of the font resource.
+
+See [fonts and text](../development.md#fonts-and-text),
+[Font](../../src/Font.h), [Renderer](../../src/Renderer.h), and
+[Sprite](../../src/Sprite.h).

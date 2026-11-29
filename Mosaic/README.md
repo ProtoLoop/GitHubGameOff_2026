@@ -43,10 +43,11 @@ cmake --build Mosaic/build
 python3 Mosaic/server.py --projects-root projects
 ```
 
-CMake provisions Deno automatically.
+CMake provisions Deno automatically. Build Mosaic before starting the server,
+which serves the generated files in `Mosaic/build/dist`.
 
-Open **http://localhost:8000/**. Stop any other server using port 8000 first,
-or pass `--port 8001` and open http://localhost:8001/.
+Open **http://localhost:8001/**. If port 8001 is already in use, pass
+`--port 8002` and open http://localhost:8002/.
 
 The top toolbar keeps project actions, undo/redo, and save status visible while
 you edit. Materials, layers, and map settings are in the left sidebar, with

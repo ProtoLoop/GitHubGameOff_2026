@@ -13,9 +13,7 @@ namespace wgpu
 class Texture;
 }
 
-class WebGpu;
-
-/// Represents a loaded font resource. Provides functionality to render text using the font.
+/// Represents a loaded font resource.
 class Font
 {
 public:
@@ -29,9 +27,6 @@ public:
     TTF_Font* GetFont() const { return m_Font.get(); }
 
     const ResourceName& GetName() const { return m_Name; }
-
-    Result<wgpu::Texture> RenderText(
-        WebGpu& webGpu, const std::string_view text, const float pointSize);
 
 private:
     friend class FontLoader;

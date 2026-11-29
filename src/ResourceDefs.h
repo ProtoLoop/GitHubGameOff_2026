@@ -19,8 +19,10 @@ struct SpriteFrameSequenceDef
     ResourceName Name;
     /// The file path to the texture containing the sprite frames.
     FilePath TexturePath;
+    // The source rectangle within the texture that contains the sprite frames.
     // If not present then use the entire texture.
     std::optional<Rect> OptSrcRect = std::nullopt;
+    /// The pixel dimensions of each frame within the sequence.
     std::optional<Dimension2D> OptSize = std::nullopt;
     /// Collision rectangles are normalized within the sprite's frame.
     /// 0,0 represents the top-left corner of the frame.
@@ -128,6 +130,14 @@ struct AudioClipDef
     FilePath FilePath;
 };
 
+struct FontDef
+{
+    /// The unique name of the font resource.
+    ResourceName Name;
+    /// The file path to the font.
+    FilePath FilePath;
+};
+
 struct LevelDef
 {
     CellMapDef CellMapDef;
@@ -138,6 +148,7 @@ struct LevelDef
     std::span<const PropInstanceDef> PropInstDefs;
     std::span<const ActorInstanceDef> ActorInstDefs;
     std::span<const AudioClipDef> AudioClipDefs;
+    std::span<const FontDef> FontDefs;
 
     Result<const SpriteFrameSequenceDef&> GetSpriteFrameSequenceDef(const ResourceName& name) const;
     Result<const SpriteDef&> GetSpriteDef(const ResourceName& name) const;

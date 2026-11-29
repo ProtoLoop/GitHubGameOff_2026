@@ -1,12 +1,14 @@
 #include "Renderer.h"
 
 #include "Defer.h"
+#include "Font.h"
 #include "GpuErrorScope.h"
 #include "Level.h"
 #include "WebGpu.h"
 
 #include <glm/ext/vector_float4.hpp>
 #include <glm/mat2x2.hpp>
+#include <SDL3_ttf/SDL_ttf.h>
 #include <string_view>
 #include <webgpu/webgpu_cpp.h>
 
@@ -591,6 +593,13 @@ Renderer::GetProjectionMatrix() const
 Result<>
 Renderer::QueueSprite(const SpriteFrame& spriteFrame, const Transform2D& transform)
 {
+    return QueueSprite(spriteFrame, transform, 0);
+}
+
+Result<>
+Renderer::QueueSprite(
+    const SpriteFrame& spriteFrame, const Transform2D& transform, const uint32_t priority)
+{
     GG_CHECKB(m_SpriteDrawQueue.size() < m_SpriteDrawQueue.capacity(),
         "Exceeded sprite draw queue");
 
@@ -599,6 +608,7 @@ Renderer::QueueSprite(const SpriteFrame& spriteFrame, const Transform2D& transfo
             .Transform = transform,
             .SpriteFrame = spriteFrame,
             .SortTieBreaker = m_SpriteDrawQueue.size(),
+            .Priority = priority,
         });
 
     return Result<>::Ok;
@@ -619,6 +629,42 @@ Renderer::QueueRectangle(
         });
 
     return Result<>::Ok;
+}
+
+Result<wgpu::Texture>
+Renderer::RenderText(const Font& font, const std::string_view text, const float fontSize) const
+{
+    constexpr SDL_Color kWhite{ .r = 255, .g = 255, .b = 255, .a = 255 };
+
+    // FIXME(KB) - this purges the glyph cache in SDL_ttf, which can be expensive if done
+    // frequently.
+    GG_CHECKB(TTF_SetFontSize(font.GetFont(), fontSize),
+        "Failed to set font size: {}",
+        SDL_GetError());
+
+    SDL_Surface* surface =
+        TTF_RenderText_Blended(font.GetFont(), text.data(), text.length(), kWhite);
+    GG_CHECKB(surface, "Failed to render text: {}", SDL_GetError());
+
+    auto cleanup = GG_DEFER
+    {
+        SDL_DestroySurface(surface);
+    };
+
+    const uint32_t width = static_cast<uint32_t>(surface->w);
+    const uint32_t height = static_cast<uint32_t>(surface->h);
+    const uint32_t rowPitch = static_cast<uint32_t>(surface->pitch);
+    const size_t size = static_cast<size_t>(surface->h) * static_cast<size_t>(surface->pitch);
+    const std::span<const std::byte> pixels(static_cast<const std::byte*>(surface->pixels), size);
+
+    return m_WebGpu->CreateTexture(width,
+        height,
+        rowPitch,
+        // SDL use ARGB format for the surface pixels,
+        // which is the same as BGRA8Unorm on little endian.
+        wgpu::TextureFormat::BGRA8Unorm,
+        pixels,
+        "TextTexture");
 }
 
 Result<wgpu::BindGroup>
@@ -754,6 +800,13 @@ Renderer::CommitSpriteDrawQueueToGpu()
         std::ranges::sort(m_SpriteDrawQueue,
             [](const SpriteDrawRecord& a, const SpriteDrawRecord& b)
             {
+                if(a.Priority != b.Priority)
+                {
+                    // Higher priority sprites are rendered on top of lower priority ones,
+                    // so render lower priority sprites first.
+                    return a.Priority < b.Priority;
+                }
+
                 const float aval = a.Transform.Pos.y - a.Transform.Pos.x;
                 const float bval = b.Transform.Pos.y - b.Transform.Pos.x;
 
@@ -770,6 +823,13 @@ Renderer::CommitSpriteDrawQueueToGpu()
         std::ranges::sort(m_SpriteDrawQueue,
             [](const SpriteDrawRecord& a, const SpriteDrawRecord& b)
             {
+                if(a.Priority != b.Priority)
+                {
+                    // Higher priority sprites are rendered on top of lower priority ones,
+                    // so render lower priority sprites first.
+                    return a.Priority < b.Priority;
+                }
+
                 const float aval = a.Transform.Pos.y;
                 const float bval = b.Transform.Pos.y;
 

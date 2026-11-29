@@ -309,6 +309,8 @@ private:
     BoundedVector<Tickable> m_Tickables{ kMaxEntities };
     BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
+    Result<Sprite> m_TitleSprite;
+
     float m_TimeAccum{ 0.0f };
 
     static constexpr uint64_t EntityRngSeed = 42;

@@ -7,6 +7,37 @@
 #include "Renderer.h"
 #include "ResourceDefs.h"
 
+namespace
+{
+constexpr const std::string_view kFontName_TitleFont{ "TitleFont" };
+constexpr float kTitleFontSize{ 128 };
+constexpr const std::string_view kTitleText{ "Graveyard Shift" };
+
+constexpr uint32_t kTextSpritePriority{ 100 };
+
+Result<Sprite>
+CreateTitleSprite(const Level& level, Renderer& renderer)
+{
+    auto titleFontResult = level.GetFont(kFontName_TitleFont);
+    GG_CHECKB(titleFontResult, "Failed to get title font");
+
+    auto titleTexResult = renderer.RenderText(*titleFontResult, kTitleText, kTitleFontSize);
+    GG_CHECKB(titleTexResult, "Failed to render title text");
+
+    auto titleTexBgResult = renderer.CreateSpriteTextureBindGroup(*titleTexResult);
+    GG_CHECKB(titleTexBgResult, "Failed to create title texture bind group");
+
+    auto titleName = ResourceName::Create("TitleSprite");
+    GG_CHECKB(titleName, "Failed to create title sprite resource name");
+
+    auto titleSpriteResult =
+        Sprite::Create(*titleName, std::move(*titleTexResult), std::move(*titleTexBgResult));
+    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
+
+    return std::move(*titleSpriteResult);
+}
+} // namespace
+
 Game::Game(Input& input,
     std::unique_ptr<Level>&& level,
     std::unique_ptr<Renderer>&& renderer,
@@ -79,6 +110,10 @@ Result<>
 Game::Begin()
 {
     GG_CHECKB(m_Stage == Stage::None, "Game has already begun");
+
+    auto titleSpriteResult = CreateTitleSprite(*m_Level, *m_Renderer);
+    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
+    m_TitleSprite = std::move(*titleSpriteResult);
 
     GG_CHECKB(QueueSpawnCaretaker(Transform2D{}), "Failed to spawn caretaker");
 
@@ -382,6 +417,11 @@ Game::Render()
             QueueCollisionRects(spriteFrame, transform);
         }
     }
+
+    GG_CHECKB(renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
+                  Transform2D{},
+                  kTextSpritePriority),
+        "Failed to queue title sprite");
 
     return Result<>::Ok;
 }

@@ -913,6 +913,9 @@
     }
   ],
   "extensions": {
+    "fonts": [
+      {"name":"TitleFont","filePath":"/assets/fonts/Eater/Eater-Regular.ttf"}
+    ],
     "audioClips": [
       {"name":"LostSoulCollect","filePath":"/assets/audio/dragon-studio-christmas-twinkle-effect-451850.mp3"},
       {"name":"LostSoulDropoff","filePath":"/assets/audio/u_jt9vdte8nd-magic-church-bell-293423.mp3"},
@@ -926,7 +929,10 @@
       {"name":"Wolf1","filePath":"/assets/audio/wolves/dragon-studio-howling-in-the-distance-515982.mp3"},
       {"name":"Wolf2","filePath":"/assets/audio/wolves/dragon-studio-wolf-howl-3-631453.mp3"},
       {"name":"Wolf3","filePath":"/assets/audio/wolves/dragon-studio-wolf-howl-359873.mp3"},
-      {"name":"Wolf4","filePath":"/assets/audio/wolves/freesound_community-dogs-howling-yelping-distance-far-05-37394.mp3"},
+      {
+        "name": "Wolf4",
+        "filePath": "/assets/audio/wolves/freesound_community-dogs-howling-yelping-distance-far-05-37394.mp3"
+      },
       {"name":"Peacock1","filePath":"/assets/audio/peacocks/alex_jauk-nearby-peacock-call-220346.mp3"},
       {"name":"Peacock2","filePath":"/assets/audio/peacocks/tanweraman-peacock-call-sound-effect-238053.mp3"},
       {"name":"Dog1","filePath":"/assets/audio/dogs/dragon-studio-distant-dog-barking-472373.mp3"},
