@@ -4,8 +4,6 @@
 #include "Sprite.h"
 #include "SpriteSequenceLoader.h"
 
-#include <memory>
-
 class Level;
 class Prop;
 class AudioPlayer;
@@ -36,7 +34,7 @@ public:
 
     Result<> Update();
 
-    Result<std::unique_ptr<Level>> Take();
+    Result<Level> Take();
 
 private:
     LevelLoader(CellMapLoader&& cellMapLoader,

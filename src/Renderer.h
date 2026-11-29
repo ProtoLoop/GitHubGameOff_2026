@@ -35,14 +35,14 @@ public:
         uint32_t SheetTilesPerSide;    // Number of tiles along each axis in of a tile sheet.
     };
 
-    static Result<std::unique_ptr<Renderer>> Create(const Params& params, const WebGpu& webGpu);
+    static Result<Renderer> Create(const Params& params, const WebGpu& webGpu);
 
     Renderer() = delete;
     Renderer(const Renderer&) = delete;
     ~Renderer() = default;
     Renderer& operator=(const Renderer&) = delete;
-    Renderer(Renderer&&) = delete;
-    Renderer& operator=(Renderer&&) = delete;
+    Renderer(Renderer&&) = default;
+    Renderer& operator=(Renderer&&) = default;
 
     /// Returns the number of pixels along each axis of a cell.
     uint32_t GetCellPixelsPerSide() const;

@@ -38,10 +38,7 @@ CreateTitleSprite(const Level& level, Renderer& renderer)
 }
 } // namespace
 
-Game::Game(Input& input,
-    std::unique_ptr<Level>&& level,
-    std::unique_ptr<Renderer>&& renderer,
-    AudioPlayer&& audioPlayer)
+Game::Game(Input& input, Level&& level, Renderer&& renderer, AudioPlayer&& audioPlayer)
     : m_Input(&input),
       m_Level(std::move(level)),
       m_Renderer(std::move(renderer)),
@@ -59,8 +56,8 @@ Game& Game::operator=(Game&&) noexcept = default;
 Result<Game>
 Game::Create(Input& input,
     const LevelDef& levelDef,
-    std::unique_ptr<Level>&& level,
-    std::unique_ptr<Renderer>&& renderer,
+    Level&& level,
+    Renderer&& renderer,
     AudioPlayer&& audioPlayer)
 {
     Game game(input, std::move(level), std::move(renderer), std::move(audioPlayer));
@@ -111,7 +108,7 @@ Game::Begin()
 {
     GG_CHECKB(m_Stage == Stage::None, "Game has already begun");
 
-    auto titleSpriteResult = CreateTitleSprite(*m_Level, *m_Renderer);
+    auto titleSpriteResult = CreateTitleSprite(m_Level, m_Renderer);
     GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
     m_TitleSprite = std::move(*titleSpriteResult);
 
@@ -174,7 +171,7 @@ Game::QueueSpawnProp(const std::string_view spriteName, const Transform2D& trans
 {
     GG_CHECKB(m_Props.size() < m_Props.capacity(), "Maximum number of props reached");
 
-    auto spriteResult = m_Level->GetSprite(spriteName);
+    auto spriteResult = m_Level.GetSprite(spriteName);
     GG_CHECKB(spriteResult, "Failed to get sprite: {}", spriteName);
 
     auto spriteInstanceResult = spriteResult->CreateInstance();
@@ -291,7 +288,7 @@ Game::Tick(const float deltaTime)
 
     const Caretaker& caretaker = GetCaretaker();
 
-    m_Renderer->SetView(caretaker.GetPos().x, caretaker.GetPos().y);
+    m_Renderer.SetView(caretaker.GetPos().x, caretaker.GetPos().y);
 
     GG_CHECK(Render());
 
@@ -403,11 +400,9 @@ Game::RemoveCollidable(const EntityId entityId)
 Result<>
 Game::Render()
 {
-    Renderer& renderer = *m_Renderer;
-
     for(Renderable& renderable : m_Renderables)
     {
-        GG_CHECK(renderable.Render(renderer));
+        GG_CHECK(renderable.Render(m_Renderer));
 
         if(m_DebugDraw)
         {
@@ -418,7 +413,7 @@ Game::Render()
         }
     }
 
-    GG_CHECKB(renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
                   Transform2D{},
                   kTextSpritePriority),
         "Failed to queue title sprite");
@@ -434,7 +429,7 @@ Game::QueueFrameRect(const SpriteFrame& spriteFrame, const Transform2D& transfor
     const Rectf drawRect =
         (Rectf{ spriteFrame.GetSize() } - spriteFrame.GetPivot()) * transform.Scale;
 
-    if(!m_Renderer->QueueRectangle(drawRect, transform, kYellow))
+    if(!m_Renderer.QueueRectangle(drawRect, transform, kYellow))
     {
         GG_ERROR("Failed to queue rectangle for prop");
     }
@@ -449,7 +444,7 @@ Game::QueueCollisionRects(const SpriteFrame& spriteFrame, const Transform2D& tra
     {
         const Rectf drawRect = colRect * transform.Scale;
 
-        if(!m_Renderer->QueueRectangle(drawRect, transform, kMagenta))
+        if(!m_Renderer.QueueRectangle(drawRect, transform, kMagenta))
         {
             GG_ERROR("Failed to queue rectangle for prop collision rect");
             break;
@@ -477,13 +472,13 @@ ProjectRect(const Rectf& rect,
 void
 Game::CheckCollisions()
 {
-    const float cellPixPerSide = static_cast<float>(m_Renderer->GetCellPixelsPerSide());
+    const float cellPixPerSide = static_cast<float>(m_Renderer.GetCellPixelsPerSide());
 
     // Y flip the projected map coords to convert from map space +Y up/North to screen space +Y
     // down.
     const glm::vec2 pixelScale = glm::vec2(1, -1) * cellPixPerSide;
 
-    const glm::mat2x2& proj = m_Renderer->GetProjectionMatrix();
+    const glm::mat2x2& proj = m_Renderer.GetProjectionMatrix();
 
     Caretaker& caretaker = GetCaretaker();
 

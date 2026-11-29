@@ -10,8 +10,6 @@
 #include "WebGpu.h"
 
 #include <cstdint>
-#include <memory>
-#include <numbers>
 #include <optional>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_timer.h>
@@ -80,15 +78,13 @@ struct App
     struct LoadingState
     {
         LoadingState(const FilePath& levelPath,
-            std::unique_ptr<FileFetcher> fileFetcher,
-            std::unique_ptr<Renderer> renderer,
+            Renderer renderer,
             AudioPlayer&& audioPlayer,
             class WebGpu& webGpu)
-            : FileFetcher(std::move(fileFetcher)),
-              Renderer(std::move(renderer)),
+            : Renderer(std::move(renderer)),
               AudioPlayer(std::move(audioPlayer)),
               WebGpu(&webGpu),
-              LevelParser(LevelParser::Fetch(levelPath, *FileFetcher))
+              LevelParser(LevelParser::Fetch(levelPath, FileFetcher))
         {
             GG_ASSERT(LevelParser, "Failed to initialize level parser");
         }
@@ -101,10 +97,8 @@ struct App
             Failed
         };
 
-        // Had to allocate FileFetcher and Renderer on the heap
-        // because they are too large to be allocated inline when running web assembly.
-        std::unique_ptr<FileFetcher> FileFetcher;
-        std::unique_ptr<Renderer> Renderer;
+        FileFetcher FileFetcher;
+        Renderer Renderer;
         AudioPlayer AudioPlayer;
         class WebGpu* WebGpu;
         Result<LevelParser> LevelParser;
@@ -135,8 +129,8 @@ struct App
                         GG_CHECK(ParsedLevel, "Failed to take parsed level");
 
                         LevelLoader = LevelLoader::Load(ParsedLevel->GetLevelDef(),
-                            *FileFetcher,
-                            *Renderer,
+                            FileFetcher,
+                            Renderer,
                             *WebGpu,
                             AudioPlayer);
 
@@ -192,15 +186,6 @@ struct App
 
 std::optional<App> App::m_App;
 
-[[maybe_unused]] float
-TurnsToRadians(uint32_t turns)
-{
-    return 2.0f
-        * std::numbers::pi_v<float>
-        * static_cast<float>(turns)
-        / static_cast<float>(std::numeric_limits<uint32_t>::max());
-}
-
 Result<>
 App::Update()
 {
@@ -253,7 +238,6 @@ App::Update()
                 kLevelFilePath);
 
             m_State.emplace<LoadingState>(levelPath,
-                std::make_unique<FileFetcher>(),
                 std::move(*rendererResult),
                 std::move(*audioPlayerResult),
                 WebGpu);
@@ -281,7 +265,7 @@ App::Update()
             GG_CHECKB(levelResult, "Failed to load level");
 
             // Save the references to systems prior to destroying the old state
-            std::unique_ptr<Renderer> renderer = std::move(oldState.Renderer);
+            Renderer renderer = std::move(oldState.Renderer);
             AudioPlayer audioPlayer = std::move(oldState.AudioPlayer);
 
             auto gameResult = Game::Create(Input,

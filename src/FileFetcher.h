@@ -1,6 +1,6 @@
 #pragma once
 
-#include "InlineVector.h"
+#include "BoundedVector.h"
 #include "NameTypes.h"
 #include "Result.h"
 
@@ -161,7 +161,7 @@ private:
 
     static constexpr size_t kRequestHeapSize = 256;
 
-    InlineVector<FileFetchRequest, kRequestHeapSize> m_RequestHeap;
+    BoundedVector<FileFetchRequest> m_RequestHeap{ kRequestHeapSize };
 
     FileFetchRequest* m_FreeList{ nullptr };
     FileFetchRequest* m_PendingList{ nullptr };

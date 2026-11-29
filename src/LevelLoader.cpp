@@ -221,7 +221,7 @@ LevelLoader::LevelLoader(CellMapLoader&& cellMapLoader,
 
 LevelLoader::~LevelLoader() = default;
 LevelLoader::LevelLoader(LevelLoader&&) noexcept = default;
-LevelLoader& LevelLoader::operator=(LevelLoader&&) noexcept= default;
+LevelLoader& LevelLoader::operator=(LevelLoader&&) noexcept = default;
 
 Result<LevelLoader>
 LevelLoader::Load(const LevelDef& levelDef,
@@ -344,7 +344,7 @@ LevelLoader::Update()
     return Result<>::Ok;
 }
 
-Result<std::unique_ptr<Level>>
+Result<Level>
 LevelLoader::Take()
 {
     GG_CHECKB(!IsPending(), "Level is still loading");
@@ -362,15 +362,15 @@ LevelLoader::Take()
 
     auto audioClipsResult = BuildAudioClips();
     GG_CHECK(audioClipsResult, "Failed to build audio clips");
-    
+
     auto fontsResult = BuildFonts();
     GG_CHECK(fontsResult, "Failed to build fonts");
 
-    return std::unique_ptr<Level>(new Level(std::move(*cellMapResult),
+    return Level(std::move(*cellMapResult),
         std::move(*spriteSeqsResult),
         std::move(*spritesResult),
         std::move(*audioClipsResult),
-        std::move(*fontsResult)));
+        std::move(*fontsResult));
 }
 
 // private:

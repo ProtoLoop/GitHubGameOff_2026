@@ -7,6 +7,7 @@
 #include "Level.h"
 #include "Prop.h"
 #include "Random.h"
+#include "Renderer.h"
 
 #include <memory>
 #include <variant>
@@ -194,8 +195,8 @@ public:
 
     static Result<Game> Create(Input& input,
         const LevelDef& levelDef,
-        std::unique_ptr<Level>&& level,
-        std::unique_ptr<Renderer>&& renderer,
+        Level&& level,
+        Renderer&& renderer,
         AudioPlayer&& audioPlayer);
 
     Result<> Begin();
@@ -203,11 +204,11 @@ public:
     Input& GetInput() { return *m_Input; }
     const Input& GetInput() const { return *m_Input; }
 
-    Renderer& GetRenderer() { return *m_Renderer; }
-    const Renderer& GetRenderer() const { return *m_Renderer; }
+    Renderer& GetRenderer() { return m_Renderer; }
+    const Renderer& GetRenderer() const { return m_Renderer; }
 
-    Level& GetLevel() { return *m_Level; }
-    const Level& GetLevel() const { return *m_Level; }
+    Level& GetLevel() { return m_Level; }
+    const Level& GetLevel() const { return m_Level; }
 
     AudioPlayer& GetAudioPlayer() { return m_AudioPlayer; }
     const AudioPlayer& GetAudioPlayer() const { return m_AudioPlayer; }
@@ -252,10 +253,7 @@ private:
         Running,
     };
 
-    Game(Input& input,
-        std::unique_ptr<Level>&& level,
-        std::unique_ptr<Renderer>&& renderer,
-        AudioPlayer&& audioPlayer);
+    Game(Input& input, Level&& level, Renderer&& renderer, AudioPlayer&& audioPlayer);
 
     Result<> TickEntities(float deltaTime);
 
@@ -286,8 +284,8 @@ private:
     Stage m_Stage{ Stage::None };
 
     Input* m_Input;
-    std::unique_ptr<Level> m_Level;
-    std::unique_ptr<Renderer> m_Renderer;
+    Level m_Level;
+    Renderer m_Renderer;
     AudioPlayer m_AudioPlayer;
 
     // Keep the single caretaker in stable storage so move operations do not invalidate references.

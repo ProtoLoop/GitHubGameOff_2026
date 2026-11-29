@@ -552,10 +552,10 @@ CreateRectangleShaderBindGroup0(const wgpu::Device& gpuDevice,
 }
 } // namespace
 
-Result<std::unique_ptr<Renderer>>
+Result<Renderer>
 Renderer::Create(const Params& params, const WebGpu& webGpu)
 {
-    return std::unique_ptr<Renderer>(new Renderer{ params, webGpu });
+    return Renderer{ params, webGpu };
 }
 
 Renderer::Renderer(const Params& params, const WebGpu& webGpu)
