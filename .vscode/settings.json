@@ -8,6 +8,6 @@
     "C_Cpp.intelliSenseEngine": "disabled",
     "C_Cpp.errorSquiggles": "disabled",
     "clangd.arguments": [
-        "--query-driver=${workspaceFolder}/build/toolchains/**/em++"
+        "--query-driver=${env:EMSDK}/em++"
     ]
 }

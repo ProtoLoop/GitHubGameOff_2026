@@ -51,7 +51,7 @@ The current structure and limitations are described in [development guide](../de
 
 ## Project-local web toolchain
 
-Date: 2026-11-02. Status: Accepted.
+Date: 2026-11-02. Status: Superseded by [Installed Emscripten toolchain](#installed-emscripten-toolchain).
 
 Web builds need a consistent compiler without requiring each developer to
 install and activate Emscripten or supply machine-specific SDK paths. Package
@@ -71,7 +71,7 @@ storage. Python, CMake, Ninja, and clang-tidy remain host prerequisites.
 
 This extends the [bootstrap foundation](#bootstrap-platform-and-build-foundation)
 with an explicit toolchain owner, following [clear responsibility](principles.md).
-The layout and offline behavior are described in [development guide](../development.md#web-compiler-provisioning).
+Current toolchain setup is described in the [development guide](../development.md#web-toolchain).
 
 ## Mosaic project folders and HTTP persistence
 
@@ -1274,3 +1274,14 @@ Development and deployment use the same process. JavaScript handles
 versioning so C++ paths remain unchanged.
 
 See [browser cache behavior](../development.md#browser-cache-behavior).
+
+## Installed Emscripten toolchain
+
+Date: 2026-11-28. Status: Accepted.
+
+Web builds use the development environment's installed Emscripten and its supplied
+CMake toolchain file. This removes project-maintained SDK downloads and tool
+configuration. The development environment owns the compiler version and its
+dependencies.
+
+See [web toolchain setup](../development.md#web-toolchain).

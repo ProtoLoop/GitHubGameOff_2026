@@ -22,6 +22,7 @@ in VS Code's environment.
 | --- | --- |
 | Git | Checkout and pinned submodules |
 | CMake 3.27+ and Ninja | All builds |
+| Emscripten | Browser builds, with `EMSDK` set as described under [Web toolchain](#web-toolchain) |
 | Python 3 | Web compiler and local game server (3.9+ for Mosaic) |
 | clang-tidy | Game builds, enabled by default |
 | Xcode Command Line Tools with C++23-capable Apple Clang | Native macOS builds (`xcode-select --install`) |
@@ -33,15 +34,14 @@ Initialize the dependencies once after cloning:
 git submodule update --init --recursive
 ```
 
-The first game configure may download Dawn dependencies. Browser builds also
-provision Emscripten and Node automatically. Mosaic provisions Deno. Allow
-network access for initial setup. No separate SDK activation or npm install is
-needed.
+The first game configure may download Dawn dependencies. Mosaic provisions Deno.
+Allow network access for initial setup. Install Emscripten before configuring a
+browser build.
 
 ### Browser
 
 ```sh
-cmake -S . -B build/web -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=Emscripten.cmake
+cmake -S . -B build/web -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="$EMSDK/cmake/Modules/Platform/Emscripten.cmake"
 cmake --build build/web --config Debug
 python3 HttpServer.py
 ```
@@ -103,6 +103,10 @@ Open the source checkout in VS Code. Install the recommended extensions from
 
 The C/C++ Extension Pack is optional. The workspace uses clangd for IntelliSense.
 Ensure the clangd executable is installed as well as its extension.
+
+Start VS Code from the development environment so CMake Tools and clangd inherit
+`EMSDK` and the tools on `PATH`. Opening a terminal inside VS Code does not change
+the environment of its already-running extensions.
 
 1. Run **CMake: Select a Kit** and **CMake: Select Variant** using the table below.
 2. Run **CMake: Configure**, then **CMake: Build**.
@@ -222,31 +226,19 @@ formatting requires clang-format 21+ and uses the checked-in `.clang-format`.
 | Configured only from the command line | Copy the platform's `compile_commands.json` to `build/compile_commands.json` for clangd. CMake Tools normally does this automatically. |
 | Changed toolchains or moved the checkout | Use a fresh build directory. Do not share CMake caches between machines or filesystem locations. |
 
-### Web compiler provisioning
+### Web toolchain
 
-[Emscripten.cmake](../Emscripten.cmake) and
-[ProvisionEmscripten.cmake](../ProvisionEmscripten.cmake) provision Emscripten
-5.0.7 and Node.js 22.16.0. Supported compiler hosts are macOS and Linux arm64/x64,
-and Windows x64. This does not imply native game support on those platforms.
+Web builds use the installed Emscripten toolchain. Set `EMSDK` to the directory
+containing `em++` and `cmake/Modules/Platform/Emscripten.cmake`. For the Nix
+`emscripten` package, this is `${pkgs.emscripten}/share/emscripten` in the shell
+definition. The development environment determines the compiler version.
 
-When migrating from a system Emscripten installation, remove the generated
-`build/web` directory once and configure again. Routine platform or configuration
-switches do not need this cleanup.
+CMake uses Emscripten's supplied toolchain file. clang-tidy uses the sysroot
+reported by that toolchain, and clangd queries `$EMSDK/em++` for system headers.
 
-### Toolchain cache and offline builds
-
-Archives live in `build/toolchains/archives` and extracted tools in
-`build/toolchains/<host>/emscripten-5.0.7-node-22.16.0`. Deleting `build/web`
-retains this cache.
-
-To use another cache, configure with `-DGAMEOFF_TOOLCHAIN_CACHE=/absolute/path`.
-For offline provisioning, put the required archives in that cache's `archives/`
-and add `-DGAMEOFF_TOOLCHAIN_OFFLINE=ON`. Missing-archive errors give the expected
-filename and URL. Archives are checked against pinned SHA-256 hashes.
-
-This covers the web toolchain only. Dawn and any other downloaded dependencies
-must also be available locally. Dawn checks dependencies on the first configure
-of each build directory and whenever its pinned revision changes.
+After changing Emscripten installations, select the Web variant and run
+**CMake: Delete Cache and Reconfigure** in VS Code. Old downloads under
+`build/toolchains` are no longer used and can be removed.
 
 ### Browser cache behavior
 

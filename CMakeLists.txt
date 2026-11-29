@@ -87,6 +87,8 @@ set(DAWN_BUILD_SAMPLES OFF CACHE BOOL "Disable Dawn samples" FORCE)
 set(DAWN_BUILD_TESTS OFF CACHE BOOL "Disable Dawn tests" FORCE)
 set(TINT_BUILD_TESTS OFF CACHE BOOL "Disable Tint tests" FORCE)
 set(DAWN_USE_GLFW OFF CACHE BOOL "Disable GLFW" FORCE)
+# The game uses WebGPU headers, so it does not need Dawn's C++ module.
+set(DAWN_SUPPORTS_CXX_MODULES OFF CACHE BOOL "Disable Dawn C++ module" FORCE)
 
 # Cache the fetched Dawn revision per build directory to avoid slow dependency
 # checks on every configure. Fetch again for a fresh build or a changed revision.
@@ -132,8 +134,8 @@ if(ENABLE_CLANG_TIDY)
         foreach(language C CXX)
             list(APPEND CMAKE_${language}_CLANG_TIDY
                 "--extra-arg=--target=wasm32-unknown-emscripten"
-                "--extra-arg=--sysroot=${GAMEOFF_EM_ROOT}/cache/sysroot"
-                "--extra-arg=-isystem${GAMEOFF_EM_ROOT}/cache/sysroot/include/compat"
+                "--extra-arg=--sysroot=${EMSCRIPTEN_SYSROOT}"
+                "--extra-arg=-isystem${EMSCRIPTEN_SYSROOT}/include/compat"
             )
         endforeach()
     endif()
