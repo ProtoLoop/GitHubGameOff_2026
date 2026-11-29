@@ -31,7 +31,6 @@ override logicalTargetWidth: f32;   // Logical width of the render target in pix
 override logicalTargetHeight: f32;  // Logical height of the render target in pixels
 override cellPixelsPerSide: u32;    // Number of pixels along each axis of a cell
 override sheetTilesPerSide: u32;    // Number of tiles along each axis in the tile sheet
-override shadowPass: u32;           // Indicates whether the current pass is a shadow pass (1 for shadow, 0 otherwise)
     
 const cellVerts = array<vec2f, 6>(
     vec2f(0.0, 0.0),

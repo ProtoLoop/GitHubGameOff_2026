@@ -105,6 +105,23 @@ Diag::ShowAlert()
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "There was an error", nullptr);
 }
 
+std::string_view
+Diag::GetRelativePath(const char* path)
+{
+    std::string_view relativePath{ path };
+    const size_t filenameSeparator = relativePath.find_last_of("/\\");
+    if(filenameSeparator != std::string_view::npos && filenameSeparator > 0)
+    {
+        const size_t parentSeparator =
+            relativePath.find_last_of("/\\", filenameSeparator - 1);
+        if(parentSeparator != std::string_view::npos)
+        {
+            relativePath.remove_prefix(parentSeparator + 1);
+        }
+    }
+    return relativePath;
+}
+
 void
 Diag::InstallLogOutputInterceptor()
 {

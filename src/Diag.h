@@ -57,17 +57,7 @@ public:
         }
 
         // Extract the relative path from the full file path to make log output more concise.
-        std::string_view relativePath{ file };
-        const size_t filenameSeparator = relativePath.find_last_of("/\\");
-        if(filenameSeparator != std::string_view::npos && filenameSeparator > 0)
-        {
-            const size_t parentSeparator =
-                relativePath.find_last_of("/\\", filenameSeparator - 1);
-            if(parentSeparator != std::string_view::npos)
-            {
-                relativePath.remove_prefix(parentSeparator + 1);
-            }
-        }
+        const std::string_view relativePath = GetRelativePath(file);
 
         const char* relativePathCStr = relativePath.data();
 
@@ -83,6 +73,8 @@ public:
     static bool IsDebuggerAttached();
 
     static void ShowAlert();
+
+    static std::string_view GetRelativePath(const char* path);
 
 private:
 

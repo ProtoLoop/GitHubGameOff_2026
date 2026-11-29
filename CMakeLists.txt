@@ -171,6 +171,8 @@ set(GAMEOFF_SOURCES
     src/Game.h
     src/Game.cpp
     src/Geometry2D.h
+    src/GpuErrorScope.h
+    src/GpuErrorScope.cpp
     src/InlineString.h
     src/InlineVector.h
     src/Input.h

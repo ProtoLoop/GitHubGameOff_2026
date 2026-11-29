@@ -1,6 +1,7 @@
 #include "Renderer.h"
 
 #include "Defer.h"
+#include "GpuErrorScope.h"
 #include "Level.h"
 #include "WebGpu.h"
 
@@ -21,12 +22,6 @@ struct ShaderInfo
 #include "Shaders/RectangleShader.wgsl"
 #include "Shaders/SpriteShader.wgsl"
 #include "Shaders/TileMapShader.wgsl"
-
-const ShaderInfo kSpriteShaderInfo{ .Label = "SpriteShader", .Code = kSpriteShaderCode };
-const ShaderInfo kSpriteShadowShaderInfo{ .Label = "SpriteShadowShader",
-    .Code = kSpriteShaderCode };
-const ShaderInfo kTileMapShaderInfo{ .Label = "TileMapShader", .Code = kTileMapShaderCode };
-const ShaderInfo kRectangleShaderInfo{ .Label = "RectangleShader", .Code = kRectangleShaderCode };
 
 constexpr uint32_t kVerticesPerQuad = 6;
 
@@ -154,7 +149,8 @@ CreateRenderPipeline(const wgpu::Device& gpuDevice,
     wgpu::TextureFormat targetFormat,
     const ShaderInfo& shaderInfo,
     const wgpu::PipelineLayout& pipelineLayout,
-    const std::span<const wgpu::ConstantEntry> vsConstantEntries)
+    const std::span<const wgpu::ConstantEntry> vsConstantEntries,
+    const std::span<const wgpu::ConstantEntry> fsConstantEntries)
 {
     wgpu::FrontFace frontFace = wgpu::FrontFace::CW;
 
@@ -211,8 +207,8 @@ CreateRenderPipeline(const wgpu::Device& gpuDevice,
         {
             .module = shader,
             .entryPoint = fragmentEntry,
-            .constantCount = static_cast<uint32_t>(vsConstantEntries.size()),
-            .constants = vsConstantEntries.data(),
+            .constantCount = static_cast<uint32_t>(fsConstantEntries.size()),
+            .constants = fsConstantEntries.data(),
             .targetCount = 1,
             .targets = &colorTargetState,
         };
@@ -248,7 +244,203 @@ CreateRenderPipeline(const wgpu::Device& gpuDevice,
         .fragment = &fragmentState,
     };
 
-    return gpuDevice.CreateRenderPipeline(&desc);
+    auto pipeline = gpuDevice.CreateRenderPipeline(&desc);
+
+    return pipeline;
+}
+
+/// NOTE: Safari barfs if we configure pipeline overrides that aren't used in a shader stage.
+// E.g. if we pass "foo" as an override but the fragment shader doesn't use it, Safari will
+// complain. Each stage (vertex/fragment) needs its own set of overrides.
+
+Result<wgpu::RenderPipeline>
+CreateSpritePipeline(const wgpu::Device& gpuDevice,
+    const wgpu::PipelineLayout& pipelineLayout,
+    const wgpu::TextureFormat targetFormat,
+    const Renderer::Params& params)
+{
+    constexpr ShaderInfo kShaderInfo{ .Label = "SpriteShader", .Code = kSpriteShaderCode };
+
+    // Vertex shader overrides
+    const wgpu::ConstantEntry vsOverrides[] //
+        {
+            {
+                .key = "logicalTargetWidth",
+                .value = static_cast<double>(params.LogicalDisplayWidth),
+            },
+            {
+                .key = "logicalTargetHeight",
+                .value = static_cast<double>(params.LogicalDisplayHeight),
+            },
+            {
+                .key = "cellPixelsPerSide",
+                .value = static_cast<double>(params.CellPixelsPerSide),
+            },
+            {
+                .key = kPipelineOverrideKey_shadowPass,
+                .value = 0,
+            },
+        };
+
+    // Fragment shader overrides
+    const wgpu::ConstantEntry fsOverrides[] //
+        {
+            {
+                .key = kPipelineOverrideKey_shadowPass,
+                .value = 0,
+            },
+        };
+
+    GG_GPU_ERROR_SCOPE(gpuDevice, kShaderInfo.Label);
+
+    auto pipelineResult = CreateRenderPipeline(gpuDevice,
+        targetFormat,
+        kShaderInfo,
+        pipelineLayout,
+        vsOverrides,
+        fsOverrides);
+
+    GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kShaderInfo.Label);
+
+    return pipelineResult;
+}
+
+Result<wgpu::RenderPipeline>
+CreateSpriteShadowPipeline(const wgpu::Device& gpuDevice,
+    const wgpu::PipelineLayout& pipelineLayout,
+    const wgpu::TextureFormat targetFormat,
+    const Renderer::Params& params)
+{
+    constexpr ShaderInfo kShaderInfo{ .Label = "SpriteShadowShader", .Code = kSpriteShaderCode };
+
+    // Vertex shader overrides
+    const wgpu::ConstantEntry vsOverrides[] //
+        {
+            {
+                .key = "logicalTargetWidth",
+                .value = static_cast<double>(params.LogicalDisplayWidth),
+            },
+            {
+                .key = "logicalTargetHeight",
+                .value = static_cast<double>(params.LogicalDisplayHeight),
+            },
+            {
+                .key = "cellPixelsPerSide",
+                .value = static_cast<double>(params.CellPixelsPerSide),
+            },
+            {
+                .key = kPipelineOverrideKey_shadowPass,
+                .value = 1,
+            },
+        };
+
+    // Fragment shader overrides
+    const wgpu::ConstantEntry fsOverrides[] //
+        {
+            {
+                .key = kPipelineOverrideKey_shadowPass,
+                .value = 1,
+            },
+        };
+
+    GG_GPU_ERROR_SCOPE(gpuDevice, kShaderInfo.Label);
+
+    auto pipelineResult = CreateRenderPipeline(gpuDevice,
+        targetFormat,
+        kShaderInfo,
+        pipelineLayout,
+        vsOverrides,
+        fsOverrides);
+
+    GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kShaderInfo.Label);
+
+    return pipelineResult;
+}
+
+Result<wgpu::RenderPipeline>
+CreateTileMapPipeline(const wgpu::Device& gpuDevice,
+    const wgpu::TextureFormat targetFormat,
+    const Renderer::Params& params)
+{
+    const ShaderInfo kShaderInfo{ .Label = "TileMapShader", .Code = kTileMapShaderCode };
+
+    // Vertex shader overrides
+    const wgpu::ConstantEntry vsOverrides[] //
+        {
+            {
+                .key = "logicalTargetWidth",
+                .value = static_cast<double>(params.LogicalDisplayWidth),
+            },
+            {
+                .key = "logicalTargetHeight",
+                .value = static_cast<double>(params.LogicalDisplayHeight),
+            },
+            {
+                .key = "cellPixelsPerSide",
+                .value = static_cast<double>(params.CellPixelsPerSide),
+            },
+            {
+                .key = "sheetTilesPerSide",
+                .value = static_cast<double>(params.SheetTilesPerSide),
+            },
+        };
+
+    // Fragment shader overrides (empty)
+    const std::span<const wgpu::ConstantEntry> fsOverrides;
+
+    GG_GPU_ERROR_SCOPE(gpuDevice, kShaderInfo.Label);
+
+    auto pipelineResult = CreateRenderPipeline(gpuDevice,
+        targetFormat,
+        kShaderInfo,
+        nullptr,
+        vsOverrides,
+        fsOverrides);
+
+    GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kShaderInfo.Label);
+
+    return pipelineResult;
+}
+
+Result<wgpu::RenderPipeline>
+CreateRectanglePipeline(const wgpu::Device& gpuDevice,
+    const wgpu::TextureFormat targetFormat,
+    const Renderer::Params& params)
+{
+    const ShaderInfo kShaderInfo{ .Label = "RectangleShader", .Code = kRectangleShaderCode };
+
+    // Vertex shader overrides
+    const wgpu::ConstantEntry vsOverrides[] //
+        {
+            {
+                .key = "logicalTargetWidth",
+                .value = static_cast<double>(params.LogicalDisplayWidth),
+            },
+            {
+                .key = "logicalTargetHeight",
+                .value = static_cast<double>(params.LogicalDisplayHeight),
+            },
+            {
+                .key = "cellPixelsPerSide",
+                .value = static_cast<double>(params.CellPixelsPerSide),
+            },
+        };
+
+    // Fragment shader overrides (empty)
+    const std::span<const wgpu::ConstantEntry> fsOverrides;
+
+    GG_GPU_ERROR_SCOPE(gpuDevice, kShaderInfo.Label);
+
+    auto pipelineResult = CreateRenderPipeline(gpuDevice,
+        targetFormat,
+        kShaderInfo,
+        nullptr,
+        vsOverrides,
+        fsOverrides);
+
+    GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kShaderInfo.Label);
+
+    return pipelineResult;
 }
 
 wgpu::RenderPassEncoder
@@ -773,59 +965,14 @@ Renderer::SetViewport(const wgpu::Texture& renderTarget,
     return Result<>::Ok;
 }
 
-namespace
-{
-enum class ShadowPass : bool
-{
-    Disabled = false,
-    Enabled = true
-};
-
-template<size_t N>
-std::array<wgpu::ConstantEntry, N>
-MakeConstantEntries(const std::pair<const char*, double> (&overrides)[N],
-    const ShadowPass shadowPass)
-{
-    std::array<wgpu::ConstantEntry, N> entries{};
-    for(size_t i = 0; i < N; ++i)
-    {
-        entries[i].key = overrides[i].first;
-        entries[i].value = overrides[i].second;
-    }
-
-    wgpu::ConstantEntry* shadowPassEntry = nullptr;
-
-    for(wgpu::ConstantEntry& entry : entries)
-    {
-        if(std::string_view(entry.key) == kPipelineOverrideKey_shadowPass)
-        {
-            shadowPassEntry = &entry;
-            break;
-        }
-    }
-
-    if(GG_VERIFYB(shadowPassEntry))
-    {
-        shadowPassEntry->value = shadowPass == ShadowPass::Enabled ? 1.0 : 0.0;
-    }
-
-    return entries;
-}
-} // namespace
-
 Result<>
 Renderer::EnsurePipelines()
 {
     const wgpu::TextureFormat targetFormat = m_WebGpu->GetSwapchainTextureViewFormat();
 
-    const std::pair<const char*, double> overrides[] //
-        {
-            { "logicalTargetWidth", static_cast<double>(m_Params.LogicalDisplayWidth) },
-            { "logicalTargetHeight", static_cast<double>(m_Params.LogicalDisplayHeight) },
-            { "cellPixelsPerSide", static_cast<double>(m_Params.CellPixelsPerSide) },
-            { "sheetTilesPerSide", static_cast<double>(m_Params.SheetTilesPerSide) },
-            { kPipelineOverrideKey_shadowPass, 0 },
-        };
+    // Safari barfs if we condfigure pipeline overrides that aren't used in a shader stage.
+    // E.g. if we pass "foo" as an override but the fragment shader doesn't use it, Safari will
+    // complain. Each stage (vertex/fragment) needs its own set of overrides.
 
     if(!m_SpriteShaderPipelineLayout)
     {
@@ -837,57 +984,36 @@ Renderer::EnsurePipelines()
 
     if(!m_SpritePipeline || m_RenderTargetFormat != targetFormat)
     {
-        auto constantEntries = MakeConstantEntries(overrides, ShadowPass::Disabled);
-
-        auto pipelineResult = CreateRenderPipeline(m_WebGpu->GetDevice(),
-            targetFormat,
-            kSpriteShaderInfo,
+        auto pipelineResult = CreateSpritePipeline(m_WebGpu->GetDevice(),
             m_SpriteShaderPipelineLayout,
-            constantEntries);
-        GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kSpriteShaderInfo.Label);
+            targetFormat,
+            m_Params);
+        GG_CHECK(pipelineResult);
         m_SpritePipeline = std::move(*pipelineResult);
     }
 
     if(!m_SpriteShadowPipeline || m_RenderTargetFormat != targetFormat)
     {
-        auto constantEntries = MakeConstantEntries(overrides, ShadowPass::Enabled);
-
-        auto pipelineResult = CreateRenderPipeline(m_WebGpu->GetDevice(),
-            targetFormat,
-            kSpriteShadowShaderInfo,
+        auto pipelineResult = CreateSpriteShadowPipeline(m_WebGpu->GetDevice(),
             m_SpriteShaderPipelineLayout,
-            constantEntries);
-        GG_CHECK(pipelineResult,
-            "Failed to create render pipeline: {}",
-            kSpriteShadowShaderInfo.Label);
+            targetFormat,
+            m_Params);
+        GG_CHECK(pipelineResult);
         m_SpriteShadowPipeline = std::move(*pipelineResult);
     }
 
     if(!m_MapPipeline || m_RenderTargetFormat != targetFormat)
     {
-        auto constantEntries = MakeConstantEntries(overrides, ShadowPass::Disabled);
-
-        auto pipelineResult = CreateRenderPipeline(m_WebGpu->GetDevice(),
-            targetFormat,
-            kTileMapShaderInfo,
-            nullptr, //*layoutResult,
-            constantEntries);
-        GG_CHECK(pipelineResult, "Failed to create render pipeline: {}", kTileMapShaderInfo.Label);
+        auto pipelineResult = CreateTileMapPipeline(m_WebGpu->GetDevice(), targetFormat, m_Params);
+        GG_CHECK(pipelineResult);
         m_MapPipeline = std::move(*pipelineResult);
     }
 
     if(!m_RectanglePipeline || m_RenderTargetFormat != targetFormat)
     {
-        auto constantEntries = MakeConstantEntries(overrides, ShadowPass::Disabled);
-
-        auto pipelineResult = CreateRenderPipeline(m_WebGpu->GetDevice(),
-            targetFormat,
-            kRectangleShaderInfo,
-            nullptr, //*layoutResult,
-            constantEntries);
-        GG_CHECK(pipelineResult,
-            "Failed to create render pipeline: {}",
-            kRectangleShaderInfo.Label);
+        auto pipelineResult =
+            CreateRectanglePipeline(m_WebGpu->GetDevice(), targetFormat, m_Params);
+        GG_CHECK(pipelineResult);
         m_RectanglePipeline = std::move(*pipelineResult);
     }
 
