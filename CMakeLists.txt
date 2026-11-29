@@ -278,13 +278,11 @@ if(EMSCRIPTEN)
 
     set(GAMEOFF_PAGES_OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/../gh-pages")
     # DEPENDS gameoff2026 builds the game before these commands run. Staging then
-    # copies the Release files and assets and writes a separate deployment version.
+    # copies the selected configuration's files and assets and writes a separate deployment version.
     # It only prepares files: committing, pushing, and GitHub publishing come later.
     add_custom_target(stage-pages
         COMMAND "${CMAKE_COMMAND}" -E echo
-            "$<IF:$<CONFIG:Release>,Staging GitHub Pages files,stage-pages requires the Release configuration>"
-        # Non-Release runs `cmake -E false`, whose exit code 1 stops the target before copying.
-        COMMAND "${CMAKE_COMMAND}" -E "$<IF:$<CONFIG:Release>,true,false>"
+            "Staging $<CONFIG> GitHub Pages files"
         COMMAND "${CMAKE_COMMAND}" -E chdir "${GAMEOFF_WEB_OUTPUT}/assets"
             "${CMAKE_COMMAND}" -E true
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${GAMEOFF_PAGES_OUTPUT}"

@@ -115,8 +115,13 @@ the environment of its already-running extensions.
 
 | Target | Kit | Variant | Launch configuration |
 | --- | --- | --- | --- |
-| macOS | Apple Clang | macOS Debug or Release | Game (LLDB, macOS) |
+| macOS | [Unspecified] | macOS Debug or Release | Game (LLDB, macOS) |
 | Browser | [Unspecified] | Web Debug or Release | Game (Browser) |
+
+Use **[Unspecified]** for both platforms. Set `CC` and `CXX` in the development
+environment to select the native compiler. The Web toolchain selects Emscripten.
+Selecting an explicit compiler kit can override the Web compiler during
+reconfiguration.
 
 For macOS, select `gameoff2026` as the CMake launch target. The debugger sets
 the asset working directory automatically. For browser C++ breakpoints, build
@@ -152,7 +157,9 @@ git -C ../gh-pages status
 git -C ../gh-pages diff --stat
 ```
 
-`stage-pages` builds the Release game and copies the web output, level, assets,
+Use `--config Debug` instead to stage a Debug build.
+
+`stage-pages` builds the selected configuration and copies the web output, level, assets,
 and license files to `../gh-pages`. It **replaces the deployed `assets/`
 directory**, writes `.nojekyll`, and generates a fresh `version.txt`. It preserves
 the worktree's `.git` file. Staging does not commit or publish, and can include
@@ -172,8 +179,9 @@ In GitHub **Settings → Pages**, select **Deploy from a branch**, branch
 Check that its `v` parameter matches the staged `version.txt` and that JavaScript,
 WebAssembly, and asset requests carry the same value in the Network panel.
 
-To stage from VS Code, select Web Release, configure, set the build target to
+To stage from VS Code, select Web Debug or Web Release, configure, set the build target to
 `stage-pages`, and build. Switch the target back to `gameoff2026` afterward.
+Both configurations stage into the same `gh-pages` directory.
 
 ### Source and deployment worktrees
 

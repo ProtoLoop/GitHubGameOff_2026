@@ -1249,7 +1249,8 @@ See the [runtime boundary](../development.md#runtime-boundary) and
 
 ## GitHub Pages deployment and sibling worktrees
 
-Date: 2026-11-28. Status: Accepted.
+Date: 2026-11-28. Status: Accepted. Release-only staging superseded by
+[Debug and Release staging](#debug-and-release-staging).
 
 Source lives on `main`. GitHub Pages publishes Release files from `gh-pages`.
 Sibling worktrees keep both branches available without mixing generated files
@@ -1285,3 +1286,12 @@ configuration. The development environment owns the compiler version and its
 dependencies.
 
 See [web toolchain setup](../development.md#web-toolchain).
+
+## Debug and Release staging
+
+Date: 2026-11-29. Status: Accepted.
+
+`stage-pages` supports both Debug and Release so either configuration can be
+tested on GitHub Pages using the same deployment process.
+
+See [staging and publication](../development.md#stage-a-github-pages-deployment).
