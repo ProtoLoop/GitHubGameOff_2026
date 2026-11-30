@@ -22,6 +22,14 @@ constexpr AudioPlayer::PlayParams kAudioPlayParams //
         .Gain = 0.5f,
     };
 
+void
+StartSpawnTimer(Game& game, CountdownTimer& timer)
+{
+    const float duration =
+        game.GetEntityRng().NextInRange(kMinLostSoulSpawnWait, kMaxLostSoulSpawnWait);
+    timer.Start(duration);
+}
+
 } // namespace
 
 Tombstone::Tombstone(const Sprite::Instance& curSprite, const AudioClips& audioClips)
@@ -59,11 +67,11 @@ Tombstone::Tick(const float deltaTime, Game& game)
     switch(m_State)
     {
         case State::Init:
-            EnterWaitingToSpawn(game);
+            EnterWaitingToSpawnLostSoul(game);
             m_CurSprite.SetPhase(game.GetEntityRng().NextFloat());
             break;
-        case State::WaitingToSpawn:
-            TickWaitingToSpawn(deltaTime, game);
+        case State::WaitingToSpawnLostSoul:
+            TickWaitingToSpawnLostSoul(deltaTime, game);
             break;
         case State::WaitingForCollection:
             TickWaitingForCollection(deltaTime, game);
@@ -80,15 +88,13 @@ Tombstone::Tick(const float deltaTime, Game& game)
 
     m_ShimmerCycle = fmod(m_ShimmerCycle, kShimmerPeriod);
 
-    m_Timer.Tick(deltaTime);
-
     return Result<>::Ok;
 }
 
 Result<>
 Tombstone::Render(Renderer& renderer) const
 {
-    SpriteFrame spriteFrame = m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle());
+    SpriteFrame spriteFrame = m_CurSprite.GetFrame();
 
     const glm::vec4 baseTint = spriteFrame.GetTint();
     constexpr glm::vec3 glow = glm::vec3{Colors::kEctoplasmGreen} * 5.0f;
@@ -143,22 +149,11 @@ Tombstone::OnLostSoulDroppedOff(Game& game, const EntityId GG_ASSERT_ONLY(lostSo
 
 // private:
 
-namespace
-{
 void
-StartSpawnTimer(Game& game, CountdownTimer& timer)
+Tombstone::EnterWaitingToSpawnLostSoul(Game& game)
 {
-    const float duration =
-        game.GetEntityRng().NextInRange(kMinLostSoulSpawnWait, kMaxLostSoulSpawnWait);
-    timer.Start(duration);
-}
-} // namespace
-
-void
-Tombstone::EnterWaitingToSpawn(Game& game)
-{
-    StartSpawnTimer(game, m_Timer);
-    m_State = State::WaitingToSpawn;
+    StartSpawnTimer(game, m_SpawnTimer);
+    m_State = State::WaitingToSpawnLostSoul;
 }
 
 void
@@ -181,9 +176,11 @@ Tombstone::EnterDormant(Game& /*game*/)
 }
 
 void
-Tombstone::TickWaitingToSpawn(const float /*deltaTime*/, Game& game)
+Tombstone::TickWaitingToSpawnLostSoul(const float deltaTime, Game& game)
 {
-    if(m_Timer.IsExpired())
+    m_SpawnTimer.Tick(deltaTime);
+
+    if(m_SpawnTimer.IsExpired())
     {
         Transform2D transform = GetTransform();
         transform.Pos.y += kLostSoulSpawnOffsetY;
@@ -192,7 +189,7 @@ Tombstone::TickWaitingToSpawn(const float /*deltaTime*/, Game& game)
         if(!GG_VERIFYB(entityIdResult, "Failed to spawn lost soul"))
         {
             // Try again
-            StartSpawnTimer(game, m_Timer);
+            StartSpawnTimer(game, m_SpawnTimer);
             return;
         }
 

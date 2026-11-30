@@ -939,7 +939,8 @@
   ],
   "extensions": {
     "fonts": [
-      {"name":"TitleFont","filePath":"/assets/fonts/Eater/Eater-Regular.ttf"}
+      {"name":"Eater","filePath":"/assets/fonts/Eater/Eater-Regular.ttf"},
+      {"name":"Henny_Penny","filePath":"/assets/fonts/Henny_Penny/HennyPenny-Regular.ttf"}
     ],
     "audioClips": [
       {"name":"LostSoulCollect","filePath":"/assets/audio/dragon-studio-christmas-twinkle-effect-451850.mp3"},

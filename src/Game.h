@@ -2,6 +2,7 @@
 
 #include "Actors/Caretaker.h"
 #include "Actors/LostSoul.h"
+#include "Actors/ScorePopup.h"
 #include "Actors/Tombstone.h"
 #include "AudioPlayer.h"
 #include "Level.h"
@@ -236,6 +237,8 @@ public:
     Result<EntityId> QueueSpawnLostSoul(const Transform2D& transform,
         const EntityId tombstoneEntityId);
 
+    Result<EntityId> QueueSpawnScorePopup(const Transform2D& transform);
+
     Result<> QueueDespawn(const EntityId entityId);
 
     Result<> Tick(const float deltaTime);
@@ -249,8 +252,9 @@ private:
     static constexpr size_t kMaxLostSouls = 16;
     static constexpr size_t kMaxTombstones = kMaxLostSouls;
     static constexpr size_t kMaxProps = 128;
+    static constexpr size_t kMaxScorePopups = 16;
     static constexpr size_t kMaxEntities =
-        kMaxCareTakers + kMaxProps + kMaxLostSouls + kMaxTombstones;
+        kMaxCareTakers + kMaxProps + kMaxLostSouls + kMaxTombstones + kMaxScorePopups;
 
     enum class Stage
     {
@@ -327,8 +331,9 @@ private:
     BoundedVector<Prop> m_Props{ kMaxProps };
     BoundedVector<LostSoul> m_LostSouls{ kMaxLostSouls };
     BoundedVector<Tombstone> m_Tombstones{ kMaxTombstones };
+    BoundedVector<ScorePopup> m_ScorePopups{ kMaxScorePopups };
 
-    using Spawnable = std::variant<Caretaker, Prop, LostSoul, Tombstone>;
+    using Spawnable = std::variant<Caretaker, Prop, LostSoul, Tombstone, ScorePopup>;
 
     BoundedVector<Spawnable> m_SpawnQueue{ kMaxEntities };
 
@@ -338,9 +343,10 @@ private:
     BoundedVector<Tickable> m_Tickables{ kMaxEntities };
     BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
-    Result<Sprite> m_TitleSprite;
-    Result<Sprite> m_PressAnySprite;
-    Result<Sprite> m_ScoreSprite;
+    Result<Sprite> m_TitleLabel;
+    Result<Sprite> m_PressAnyLabel;
+    Result<Sprite> m_ScoreLabel;
+    Result<Sprite> m_ScorePopupLabel;
 
     uint32_t m_Score{ 0 };
     uint32_t m_TotalScore{ 0 };

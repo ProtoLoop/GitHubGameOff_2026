@@ -52,7 +52,7 @@ private:
     enum class State
     {
         Init,
-        WaitingToSpawn,
+        WaitingToSpawnLostSoul,
         WaitingForCollection,
         WaitingForDropoff,
         Dormant,
@@ -65,19 +65,19 @@ private:
 
     explicit Tombstone(const Sprite::Instance& curSprite, const AudioClips& audioClips);
 
-    void EnterWaitingToSpawn(Game& game);
+    void EnterWaitingToSpawnLostSoul(Game& game);
     void EnterWaitingForCollection(Game& game);
     void EnterWaitingForDropoff(Game& game);
     void EnterDormant(Game& game);
 
-    void TickWaitingToSpawn(const float deltaTime, Game& game);
+    void TickWaitingToSpawnLostSoul(const float deltaTime, Game& game);
     void TickWaitingForCollection(const float deltaTime, Game& game);
     void TickWaitingForDropoff(const float deltaTime, Game& game);
     void TickDormant(const float deltaTime, Game& game);
 
     EntityId m_EntityId{ EntityId::NextId() };
 
-    CountdownTimer m_Timer;
+    CountdownTimer m_SpawnTimer;
 
     Transform2D m_Transform;
 

@@ -323,8 +323,12 @@ Declare font resources in `level.json` under `extensions.fonts`:
   "extensions": {
     "fonts": [
       {
-        "name": "TitleFont",
+        "name": "Eater",
         "filePath": "/assets/fonts/Eater/Eater-Regular.ttf"
+      },
+      {
+        "name": "Henny_Penny",
+        "filePath": "/assets/fonts/Henny_Penny/HennyPenny-Regular.ttf"
       }
     ]
   }
@@ -335,13 +339,16 @@ Each entry requires a resource name and file path. Paths resolve within the
 project, following the same rules as other assets. Mosaic preserves these
 definitions as opaque extension data.
 
-The parser allows fonts to be omitted, but the game currently requires
-`TitleFont` to create its title sprite during startup. A missing font or a
-failure to load it prevents startup.
+The parser allows fonts to be omitted, but the game requires `Eater` for the
+title and input prompt on the title screen, and `Henny_Penny` for the score and
+score popups when entering gameplay. A missing `Eater` resource prevents entry
+to the title screen. A missing `Henny_Penny` resource prevents entry to gameplay.
+Failure to load a declared font prevents startup.
 
 `Level` owns loaded fonts. `Renderer::RenderText()` uses SDL_ttf to produce a
-texture, which can be used to create a single-image sprite. Game owns the
-generated title sprite.
+texture, which can be used to create a single-image sprite. `Game` owns the
+generated title, input prompt, score, and score popup sprites. Score popup
+entities own instances that borrow the shared score popup sprite.
 
 See [font ownership and text rendering](architecture/decisions.md#level-owned-fonts-and-renderer-text-generation).
 

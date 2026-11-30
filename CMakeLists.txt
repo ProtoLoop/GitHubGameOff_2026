@@ -176,6 +176,8 @@ set(GAMEOFF_SOURCES
     src/Actors/Caretaker.cpp
     src/Actors/LostSoul.h
     src/Actors/LostSoul.cpp
+    src/Actors/ScorePopup.h
+    src/Actors/ScorePopup.cpp
     src/Actors/Tombstone.h
     src/Actors/Tombstone.cpp
     src/Angle.h

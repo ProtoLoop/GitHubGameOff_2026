@@ -43,6 +43,10 @@ public:
     /// Do not confuse "origin" with upper-left corner of the rectangle; the origin is at the pivot point.
     const Rectf& GetCollisionBounds() const { return m_CollisionBounds; }
 
+    /// Sets the pivot point within the sprite's rectangle in frame local pixels.
+    /// 0,0 is the top-left corner of the sprite frame.
+    void SetPivot(const glm::vec2& pivot) { m_Pivot = pivot; }
+
     /// Returns the pivot point within the sprite's rectangle in frame local pixels.
     /// 0,0 is the top-left corner of the sprite frame.
     const glm::vec2& GetPivot() const { return m_Pivot; }

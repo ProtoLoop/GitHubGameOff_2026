@@ -104,6 +104,12 @@ public:
         return static_cast<T&>(*this);
     }
 
+    T& MoveBy(const float x, const float y)
+    {
+        static_cast<T*>(this)->GetTransform().MoveBy(glm::vec2(x, y));
+        return static_cast<T&>(*this);
+    }
+
     /// Moves by the specified delta.
     T& MoveBy(const glm::vec2& delta)
     {

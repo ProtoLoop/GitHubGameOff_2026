@@ -64,12 +64,12 @@ public:
 
     friend constexpr Angle operator+(const Angle& lhs, const Angle& rhs)
     {
-        return Angle(lhs.m_Turns + rhs.m_Turns);
+        return Angle(lhs.m_Turns + rhs.m_Turns, true);
     }
 
     friend constexpr Angle operator-(const Angle& lhs, const Angle& rhs)
     {
-        return Angle(lhs.m_Turns - rhs.m_Turns);
+        return Angle(lhs.m_Turns - rhs.m_Turns, true);
     }
 
     friend constexpr Angle operator/(const Angle& lhs, const float rhs) { return Angle(lhs.ToTurns() / rhs); }
@@ -81,7 +81,7 @@ private:
     static constexpr double kFullTurnDbl = static_cast<double>(kFullTurn);
     static constexpr double kFullTurnScale = 1.0 / kFullTurnDbl;
 
-    constexpr explicit Angle(const uint32_t turns)
+    constexpr Angle(const uint32_t turns, const bool)
         : m_Turns(turns)
     {
     }

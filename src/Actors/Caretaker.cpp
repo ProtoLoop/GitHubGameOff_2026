@@ -219,6 +219,13 @@ Caretaker::OnCollided(Game& game,
 
         game.AddOneToScore();
 
+        const Transform2D popupTransform//
+        {
+            .Pos = ts->GetTransform().Pos,
+            .Rot = Angle(0.0f)
+        };
+        GG_VERIFYB(game.QueueSpawnScorePopup(popupTransform), "Failed to queue spawn score popup");
+
         m_LostSoulId.reset();
         m_TombstoneId.reset();
     }

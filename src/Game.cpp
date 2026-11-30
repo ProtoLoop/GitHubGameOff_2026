@@ -1,6 +1,7 @@
 #include "Game.h"
 
 #include "Actors/AmbientAudio.h"
+#include "Actors/ScorePopup.h"
 #include "AudioPlayer.h"
 #include "Colors.h"
 #include "Defer.h"
@@ -15,7 +16,9 @@
 
 namespace
 {
-constexpr const std::string_view kFontName_TitleFont{ "TitleFont" };
+constexpr const std::string_view kFontName_MainFont{ "Eater" };
+constexpr const std::string_view kFontName_ScoreFont{ "Henny_Penny" };
+// constexpr const std::string_view kFontName_MainFont{ "Rubik_Distressed" };
 constexpr float kTitleFontSize{ 128 };
 constexpr float kTitleOutlineThickness{ 10.0f };
 constexpr const std::string_view kTitleText{ "Graveyard Shift" };
@@ -25,6 +28,9 @@ constexpr const std::string_view kPressAnyText{ "Click or press any key" };
 
 constexpr float kScoreFontSize{ 64 };
 constexpr float kScoreOutlineThickness{ 5.0f };
+
+constexpr float kScorePopupFontSize{ 64 };
+constexpr const std::string_view kScorePopupText{ "+1" };
 
 constexpr uint32_t kTextSpritePriority{ 100 };
 
@@ -57,11 +63,11 @@ CreateTextSprite(const Level& level,
 }
 
 Result<Sprite>
-CreateTitleSprite(const Level& level, Renderer& renderer)
+CreateTitleLabel(const Level& level, Renderer& renderer)
 {
     return CreateTextSprite(level,
         renderer,
-        kFontName_TitleFont,
+        kFontName_MainFont,
         kTitleText,
         kTitleFontSize,
         Colors::kPaleLavender,
@@ -69,11 +75,11 @@ CreateTitleSprite(const Level& level, Renderer& renderer)
 }
 
 Result<Sprite>
-CreatePressAnySprite(const Level& level, Renderer& renderer)
+CreatePressAnyLabel(const Level& level, Renderer& renderer)
 {
     return CreateTextSprite(level,
         renderer,
-        kFontName_TitleFont,
+        kFontName_MainFont,
         kPressAnyText,
         kPressAnyFontSize,
         Colors::kPaleLavender,
@@ -81,8 +87,7 @@ CreatePressAnySprite(const Level& level, Renderer& renderer)
 }
 
 Result<Sprite>
-CreateScoreSprite(
-    const Level& level, Renderer& renderer, const uint32_t score, const uint32_t total)
+CreateScoreLabel(const Level& level, Renderer& renderer, const uint32_t score, const uint32_t total)
 {
     char buffer[64]; // NOLINT
     auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "{} / {}", score, total);
@@ -91,9 +96,21 @@ CreateScoreSprite(
 
     return CreateTextSprite(level,
         renderer,
-        kFontName_TitleFont,
+        kFontName_ScoreFont,
         scoreText,
         kScoreFontSize,
+        Colors::kPaleLavender,
+        kScoreOutlineThickness);
+}
+
+Result<Sprite>
+CreateScorePopupLabel(const Level& level, Renderer& renderer)
+{
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_ScoreFont,
+        kScorePopupText,
+        kScorePopupFontSize,
         Colors::kPaleLavender,
         kScoreOutlineThickness);
 }
@@ -236,7 +253,7 @@ Game::AddOneToScore()
 {
     GG_ASSERT(m_Score < m_TotalScore, "Score exceeds total score: {}/{}", m_Score, m_TotalScore);
     ++m_Score;
-    m_ScoreSprite = CreateScoreSprite(m_Level, m_Renderer, m_Score, m_TotalScore);
+    m_ScoreLabel = CreateScoreLabel(m_Level, m_Renderer, m_Score, m_TotalScore);
 }
 
 Result<EntityId>
@@ -309,6 +326,24 @@ Game::QueueSpawnLostSoul(const Transform2D& transform, const EntityId tombstoneE
     return entityId;
 }
 
+Result<EntityId>
+Game::QueueSpawnScorePopup(const Transform2D& transform)
+{
+    GG_CHECKB(m_ScorePopups.size() < m_ScorePopups.capacity(),
+        "Maximum number of score popups reached");
+
+    GG_TRYB(scorePopup,
+        ScorePopup::Create(*this, *m_ScorePopupLabel),
+        "Failed to create score popup");
+    scorePopup.SetTransform(transform);
+
+    const EntityId entityId = scorePopup.GetEntityId();
+
+    m_SpawnQueue.emplace_back(std::move(scorePopup));
+
+    return entityId;
+}
+
 Result<>
 Game::QueueDespawn(const EntityId entityId)
 {
@@ -332,12 +367,24 @@ Game::QueueDespawn(const EntityId entityId)
 
     // Not in the queue - make sure it's valid before adding to the despawn queue
 
-    for(const LostSoul& ls : m_LostSouls)
+    for(const ScorePopup& sp : m_ScorePopups)
     {
-        if(ls.GetEntityId() == entityId)
+        if(sp.GetEntityId() == entityId)
         {
             isValid = true;
             break;
+        }
+    }
+
+    if(!isValid)
+    {
+        for(const LostSoul& ls : m_LostSouls)
+        {
+            if(ls.GetEntityId() == entityId)
+            {
+                isValid = true;
+                break;
+            }
         }
     }
 
@@ -388,13 +435,13 @@ Game::EnterTitlePage()
 
     GG_CHECKB(AddTickable(Tickable(*m_AmbientAudio)), "Failed to add ambient audio as tickable");
 
-    auto titleSpriteResult = CreateTitleSprite(m_Level, m_Renderer);
+    auto titleSpriteResult = CreateTitleLabel(m_Level, m_Renderer);
     GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
-    m_TitleSprite = std::move(*titleSpriteResult);
+    m_TitleLabel = std::move(*titleSpriteResult);
 
-    auto pressAnySpriteResult = CreatePressAnySprite(m_Level, m_Renderer);
+    auto pressAnySpriteResult = CreatePressAnyLabel(m_Level, m_Renderer);
     GG_CHECKB(pressAnySpriteResult, "Failed to create press any sprite");
-    m_PressAnySprite = std::move(*pressAnySpriteResult);
+    m_PressAnyLabel = std::move(*pressAnySpriteResult);
 
     // Clear input that might have accumulated during loading.
     m_Input->Reset();
@@ -453,8 +500,11 @@ Game::EnterRunning()
         }
     }
 
-    m_ScoreSprite = CreateScoreSprite(m_Level, m_Renderer, m_Score, m_TotalScore);
-    GG_CHECKB(m_ScoreSprite, "Failed to create score sprite");
+    m_ScoreLabel = CreateScoreLabel(m_Level, m_Renderer, m_Score, m_TotalScore);
+    GG_CHECKB(m_ScoreLabel, "Failed to create score label");
+
+    m_ScorePopupLabel = CreateScorePopupLabel(m_Level, m_Renderer);
+    GG_CHECKB(m_ScorePopupLabel, "Failed to create score popup label");
 
     m_Stage = Stage::Running;
 
@@ -646,11 +696,11 @@ Game::RemoveCollidable(const EntityId entityId)
 Result<>
 Game::RenderTitlePage()
 {
-    GG_CHECKB(m_TitleSprite, "Title sprite not available");
-    GG_CHECKB(m_PressAnySprite, "Press any sprite not available");
+    GG_CHECKB(m_TitleLabel, "Title sprite not available");
+    GG_CHECKB(m_PressAnyLabel, "Press any sprite not available");
 
-    const SpriteFrame titleFrame = m_TitleSprite->GetFrame(0.0f, Angle{});
-    const SpriteFrame pressAnyFrame = m_PressAnySprite->GetFrame(0.0f, Angle{});
+    const SpriteFrame titleFrame = m_TitleLabel->GetFrame(0.0f, Angle{});
+    const SpriteFrame pressAnyFrame = m_PressAnyLabel->GetFrame(0.0f, Angle{});
 
     const glm::vec2 logicalDisplaySize = m_Renderer.GetLogicalDisplaySize();
 
@@ -675,12 +725,12 @@ Game::RenderTitlePage()
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer.QueueSprite(m_TitleLabel->GetFrame(0.0f, Angle{}),
                   titleTransform,
                   kTextSpritePriority),
         "Failed to queue title sprite");
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_PressAnySprite->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer.QueueSprite(m_PressAnyLabel->GetFrame(0.0f, Angle{}),
                   pressAnyTransform,
                   kTextSpritePriority),
         "Failed to queue press any sprite");
@@ -691,17 +741,17 @@ Game::RenderTitlePage()
 Result<>
 Game::RenderScore()
 {
-    GG_CHECKB(m_ScoreSprite, "Score sprite not available");
+    GG_CHECKB(m_ScoreLabel, "Score sprite not available");
 
     const glm::vec2& camPos = m_Caretakers[0].GetTransform().Pos;
-    const SpriteFrame spriteFrame = m_ScoreSprite->GetFrame(0.0f, Angle{});
+    const SpriteFrame spriteFrame = m_ScoreLabel->GetFrame(0.0f, Angle{});
 
     // Position in the upper left corner.
     glm::vec2 normScorePos =
         glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer.GetLogicalDisplaySize() };
 
     // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
-    normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.75f };
+    normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.25f };
     const glm::vec2 scorePos = CalcLabelPos(m_Renderer, camPos, normScorePos, spriteFrame);
 
     const Transform2D scoreTransform //
@@ -711,7 +761,7 @@ Game::RenderScore()
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_ScoreSprite->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer.QueueSprite(m_ScoreLabel->GetFrame(0.0f, Angle{}),
                   scoreTransform,
                   kTextSpritePriority),
         "Failed to queue score sprite");
@@ -978,6 +1028,28 @@ Game::CommitSpawnQueue()
 
                     return newEntity.GetEntityId();
                 }
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, ScorePopup>)
+                {
+                    auto& newEntity = m_ScorePopups.emplace_back(std::move(entity));
+
+                    auto fail = GG_DEFER
+                    {
+                        m_ScorePopups.pop_back();
+                    };
+
+                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                        "Failed to add score popup to renderables");
+                    GG_CHECKB(AddTickable(Tickable(newEntity)),
+                        "Failed to add score popup to tickables");
+
+                    fail.cancel();
+
+                    return newEntity.GetEntityId();
+                }
+                else
+                {
+                    static_assert(false, "Unhandled spawnable type");
+                }
             },
             spawnable);
 
@@ -992,13 +1064,62 @@ Game::CommitDespawnQueues()
 {
     for(const EntityId idToDespawn : m_DespawnQueue)
     {
-        GG_ASSERT_ONLY(bool found = false;)
+        bool found = false;
 
-        // Only handle despawning lost souls for now.
-        for(LostSoul& lostSoul : m_LostSouls)
+        for(ScorePopup& scorePopup : m_ScorePopups)
         {
-            if(lostSoul.GetEntityId() == idToDespawn)
+            if(scorePopup.GetEntityId() != idToDespawn)
             {
+                continue;
+            }
+
+            found = true;
+
+            GG_VERIFYB(RemoveRenderable(scorePopup.GetEntityId()), "Failed to remove renderable");
+            GG_VERIFYB(RemoveTickable(scorePopup.GetEntityId()), "Failed to remove tickable");
+
+            if(idToDespawn != m_ScorePopups.back().GetEntityId())
+            {
+                const EntityId movedEntityId = m_ScorePopups.back().GetEntityId();
+
+                // Find the renderable and tickable corresponding to the moved entity
+                auto itRenderable =
+                    std::ranges::find(m_Renderables, movedEntityId, &Renderable::GetEntityId);
+
+                auto itTickable =
+                    std::ranges::find(m_Tickables, movedEntityId, &Tickable::GetEntityId);
+
+                // Move the entity
+                scorePopup = std::move(m_ScorePopups.back());
+
+                // Remap the renderable and tickable to the moved entity
+
+                if(GG_VERIFY(itRenderable != m_Renderables.end(),
+                       "Failed to find renderable for lost soul"))
+                {
+                    *itRenderable = Renderable(scorePopup);
+                }
+
+                if(GG_VERIFY(itTickable != m_Tickables.end(),
+                       "Failed to find tickable for lost soul"))
+                {
+                    *itTickable = Tickable(scorePopup);
+                }
+            }
+
+            m_ScorePopups.pop_back();
+            break;
+        }
+
+        if(!found)
+        {
+            for(LostSoul& lostSoul : m_LostSouls)
+            {
+                if(lostSoul.GetEntityId() != idToDespawn)
+                {
+                    continue;
+                }
+
                 GG_ASSERT_ONLY(found = true;);
 
                 GG_VERIFYB(RemoveRenderable(lostSoul.GetEntityId()), "Failed to remove renderable");
@@ -1007,11 +1128,23 @@ Game::CommitDespawnQueues()
 
                 if(idToDespawn != m_LostSouls.back().GetEntityId())
                 {
+                    const EntityId movedEntityId = m_LostSouls.back().GetEntityId();
+
+                    // Find the renderable, tickable, and collidable corresponding to the moved
+                    // entity
+                    auto itRenderable =
+                        std::ranges::find(m_Renderables, movedEntityId, &Renderable::GetEntityId);
+
+                    auto itTickable =
+                        std::ranges::find(m_Tickables, movedEntityId, &Tickable::GetEntityId);
+
+                    auto itCollidable =
+                        std::ranges::find(m_Collidables, movedEntityId, &Collidable::GetEntityId);
+
+                    // Move the entity
                     lostSoul = std::move(m_LostSouls.back());
 
-                    auto itRenderable = std::ranges::find(m_Renderables,
-                        lostSoul.GetEntityId(),
-                        &Renderable::GetEntityId);
+                    // Remap the renderable, tickable, and collidable to the moved entity
 
                     if(GG_VERIFY(itRenderable != m_Renderables.end(),
                            "Failed to find renderable for lost soul"))
@@ -1019,19 +1152,11 @@ Game::CommitDespawnQueues()
                         *itRenderable = Renderable(lostSoul);
                     }
 
-                    auto itTickable = std::ranges::find(m_Tickables,
-                        lostSoul.GetEntityId(),
-                        &Tickable::GetEntityId);
-
                     if(GG_VERIFY(itTickable != m_Tickables.end(),
                            "Failed to find tickable for lost soul"))
                     {
                         *itTickable = Tickable(lostSoul);
                     }
-
-                    auto itCollidable = std::ranges::find(m_Collidables,
-                        lostSoul.GetEntityId(),
-                        &Collidable::GetEntityId);
 
                     if(GG_VERIFY(itCollidable != m_Collidables.end(),
                            "Failed to find collidable for lost soul"))

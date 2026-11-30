@@ -20,3 +20,4 @@
 
 ## Fonts
 - [Typemondo](https://fonts.google.com/?query=Typomondo)
+- [Brownfox](https://fonts.google.com/?query=Brownfox)
