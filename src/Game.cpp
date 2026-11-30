@@ -13,6 +13,7 @@
 #include <format>
 #include <glm/ext/vector_float2.hpp>
 #include <string_view>
+#include <variant>
 
 namespace
 {
@@ -225,11 +226,11 @@ Game::Begin()
 LostSoul*
 Game::TryGetLostSoul(const EntityId entityId)
 {
-    for(LostSoul& ls : m_LostSouls)
+    for(LostSoul* ls : m_LostSoulPool.GetLiveList())
     {
-        if(ls.GetEntityId() == entityId)
+        if(ls->GetEntityId() == entityId)
         {
-            return &ls;
+            return ls;
         }
     }
     return nullptr;
@@ -238,11 +239,11 @@ Game::TryGetLostSoul(const EntityId entityId)
 Tombstone*
 Game::TryGetTombstone(const EntityId entityId)
 {
-    for(Tombstone& ts : m_Tombstones)
+    for(Tombstone* ts : m_TombstonePool.GetLiveList())
     {
-        if(ts.GetEntityId() == entityId)
+        if(ts->GetEntityId() == entityId)
         {
-            return &ts;
+            return ts;
         }
     }
     return nullptr;
@@ -259,23 +260,22 @@ Game::AddOneToScore()
 Result<EntityId>
 Game::QueueSpawnCaretaker(const Transform2D& transform)
 {
-    GG_CHECKB(m_Caretakers.size() < m_Caretakers.capacity(),
+    GG_CHECKB(m_CaretakerPool.size() < m_CaretakerPool.capacity(),
         "Maximum number of caretakers reached");
 
-    GG_TRYB(caretaker, Caretaker::Create(*this), "Failed to create caretaker");
-    caretaker.SetTransform(transform);
+    GG_TRYB(caretaker, m_CaretakerPool.Create(*this), "Failed to create caretaker");
 
-    const EntityId entityId = caretaker.GetEntityId();
+    caretaker->SetTransform(transform);
 
-    m_SpawnQueue.emplace_back(std::move(caretaker));
+    m_SpawnQueue.emplace_back(caretaker);
 
-    return entityId;
+    return caretaker->GetEntityId();
 }
 
 Result<EntityId>
 Game::QueueSpawnProp(const std::string_view spriteName, const Transform2D& transform)
 {
-    GG_CHECKB(m_Props.size() < m_Props.capacity(), "Maximum number of props reached");
+    GG_CHECKB(m_PropPool.size() < m_PropPool.capacity(), "Maximum number of props reached");
 
     auto spriteResult = m_Level.GetSprite(spriteName);
     GG_CHECKB(spriteResult, "Failed to get sprite: {}", spriteName);
@@ -283,65 +283,63 @@ Game::QueueSpawnProp(const std::string_view spriteName, const Transform2D& trans
     auto spriteInstanceResult = spriteResult->CreateInstance();
     GG_CHECKB(spriteInstanceResult, "Failed to create sprite instance for {}", spriteName);
 
-    Prop prop(*spriteInstanceResult, transform);
+    Prop* prop = m_PropPool.Construct(*spriteInstanceResult, transform);
 
-    const EntityId entityId = prop.GetEntityId();
+    m_SpawnQueue.emplace_back(prop);
 
-    m_SpawnQueue.emplace_back(std::move(prop));
-
-    return entityId;
+    return prop->GetEntityId();
 }
 
 Result<EntityId>
 Game::QueueSpawnTombstone(const std::string_view spriteName, const Transform2D& transform)
 {
-    GG_CHECKB(m_Tombstones.size() < m_Tombstones.capacity(),
+    GG_CHECKB(m_TombstonePool.size() < m_TombstonePool.capacity(),
         "Maximum number of tombstones reached");
 
     GG_TRYB(tombstone,
-        Tombstone::Create(*this, spriteName),
+        m_TombstonePool.Create(*this, spriteName),
         "Failed to create tombstone: {}",
         spriteName);
-    tombstone.SetTransform(transform);
 
-    const EntityId entityId = tombstone.GetEntityId();
+    tombstone->SetTransform(transform);
 
-    m_SpawnQueue.emplace_back(std::move(tombstone));
+    m_SpawnQueue.emplace_back(tombstone);
 
-    return entityId;
+    return tombstone->GetEntityId();
 }
 
 Result<EntityId>
 Game::QueueSpawnLostSoul(const Transform2D& transform, const EntityId tombstoneEntityId)
 {
-    GG_CHECKB(m_LostSouls.size() < m_LostSouls.capacity(), "Maximum number of lost souls reached");
+    GG_CHECKB(m_LostSoulPool.size() < m_LostSoulPool.capacity(),
+        "Maximum number of lost souls reached");
 
-    GG_TRYB(lostSoul, LostSoul::Create(*this, tombstoneEntityId), "Failed to create lost soul");
-    lostSoul.SetTransform(transform);
+    GG_TRYB(lostSoul,
+        m_LostSoulPool.Create(*this, tombstoneEntityId),
+        "Failed to create lost soul");
 
-    const EntityId entityId = lostSoul.GetEntityId();
+    lostSoul->SetTransform(transform);
 
-    m_SpawnQueue.emplace_back(std::move(lostSoul));
+    m_SpawnQueue.emplace_back(lostSoul);
 
-    return entityId;
+    return lostSoul->GetEntityId();
 }
 
 Result<EntityId>
 Game::QueueSpawnScorePopup(const Transform2D& transform)
 {
-    GG_CHECKB(m_ScorePopups.size() < m_ScorePopups.capacity(),
+    GG_CHECKB(m_ScorePopupPool.size() < m_ScorePopupPool.capacity(),
         "Maximum number of score popups reached");
 
     GG_TRYB(scorePopup,
-        ScorePopup::Create(*this, *m_ScorePopupLabel),
+        m_ScorePopupPool.Create(*this, *m_ScorePopupLabel),
         "Failed to create score popup");
-    scorePopup.SetTransform(transform);
 
-    const EntityId entityId = scorePopup.GetEntityId();
+    scorePopup->SetTransform(transform);
 
-    m_SpawnQueue.emplace_back(std::move(scorePopup));
+    m_SpawnQueue.emplace_back(scorePopup);
 
-    return entityId;
+    return scorePopup->GetEntityId();
 }
 
 Result<>
@@ -365,11 +363,11 @@ Game::QueueDespawn(const EntityId entityId)
 
     bool isValid = false;
 
-    // Not in the queue - make sure it's valid before adding to the despawn queue
+    // Not in the queue - make sure it's "despawnable"" before adding to the despawn queue
 
-    for(const ScorePopup& sp : m_ScorePopups)
+    for(const ScorePopup* sp : m_ScorePopupPool.GetLiveList())
     {
-        if(sp.GetEntityId() == entityId)
+        if(sp->GetEntityId() == entityId)
         {
             isValid = true;
             break;
@@ -378,9 +376,9 @@ Game::QueueDespawn(const EntityId entityId)
 
     if(!isValid)
     {
-        for(const LostSoul& ls : m_LostSouls)
+        for(const LostSoul* ls : m_LostSoulPool.GetLiveList())
         {
-            if(ls.GetEntityId() == entityId)
+            if(ls->GetEntityId() == entityId)
             {
                 isValid = true;
                 break;
@@ -620,23 +618,18 @@ Game::AddRenderable(const Renderable& renderable)
     return Result<>::Ok;
 }
 
-Result<>
+void
 Game::RemoveRenderable(const EntityId entityId)
 {
-    const Renderable* found = nullptr;
     for(Renderable& renderable : m_Renderables)
     {
         if(renderable.GetEntityId() == entityId)
         {
             renderable = m_Renderables.back();
             m_Renderables.pop_back();
-            found = &renderable;
-            break;
+            return;
         }
     }
-
-    GG_CHECKB(found, "Renderable not found");
-    return Result<>::Ok;
 }
 
 Result<>
@@ -647,23 +640,18 @@ Game::AddTickable(const Tickable& tickable)
     return Result<>::Ok;
 }
 
-Result<>
+void
 Game::RemoveTickable(const EntityId entityId)
 {
-    const Tickable* found = nullptr;
     for(Tickable& tickable : m_Tickables)
     {
         if(tickable.GetEntityId() == entityId)
         {
             tickable = m_Tickables.back();
             m_Tickables.pop_back();
-            found = &tickable;
-            break;
+            return;
         }
     }
-
-    GG_CHECKB(found, "Tickable not found");
-    return Result<>::Ok;
 }
 
 Result<>
@@ -674,23 +662,18 @@ Game::AddCollidable(const Collidable& collidable)
     return Result<>::Ok;
 }
 
-Result<>
+void
 Game::RemoveCollidable(const EntityId entityId)
 {
-    const Collidable* found = nullptr;
     for(Collidable& collidable : m_Collidables)
     {
         if(collidable.GetEntityId() == entityId)
         {
             collidable = m_Collidables.back();
             m_Collidables.pop_back();
-            found = &collidable;
-            break;
+            return;
         }
     }
-
-    GG_CHECKB(found, "Collidable not found");
-    return Result<>::Ok;
 }
 
 Result<>
@@ -743,7 +726,7 @@ Game::RenderScore()
 {
     GG_CHECKB(m_ScoreLabel, "Score sprite not available");
 
-    const glm::vec2& camPos = m_Caretakers[0].GetTransform().Pos;
+    const glm::vec2& camPos = m_CaretakerPool.GetLiveList().back()->GetTransform().Pos;
     const SpriteFrame spriteFrame = m_ScoreLabel->GetFrame(0.0f, Angle{});
 
     // Position in the upper left corner.
@@ -944,114 +927,114 @@ Game::CheckCollisions()
 Result<>
 Game::CommitSpawnQueue()
 {
-    for(Spawnable& spawnable : m_SpawnQueue)
+    for(EntityPtr& entityPtr : m_SpawnQueue)
     {
         auto result = std::visit(
             [this](auto& entity) -> Result<EntityId>
             {
-                if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Caretaker>)
+                if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Caretaker*>)
                 {
-                    auto& newEntity = m_Caretakers.emplace_back(std::move(entity));
-
                     auto fail = GG_DEFER
                     {
-                        m_Caretakers.pop_back();
+                        m_CaretakerPool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                    GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add caretaker to renderables");
-                    GG_CHECKB(AddTickable(Tickable(newEntity)),
+                    GG_CHECKB(AddTickable(Tickable(*entity)),
                         "Failed to add caretaker to tickables");
+
+                    m_LiveEntities.emplace_back(entity);
 
                     // Don't add the caretaker to collidables.
 
                     fail.cancel();
 
-                    return newEntity.GetEntityId();
+                    return entity->GetEntityId();
                 }
-                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Prop>)
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Prop*>)
                 {
-                    auto& newEntity = m_Props.emplace_back(std::move(entity));
-
                     auto fail = GG_DEFER
                     {
-                        m_Props.pop_back();
+                        m_PropPool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                    GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add prop to renderables");
-                    GG_CHECKB(AddTickable(Tickable(newEntity)), "Failed to add prop to tickables");
-                    GG_CHECKB(AddCollidable(Collidable(newEntity)),
+                    GG_CHECKB(AddTickable(Tickable(*entity)), "Failed to add prop to tickables");
+                    GG_CHECKB(AddCollidable(Collidable(*entity)),
                         "Failed to add prop to collidables");
 
+                    m_LiveEntities.emplace_back(entity);
+
                     fail.cancel();
 
-                    return newEntity.GetEntityId();
+                    return entity->GetEntityId();
                 }
-                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, LostSoul>)
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, LostSoul*>)
                 {
-                    auto& newEntity = m_LostSouls.emplace_back(std::move(entity));
-
                     auto fail = GG_DEFER
                     {
-                        m_LostSouls.pop_back();
+                        m_LostSoulPool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                    GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add lost soul to renderables");
-                    GG_CHECKB(AddTickable(Tickable(newEntity)),
+                    GG_CHECKB(AddTickable(Tickable(*entity)),
                         "Failed to add lost soul to tickables");
-                    GG_CHECKB(AddCollidable(Collidable(newEntity)),
+                    GG_CHECKB(AddCollidable(Collidable(*entity)),
                         "Failed to add lost soul to collidables");
 
+                    m_LiveEntities.emplace_back(entity);
+
                     fail.cancel();
 
-                    return newEntity.GetEntityId();
+                    return entity->GetEntityId();
                 }
-                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Tombstone>)
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Tombstone*>)
                 {
-                    auto& newEntity = m_Tombstones.emplace_back(std::move(entity));
-
                     auto fail = GG_DEFER
                     {
-                        m_Tombstones.pop_back();
+                        m_TombstonePool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                    GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add tombstone to renderables");
-                    GG_CHECKB(AddTickable(Tickable(newEntity)),
+                    GG_CHECKB(AddTickable(Tickable(*entity)),
                         "Failed to add tombstone to tickables");
-                    GG_CHECKB(AddCollidable(Collidable(newEntity)),
+                    GG_CHECKB(AddCollidable(Collidable(*entity)),
                         "Failed to add tombstone to collidables");
 
+                    m_LiveEntities.emplace_back(entity);
+
                     fail.cancel();
 
-                    return newEntity.GetEntityId();
+                    return entity->GetEntityId();
                 }
-                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, ScorePopup>)
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, ScorePopup*>)
                 {
-                    auto& newEntity = m_ScorePopups.emplace_back(std::move(entity));
-
                     auto fail = GG_DEFER
                     {
-                        m_ScorePopups.pop_back();
+                        m_ScorePopupPool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddRenderable(Renderable(newEntity)),
+                    GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add score popup to renderables");
-                    GG_CHECKB(AddTickable(Tickable(newEntity)),
+                    GG_CHECKB(AddTickable(Tickable(*entity)),
                         "Failed to add score popup to tickables");
+
+                    m_LiveEntities.emplace_back(entity);
 
                     fail.cancel();
 
-                    return newEntity.GetEntityId();
+                    return entity->GetEntityId();
                 }
                 else
                 {
                     static_assert(false, "Unhandled spawnable type");
                 }
             },
-            spawnable);
+            entityPtr);
 
         GG_VERIFYB(result, "Failed to spawn entity");
     }
@@ -1064,110 +1047,54 @@ Game::CommitDespawnQueues()
 {
     for(const EntityId idToDespawn : m_DespawnQueue)
     {
-        bool found = false;
+        GG_ASSERT_ONLY(bool found = false;)
 
-        for(ScorePopup& scorePopup : m_ScorePopups)
+        for(LiveEntity& liveEntity : m_LiveEntities)
         {
-            if(scorePopup.GetEntityId() != idToDespawn)
+            if(liveEntity.id != idToDespawn)
             {
                 continue;
             }
 
-            found = true;
+            GG_ASSERT_ONLY(found = true;)
 
-            GG_VERIFYB(RemoveRenderable(scorePopup.GetEntityId()), "Failed to remove renderable");
-            GG_VERIFYB(RemoveTickable(scorePopup.GetEntityId()), "Failed to remove tickable");
+            RemoveRenderable(liveEntity.id);
+            RemoveTickable(liveEntity.id);
+            RemoveCollidable(liveEntity.id);
 
-            if(idToDespawn != m_ScorePopups.back().GetEntityId())
+            std::visit([this](auto& entity)
             {
-                const EntityId movedEntityId = m_ScorePopups.back().GetEntityId();
-
-                // Find the renderable and tickable corresponding to the moved entity
-                auto itRenderable =
-                    std::ranges::find(m_Renderables, movedEntityId, &Renderable::GetEntityId);
-
-                auto itTickable =
-                    std::ranges::find(m_Tickables, movedEntityId, &Tickable::GetEntityId);
-
-                // Move the entity
-                scorePopup = std::move(m_ScorePopups.back());
-
-                // Remap the renderable and tickable to the moved entity
-
-                if(GG_VERIFY(itRenderable != m_Renderables.end(),
-                       "Failed to find renderable for lost soul"))
+                using T = std::decay_t<decltype(entity)>;
+                if constexpr(std::is_same_v<T, Caretaker*>)
                 {
-                    *itRenderable = Renderable(scorePopup);
+                    m_CaretakerPool.Deallocate(entity);
                 }
-
-                if(GG_VERIFY(itTickable != m_Tickables.end(),
-                       "Failed to find tickable for lost soul"))
+                else if constexpr(std::is_same_v<T, Prop*>)
                 {
-                    *itTickable = Tickable(scorePopup);
+                    m_PropPool.Deallocate(entity);
                 }
-            }
+                else if constexpr(std::is_same_v<T, LostSoul*>)
+                {
+                    m_LostSoulPool.Deallocate(entity);
+                }
+                else if constexpr(std::is_same_v<T, Tombstone*>)
+                {
+                    m_TombstonePool.Deallocate(entity);
+                }
+                else if constexpr(std::is_same_v<T, ScorePopup*>)
+                {
+                    m_ScorePopupPool.Deallocate(entity);
+                }
+                else
+                {
+                    static_assert(false, "Unhandled spawnable type");
+                }
+            }, liveEntity.entity);
 
-            m_ScorePopups.pop_back();
+            liveEntity = m_LiveEntities.back();
+            m_LiveEntities.pop_back();
+
             break;
-        }
-
-        if(!found)
-        {
-            for(LostSoul& lostSoul : m_LostSouls)
-            {
-                if(lostSoul.GetEntityId() != idToDespawn)
-                {
-                    continue;
-                }
-
-                GG_ASSERT_ONLY(found = true;);
-
-                GG_VERIFYB(RemoveRenderable(lostSoul.GetEntityId()), "Failed to remove renderable");
-                GG_VERIFYB(RemoveTickable(lostSoul.GetEntityId()), "Failed to remove tickable");
-                GG_VERIFYB(RemoveCollidable(lostSoul.GetEntityId()), "Failed to remove collidable");
-
-                if(idToDespawn != m_LostSouls.back().GetEntityId())
-                {
-                    const EntityId movedEntityId = m_LostSouls.back().GetEntityId();
-
-                    // Find the renderable, tickable, and collidable corresponding to the moved
-                    // entity
-                    auto itRenderable =
-                        std::ranges::find(m_Renderables, movedEntityId, &Renderable::GetEntityId);
-
-                    auto itTickable =
-                        std::ranges::find(m_Tickables, movedEntityId, &Tickable::GetEntityId);
-
-                    auto itCollidable =
-                        std::ranges::find(m_Collidables, movedEntityId, &Collidable::GetEntityId);
-
-                    // Move the entity
-                    lostSoul = std::move(m_LostSouls.back());
-
-                    // Remap the renderable, tickable, and collidable to the moved entity
-
-                    if(GG_VERIFY(itRenderable != m_Renderables.end(),
-                           "Failed to find renderable for lost soul"))
-                    {
-                        *itRenderable = Renderable(lostSoul);
-                    }
-
-                    if(GG_VERIFY(itTickable != m_Tickables.end(),
-                           "Failed to find tickable for lost soul"))
-                    {
-                        *itTickable = Tickable(lostSoul);
-                    }
-
-                    if(GG_VERIFY(itCollidable != m_Collidables.end(),
-                           "Failed to find collidable for lost soul"))
-                    {
-                        *itCollidable = Collidable(lostSoul);
-                    }
-                }
-
-                m_LostSouls.pop_back();
-                break;
-            }
         }
 
         GG_ASSERT(found, "Failed to find entity to despawn");

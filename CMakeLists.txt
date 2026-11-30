@@ -222,6 +222,7 @@ set(GAMEOFF_SOURCES
     src/main.cpp
     src/NameTypes.h
     src/NameTypes.cpp
+    src/Pool.h
     src/Prop.h
     src/Prop.cpp
     src/Renderer.h

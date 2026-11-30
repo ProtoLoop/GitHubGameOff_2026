@@ -1220,6 +1220,7 @@ See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-
 
 Date: 2026-11-27. Status: Accepted. Initial-population timing is superseded by
 [Title stage and deferred initial population](#title-stage-and-deferred-initial-population).
+Storage and relocation details are superseded by [Stable entity pools](#stable-entity-pools).
 
 Entities can request spawns while `Game` is advancing other entities. Applying
 those changes immediately would couple iteration to changes in live storage.
@@ -1328,3 +1329,17 @@ This supersedes the initial-population timing and definition-lifetime details in
 [Game-owned props and initial population](#game-owned-props-and-initial-population)
 and [Deferred entity changes and borrowed registries](#deferred-entity-changes-and-borrowed-registries).
 Entity ownership and borrowed-registry rules remain unchanged.
+
+## Stable entity pools
+
+Date: 2026-11-30. Status: Accepted.
+
+`Game` owns entities in fixed-capacity typed pools. Spawn requests construct
+entities in pool storage and queue pointers for registration at the next running
+tick. Pending entities count toward pool capacity.
+
+Entity addresses remain stable until destruction, so removing another entity
+requires no relocation or registry rebinding. This supersedes the storage and
+relocation portions of
+[Deferred entity changes and borrowed registries](#deferred-entity-changes-and-borrowed-registries),
+while preserving deferred activation and game ownership.

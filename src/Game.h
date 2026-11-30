@@ -6,6 +6,7 @@
 #include "Actors/Tombstone.h"
 #include "AudioPlayer.h"
 #include "Level.h"
+#include "Pool.h"
 #include "Prop.h"
 #include "Random.h"
 #include "Renderer.h"
@@ -284,17 +285,17 @@ private:
 
     Result<> TickEntities(float deltaTime);
 
-    Caretaker& GetCaretaker() { return m_Caretakers[0]; }
-    const Caretaker& GetCaretaker() const { return m_Caretakers[0]; }
+    Caretaker& GetCaretaker() { return *m_CaretakerPool.GetLiveList()[0]; }
+    const Caretaker& GetCaretaker() const { return *m_CaretakerPool.GetLiveList()[0]; }
 
     Result<> AddRenderable(const Renderable& renderable);
-    Result<> RemoveRenderable(const EntityId entityId);
+    void RemoveRenderable(const EntityId entityId);
 
     Result<> AddTickable(const Tickable& tickable);
-    Result<> RemoveTickable(const EntityId entityId);
+    void RemoveTickable(const EntityId entityId);
 
     Result<> AddCollidable(const Collidable& collidable);
-    Result<> RemoveCollidable(const EntityId entityId);
+    void RemoveCollidable(const EntityId entityId);
 
     Result<> RenderTitlePage();
     Result<> RenderScore();
@@ -323,21 +324,32 @@ private:
     BoundedVector<PropInstanceDef> m_PropInstDefs;
     BoundedVector<ActorInstanceDef> m_ActorInstDefs;
 
-    // Keep the single caretaker in stable storage so move operations do not invalidate references.
-    BoundedVector<Caretaker> m_Caretakers{ kMaxCareTakers };
-
     std::unique_ptr<AmbientAudio> m_AmbientAudio;
 
-    BoundedVector<Prop> m_Props{ kMaxProps };
-    BoundedVector<LostSoul> m_LostSouls{ kMaxLostSouls };
-    BoundedVector<Tombstone> m_Tombstones{ kMaxTombstones };
-    BoundedVector<ScorePopup> m_ScorePopups{ kMaxScorePopups };
+    using EntityPtr = std::variant<Caretaker*, Prop*, LostSoul*, Tombstone*, ScorePopup*>;
+    struct LiveEntity
+    {
+        template<typename T>
+        explicit LiveEntity(T* entity)
+            : id(entity->GetEntityId()),
+              entity(entity)
+        {
+        }
+        EntityId id;
+        EntityPtr entity;
+    };
 
-    using Spawnable = std::variant<Caretaker, Prop, LostSoul, Tombstone, ScorePopup>;
-
-    BoundedVector<Spawnable> m_SpawnQueue{ kMaxEntities };
+    BoundedVector<EntityPtr> m_SpawnQueue{ kMaxEntities };
 
     BoundedVector<EntityId> m_DespawnQueue{ kMaxEntities };
+
+    Pool<Caretaker> m_CaretakerPool{ kMaxCareTakers };
+    Pool<Prop> m_PropPool{ kMaxProps };
+    Pool<LostSoul> m_LostSoulPool{ kMaxLostSouls };
+    Pool<Tombstone> m_TombstonePool{ kMaxTombstones };
+    Pool<ScorePopup> m_ScorePopupPool{ kMaxScorePopups };
+
+    BoundedVector<LiveEntity> m_LiveEntities{ kMaxEntities };
 
     BoundedVector<Renderable> m_Renderables{ kMaxEntities };
     BoundedVector<Tickable> m_Tickables{ kMaxEntities };
