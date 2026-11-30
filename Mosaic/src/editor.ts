@@ -147,7 +147,7 @@ export class Editor
     placeObject(point: Point): EditResult
     {
         return this.edit(this.definition?.kind === "actor" ? "Place actor" : "Place prop", (project) => {
-            if(!this.definition) { throw new Error("Add a prop or actor definition to level.json and reload the project."); }
+            if(!this.definition) { throw new Error("Add a prop or actor definition to the level JSON file and reload the level."); }
             if(project.placements.length >= 10000) { throw new Error("The level already contains 10,000 objects."); }
             const id = project.nextPlacementId++;
             const position = clampPropPoint(point.x, point.y, this.project.gridSize);

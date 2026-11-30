@@ -1,9 +1,10 @@
 # Mosaic
 
-Create a project folder under `projects/` at the repository root, alongside `Mosaic/`:
+Mosaic serves one project directory, defaulting to `projects/GraveyardShift`.
+The directory contains:
 
 ```text
-my-project/
+GraveyardShift/
   assets/
     tiles/       # equally sized square seamless terrain textures
     masks/       # 256×256 alpha-mask sheets
@@ -22,25 +23,26 @@ A 256×256 texture covers 4×4 cells per repeat. A 1024×1024 texture covers
 seamless. Layer details show texture dimensions and cell coverage. Changing a
 layer's material preserves painted cells and can be undone.
 
-Masks use the [4×4 coverage layout](../docs/COVERAGE_MASKS.md). The main
-project is `project2`. Copy its asset folders to make a new project.
+Masks use the [4×4 coverage layout](../docs/COVERAGE_MASKS.md). The sample
+`Mosaic/projects/project2` also contains compatible assets.
 Project2 contains 48 sequences grouped into 27 sprites: 24 static sprites and
 three directional actor sprites. The referenced actor textures are present in the
 project. There is no fallback to repository-level assets.
 Mosaic reads and writes version 30 only, with no migration support. Existing
-level files from earlier versions cannot be opened by this version. A project without `level.json` starts a new level.
+level files from earlier versions cannot be opened by this version. A project without any level files starts a new `level.json`. Level files may be named
+`level.json`, `level1.json`, `level2.json`, and so on, sharing the project asset folders.
 
 Asset paths in `level.json` start with `/assets/`, relative to the game's root—the
-project directory. Mosaic resolves those paths within the opened project. For
+project directory. Mosaic resolves those paths within the configured project. For
 example, `/assets/props/tree.png` in project2 is loaded through
-`/projects/project2/assets/props/tree.png`.
+`/project/assets/props/tree.png`.
 
 Build from the workspace root with CMake 3.27+, Ninja, and Python 3.9+:
 
 ```sh
 cmake -S Mosaic -B Mosaic/build -G Ninja
 cmake --build Mosaic/build
-python3 Mosaic/server.py --projects-root projects
+python3 Mosaic/server.py --project-root projects/GraveyardShift
 ```
 
 CMake provisions Deno automatically. Build Mosaic before starting the server,
@@ -49,7 +51,7 @@ which serves the generated files in `Mosaic/build/dist`.
 Open **http://localhost:8001/**. If port 8001 is already in use, pass
 `--port 8002` and open http://localhost:8002/.
 
-The top toolbar keeps project actions, undo/redo, and save status visible while
+The top toolbar keeps level actions, undo/redo, and save status visible while
 you edit. Materials, layers, and map settings are in the left sidebar, with
 instructions under **Help**. The map and selected-layer coverage preview occupy
 the right side. The sidebar and map scroll independently. On smaller windows,
@@ -61,14 +63,15 @@ coverage preview remains a whole-map overview, sampled at its displayed size.
 Canvas memory depends on window size. Map data and Undo snapshots still grow
 with the number of cells, layers, and placed objects.
 
-The app starts in **Select** mode. Later project switches and reloads retain the current tool.
+The app starts in **Select** mode. Later level switches and reloads retain the current tool.
 
-- Click **Open Project**, select a project in the chooser, then click **Open**.
-  **Refresh Projects** updates the list. **Cancel** or Escape closes the chooser.
-- **Reload Project** picks up external level or asset changes, with no rebuild.
+- Click **Open Level**, select a level, then click **Open**.
+  A single level is selected automatically. With multiple files, choose one explicitly.
+  **Refresh Levels** picks up added or renamed files. **Cancel** or Escape closes the chooser.
+- **Reload Level** picks up external level or asset changes, with no rebuild.
 - Under **Map settings**, choose **Map size (cells per side)** from
   2, 4, 8, 16, 32, 64, 128, 256, or 512, then click **Apply**. Maps are square and cells stay 64×64 pixels.
-  New projects start at 64×64 cells. The confirmation dialog shows old and new
+  New levels start at 64×64 cells. The confirmation dialog shows old and new
   cell/pixel dimensions and explains the consequences. Cancel is focused initially.
   Growing adds base terrain equally on all four sides, keeping the map center fixed.
   Shrinking crops terrain equally on all four sides and removes props and actors outside the new bounds.
@@ -113,7 +116,7 @@ The app starts in **Select** mode. Later project switches and reloads retain the
   Saves write `srcRect: {}` for the full texture and an object for a cropped sprite.
   Pivots are normalized from one frame's upper-left `(0, 0)` to lower-right
   `(1, 1)`, defaulting to `(0.5, 0.5)`. Scale and rotation both operate about the pivot. Edit these asset settings
-  in JSON and reload the project to apply them.
+  in JSON and reload the level to apply them.
 - `sprites` groups sequences by facing direction. Each entry has a unique `name`
   and a nonempty ordered `sequences` array of sequence names. Mosaic
   displays frame zero of each sprite's first sequence. Rotation still rotates
@@ -184,8 +187,11 @@ The app starts in **Select** mode. Later project switches and reloads retain the
   subfolder names to distinguish identical filenames.
 - Ctrl/Cmd+Z undoes. Shift+Ctrl/Cmd+Z redoes. Opening or reloading clears history.
 
-Saving writes only `level.json`. Images stay in their folders. Switching projects
-first saves pending edits. A failed save keeps the current project open for retry.
+Saving writes only the selected level file, shown beside the save status. Images
+stay in their folders. Switching levels first saves pending edits.
+A failed save or load keeps the current level open. Reload Level reloads the
+selected level and its assets. A selected file that has disappeared reports an
+error instead of starting a new level. Successful switches clear undo history.
 Use one editor per project because concurrent saves overwrite each other.
 
 Run checks with `cmake --build Mosaic/build --target check`.

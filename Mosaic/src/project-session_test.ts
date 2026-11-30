@@ -10,7 +10,7 @@ function fixture()
     return createDocument([image("tile")], [image("mask")]);
 }
 
-const target = "http://localhost/projects/test/level.json";
+const target = "http://localhost/project/level.json";
 function memoryServer()
 {
     const original = globalThis.fetch;
@@ -80,7 +80,7 @@ Deno.test("documents require a project target and explicit saves cancel pending 
     const project = fixture();
     const file = memoryServer();
     const session = new ProjectSession(() => project, () => Promise.resolve(new Blob(["json"])), () => {}, 60_000);
-    await assert.rejects(() => session.flush(), /Open a project/);
+    await assert.rejects(() => session.flush(), /Open a level/);
     session.attach(target, false);
     await session.flush();
     assert.equal(session.hasFile, true);
@@ -90,4 +90,29 @@ Deno.test("documents require a project target and explicit saves cancel pending 
     assert.equal(file.contents.length, 2);
     session.dispose();
     file.restore();
+});
+
+Deno.test("switching level targets flushes the old document and isolates subsequent saves", async () => {
+    const original = globalThis.fetch;
+    let project = fixture();
+    const writes: { url: string; body: string }[] = [];
+    const session = new ProjectSession(() => project, (snapshot) => Promise.resolve(new Blob([String(snapshot.gridSize)])), () => {}, 60_000);
+    globalThis.fetch = async (input, init) => {
+        writes.push({ url: String(input), body: await (init!.body as Blob).text() });
+        return new Response(null, { status: 204 });
+    };
+    try
+    {
+        session.attach(target, true);
+        session.changed();
+        await session.flush();
+        project = fixture();
+        project.gridSize = 2;
+        const second = target.replace("level.json", "level2.json");
+        session.attach(second, true);
+        session.changed();
+        await session.flush();
+        assert.deepEqual(writes, [{ url: target, body: "64" }, { url: second, body: "2" }]);
+    }
+    finally { session.dispose(); globalThis.fetch = original; }
 });

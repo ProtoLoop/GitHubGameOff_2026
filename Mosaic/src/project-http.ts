@@ -4,6 +4,11 @@ import { readProject, projectTexturePaths } from "./project-file.ts";
 /// Accept only immediate children of the requested directory, regardless of link text.
 export function directoryLinks(base: string, hrefs: readonly string[], directories: boolean): string[]
 {
+    return childLinks(base, hrefs, directories, (name) => /\.(png|jpe?g|webp)$/i.test(name));
+}
+
+function childLinks(base: string, hrefs: readonly string[], directories: boolean, accepts: (name: string) => boolean): string[]
+{
     const parent = new URL(base);
     const links = new Set<string>();
     for(const href of hrefs)
@@ -14,9 +19,22 @@ export function directoryLinks(base: string, hrefs: readonly string[], directori
         const name = decodeURIComponent(directories ? suffix.replace(/\/$/, "") : suffix);
         if(!name || name === "." || name === ".." || /[/\\]/.test(name)
             || url.pathname.endsWith("/") !== directories) { continue; }
-        if(directories || /\.(png|jpe?g|webp)$/i.test(name)) { links.add(url.href); }
+        if(directories || accepts(name)) { links.add(url.href); }
     }
     return [...links].sort();
+}
+
+/// Level files are immediate project children, sharing the project's asset root.
+export function validLevelFilename(name: string): boolean
+{
+    return /^level[0-9]*\.json$/.test(name);
+}
+
+export async function listLevels(folder: string): Promise<string[]>
+{
+    return childLinks(folder, await readDirectoryLinks(folder, false), false, validLevelFilename)
+        .map((url) => decodeURIComponent(new URL(url).pathname.split("/").at(-1)!))
+        .sort((a, b) => a.localeCompare(b, "en", { numeric: true }) || a.localeCompare(b, "en"));
 }
 
 export async function listDirectory(url: string, directories: boolean): Promise<string[]>
@@ -64,8 +82,9 @@ function relativeAssetPath(root: string, url: string): string
 }
 
 /// The candidate owns its decoded images until installed. Failures release the entire candidate.
-export async function loadProject(folder: string)
+export async function loadProject(folder: string, filename: string, allowMissing: boolean)
 {
+    if(!validLevelFilename(filename)) { throw new Error(`Invalid level filename: ${filename}`); }
     const decoded: (ImageAsset | SpriteSequence)[] = [];
     try
     {
@@ -91,8 +110,8 @@ export async function loadProject(folder: string)
             if(!response.ok) { throw new Error(`Could not load ${filename} (HTTP ${response.status})`); }
             decoded.push(await decodeSequence(await response.blob(), filename, propFolder + filename));
         }
-        const response = await fetch(new URL("level.json", folder), { cache: "no-store" });
-        if(!response.ok && response.status !== 404) { throw new Error(`Could not load level.json (HTTP ${response.status})`); }
+        const response = await fetch(new URL(filename, folder), { cache: "no-store" });
+        if(!response.ok && !(allowMissing && response.status === 404)) { throw new Error(`Could not load ${filename} (HTTP ${response.status})`); }
         const levelBlob = response.status === 404 ? null : await response.blob();
         if(levelBlob !== null)
         {

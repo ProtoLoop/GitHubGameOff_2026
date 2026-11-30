@@ -73,7 +73,7 @@ The output is a host-architecture executable, without app-bundle packaging.
 ```sh
 cmake -S Mosaic -B Mosaic/build -G Ninja
 cmake --build Mosaic/build
-python3 Mosaic/server.py --projects-root projects
+python3 Mosaic/server.py --project-root projects/GraveyardShift
 ```
 
 Build Mosaic before starting the server, which serves the generated files in
@@ -141,7 +141,8 @@ The game uses `projects/GraveyardShift/level.json` and that project's `assets/`.
 Native runs resolve paths from their working directory. The game server serves
 that project at `/`, independently of the directory from which it was started.
 
-Mosaic serves project folders under `/projects/`. Use **Reload Project** to pick
+Mosaic serves one configured project under `/project/`. The server defaults to
+`projects/GraveyardShift`. Use **Open Level** to select a level file and **Reload Level** to pick
 up external level or asset changes. Asset edits need no build. The game build
 does not copy assets or embed them in WebAssembly. Keep `level.json` and
 `assets/` beside `index.html` when hosting, including in a subdirectory.

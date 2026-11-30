@@ -75,7 +75,9 @@ Current toolchain setup is described in the [development guide](../development.m
 
 ## Mosaic project folders and HTTP persistence
 
-Date: 2026-11-06. Status: Accepted.
+Date: 2026-11-06. Status: Accepted. The single-level-file restriction is superseded
+by [Mosaic multiple level files](#mosaic-multiple-level-files). Project discovery
+and routing are superseded by [Mosaic single project](#mosaic-single-project).
 
 Mosaic projects are user-owned folders containing `level.json`, `assets/tiles/`,
 and `assets/masks/`. The browser discovers projects and images by reading links
@@ -1343,3 +1345,36 @@ requires no relocation or registry rebinding. This supersedes the storage and
 relocation portions of
 [Deferred entity changes and borrowed registries](#deferred-entity-changes-and-borrowed-registries),
 while preserving deferred activation and game ownership.
+
+
+## Mosaic multiple level files
+
+Date: 2026-11-30. Status: Accepted.
+
+Projects share an asset directory across complete, independent level documents
+named `level.json` or `level` followed by digits and `.json`. The chooser requires
+an explicit level selection when several exist. The active filename determines
+loading, reloading, and saving. Switching flushes pending saves and validates the
+candidate before replacing the document and clearing history, preserving the
+current level on save or load failure. Existing directory listings supply the
+choices without a project manifest or a new JSON format version.
+
+This supersedes the single-file restriction in
+[Mosaic project folders and HTTP persistence](#mosaic-project-folders-and-http-persistence).
+See [level file selection](../../Mosaic/docs/FILE_FORMATS.md#level-file-selection).
+
+
+## Mosaic single project
+
+Date: 2026-11-30. Status: Accepted.
+
+Mosaic serves one project directory selected at server startup through
+`--project-root`, defaulting to `projects/GraveyardShift`, at `/project/`.
+The editor offers Open Level and Reload Level, with no project listing or
+switching. This keeps the interface focused on editing multiple levels that
+share one asset root. It supersedes the multi-project discovery and routing in
+[project folders and HTTP persistence](#mosaic-project-folders-and-http-persistence).
+The level format and save lifecycle are unchanged.
+
+See the [Mosaic guide](../../Mosaic/README.md) and
+[HTTP contract](../../Mosaic/docs/FILE_FORMATS.md#http-contract).

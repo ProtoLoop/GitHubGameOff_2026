@@ -1,6 +1,7 @@
 # Mosaic projects
 
-Each project is an immediate subfolder of the server's projects root:
+The server serves one directory selected by `--project-root` (default
+`projects/GraveyardShift`), exposed to the editor at `/project/`:
 
 ```text
 project-name/
@@ -14,7 +15,7 @@ PNG, JPEG, and WebP images are discovered recursively under `assets/tiles/` and
 `assets/props/`, including files directly in those roots. Masks are discovered
 only directly inside `assets/masks/`. The tile tree and mask folder must each
 contain at least one usable image.
-Without `level.json`, Mosaic opens an empty level with an unmasked base and one
+Without any level files, Mosaic opens an empty `level.json` level with an unmasked base and one
 overlay. Save creates the JSON file. Images are never written by the editor.
 
 ## Level JSON
@@ -450,7 +451,7 @@ leading `/`: `/assets/tiles/ground/grass.png`, `/assets/props/graveyard/headston
 and `/assets/masks/alpha.png`. These paths are rooted at the project directory,
 which is the game's root, not at Mosaic's web-server root. For example, Mosaic
 loads `/assets/props/tree.png` in project2 through
-`/projects/project2/assets/props/tree.png`.
+`/project/assets/props/tree.png`.
 
 Mosaic removes the leading slash when matching serialized paths to discovered
 assets. In-memory asset IDs remain project-relative, and HTTP discovery still
@@ -491,19 +492,34 @@ Undo history is session-only, bounded to 100 actions and an estimated 64 MiB
 of map snapshots. Each snapshot owns its occupancy arrays and shares immutable
 images. Saves serialize committed occupancy, prop and actor definitions and placements, and rendering settings.
 
+## Level file selection
+
+A project may contain `level.json` and numbered files matching `level[0-9]+.json`
+at its root. All levels resolve asset paths against the same project directory.
+Each file remains a complete version-30 document with its own catalogs and editor
+state. The format and version do not change.
+
+The Open Level chooser lists available level files in numeric filename order. A
+single file is selected automatically. Multiple files require explicit selection,
+with no priority for `level.json`. If no level files exist, the chooser offers a
+new `level.json`. The editor has no project discovery or switching interface.
+
 ## HTTP contract
 
-The app reads ordinary HTML directory listings with GET `/projects/` and
-GET `/projects/<name>/assets/tiles/`, `assets/masks/`, and `assets/props/`.
+The app reads ordinary HTML directory listings with GET `/project/` for level
+files and `/project/assets/tiles/`, `/project/assets/masks/`, and
+`/project/assets/props/` for images. Directory URLs return listings even when an
+`index.html` exists. Explicit file URLs still serve those files.
 A 404 for the optional props directory means an empty discovered prop catalog.
 Other errors fail loading. Discovered subfolders must be readable, including
 under the optional props root. A saved prop catalog still requires its referenced
 images. Each listing accepts only immediate child links on the same origin.
 The browser walks child directories for tiles and props, fetching each listing
-once, and keeps mask discovery flat. It GETs images and `level.json` through their
-resource URLs, encoding each path segment separately. A 404 for `level.json` means a new level.
+once, and keeps mask discovery flat. It GETs images and the selected level file through their
+resource URLs, encoding each path segment separately. A 404 permits a new document only when opening the new `level.json` offered for
+a project with no level files. Missing selected files and reloads fail.
 Other failures are reported. Reload bypasses cached listings and images.
-After reading `level.json`, the client fetches additional explicitly referenced
+After reading the selected level file, the client fetches additional explicitly referenced
 sequence textures anywhere under that project's `assets/` directory. Paths retain
 literal filename characters and are encoded by segment for HTTP requests.
 Traversal and paths outside `assets/` are rejected. Each distinct sequence texture
@@ -512,13 +528,16 @@ Missing referenced textures fail loading before installation. Project2 includes
 its referenced actor textures. No repository-level fallback or placeholder images
 are used.
 
-Save sends the complete JSON body with PUT `/projects/<name>/level.json` and
+Save sends the complete JSON body with PUT `/project/<selected-level-filename>` and
 `Content-Type: application/json`. A successful HTTP response marks that revision
 saved. The supplied server requires a nonnegative Content-Length without a size cap, restricts writes
-to level files within the configured root, and replaces the file after receiving
+to `level.json` or numbered level files directly within the configured project directory,
+rejects symlink write targets, and replaces the file after receiving
 the complete body. It does not interpret level JSON.
 
 The client serializes writes, snapshots committed edits, and follows edits made
 during an active save with another write. Autosave waits 600 ms after a change.
-Opening or reloading first flushes pending saves. Failed writes leave the current
+Switching levels or reloading first flushes pending saves.
+The selected filename supplies both the load URL and the save target. A candidate
+load is validated before replacing the active document and clearing undo history. Failed writes leave the current
 level dirty and available for retry. Concurrent editors use last-write-wins.

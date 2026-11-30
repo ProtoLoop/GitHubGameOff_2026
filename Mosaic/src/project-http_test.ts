@@ -1,6 +1,6 @@
 import { documentAssets } from "./document.ts";
 import { strict as assert } from "node:assert";
-import { directoryLinks, listDirectory, listPropDirectory, listAssetTree, loadProject } from "./project-http.ts";
+import { directoryLinks, listDirectory, listPropDirectory, listAssetTree, listLevels, loadProject } from "./project-http.ts";
 
 Deno.test("directory discovery accepts immediate children and encoded filenames only", () => {
     const base = "http://localhost/projects/";
@@ -49,7 +49,7 @@ function directoryServer(listings: Record<string, string[] | number>)
 }
 
 Deno.test("asset trees traverse nested listings once and sort full URLs while masks remain flat", async () => {
-    const root = "http://localhost/projects/test/assets/tiles/";
+    const root = "http://localhost/project/assets/tiles/";
     const server = directoryServer({
         [root]: ["z.png", "woods/", "woods/", "a/", "../", "https://elsewhere/tree/", "woods/hidden.png"],
         [root + "woods/"]: ["../", "stone.png", "deep%20%23/", "bad%2Fname/"],
@@ -71,7 +71,7 @@ Deno.test("asset trees traverse nested listings once and sort full URLs while ma
 });
 
 Deno.test("missing or unreadable discovered subfolders fail even for optional props", async () => {
-    const root = "http://localhost/projects/test/assets/props/";
+    const root = "http://localhost/project/assets/props/";
     for(const status of [404, 403, 500])
     {
         const server = directoryServer({ [root]: ["nested/"], [root + "nested/"]: status });
@@ -81,7 +81,7 @@ Deno.test("missing or unreadable discovered subfolders fail even for optional pr
 });
 
 Deno.test("project loading retains nested identities and labels, decoding filenames once", async () => {
-    const folder = "http://localhost/projects/test/";
+    const folder = "http://localhost/project/";
     const server = directoryServer({
         [folder + "assets/tiles/"]: ["one/", "two/"],
         [folder + "assets/tiles/one/"]: ["ground.png"],
@@ -104,7 +104,8 @@ Deno.test("project loading retains nested identities and labels, decoding filena
     } as unknown as typeof OffscreenCanvas;
     try
     {
-        const { project, saved } = await loadProject(folder);
+        await assert.rejects(() => loadProject(folder, "level2.json", false), /Could not load level2.json .*404/);
+        const { project, saved } = await loadProject(folder, "level.json", true);
         try
         {
             assert.equal(saved, false);
@@ -126,7 +127,7 @@ Deno.test("project loading retains nested identities and labels, decoding filena
 });
 
 Deno.test("explicit sequence textures load once within the project root and failures release candidates", async () => {
-    const folder = "http://localhost/projects/test/";
+    const folder = "http://localhost/project/";
     const texture = folder + "assets/anims/actor%20%23.png";
     const data = {
         format: "mosaic", version: 30, gridSize: 2,
@@ -150,7 +151,7 @@ Deno.test("explicit sequence textures load once within the project root and fail
     const revoked: string[] = [];
     let missing = false;
     globalThis.fetch = (input, init) => {
-        if(String(input) === folder + "level.json") { return Promise.resolve(new Response(JSON.stringify(data))); }
+        if(String(input) === folder + "level2.json") { return Promise.resolve(new Response(JSON.stringify(data))); }
         if(missing && String(input) === texture) { return Promise.resolve(new Response(null, { status: 404 })); }
         return directoryFetch(input, init);
     };
@@ -161,7 +162,7 @@ Deno.test("explicit sequence textures load once within the project root and fail
     URL.revokeObjectURL = (url) => { revoked.push(url); originalRevoke(url); };
     try
     {
-        const { project, saved } = await loadProject(folder);
+        const { project, saved } = await loadProject(folder, "level2.json", false);
         assert(saved);
         assert.equal(project.sequences.length, 2);
         assert.equal(project.sequences[0].image, project.sequences[1].image);
@@ -173,10 +174,10 @@ Deno.test("explicit sequence textures load once within the project root and fail
         for(const url of new Set(documentAssets(project).map((asset) => asset.url))) { URL.revokeObjectURL(url); }
         revoked.length = 0;
         missing = true;
-        await assert.rejects(() => loadProject(folder), /HTTP 404/);
+        await assert.rejects(() => loadProject(folder, "level2.json", false), /HTTP 404/);
         assert.equal(new Set(revoked).size, 2);
         data.sequences[0].texPath = "/assets/../outside.png";
-        await assert.rejects(() => loadProject(folder), /Invalid project asset path/);
+        await assert.rejects(() => loadProject(folder, "level2.json", false), /Invalid project asset path/);
         assert(!server.requests.some((url) => url.endsWith("outside.png")));
     }
     finally
@@ -186,4 +187,26 @@ Deno.test("explicit sequence textures load once within the project root and fail
         URL.revokeObjectURL = originalRevoke;
         server.restore();
     }
+});
+
+Deno.test("level listings accept only immediate level files and sort numbered names naturally", async () => {
+    const folder = "http://localhost/project/";
+    const server = directoryServer({ [folder]: ["level10.json", "level2.json", "level.json", "level2.json",
+        "level1.json/", "../level3.json", "nested/level4.json", "notes.json", "levelx.json",
+        "https://elsewhere/level5.json", "level6.json?x=1", "level7%2F.json"] });
+    try { assert.deepEqual(await listLevels(folder), ["level.json", "level2.json", "level10.json"]); }
+    finally { server.restore(); }
+});
+
+Deno.test("invalid level filenames fail before any requests", async () => {
+    const server = directoryServer({});
+    try
+    {
+        for(const name of ["../level1.json", "notes.json", "level1.json?x=1", "level1.json/", "level١.json"])
+        {
+            await assert.rejects(() => loadProject("http://localhost/project/", name, false), /Invalid level filename/);
+        }
+        assert.deepEqual(server.requests, []);
+    }
+    finally { server.restore(); }
 });

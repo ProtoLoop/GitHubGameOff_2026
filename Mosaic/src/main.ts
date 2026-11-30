@@ -1,4 +1,4 @@
-import { listDirectory, loadProject } from "./project-http.ts";
+import { listLevels, loadProject } from "./project-http.ts";
 import { documentAssets, sameTerrainContent,
     type ProjectDocument, type Layer, type ImageAsset as TileAtlas, type SpriteSequence, type ObjectDefinition } from "./document.ts";
 import { Editor, type Tool, type EditResult } from "./editor.ts";
@@ -214,7 +214,7 @@ function renderObjectPalette(id: string, definitions: readonly ObjectDefinition[
     }
     if(definitions.length === 0)
     {
-        palette.textContent = "Add definitions to level.json and reload the project.";
+        palette.textContent = "Add definitions to the level JSON file and reload the level.";
     }
 }
 
@@ -503,7 +503,7 @@ function finishInteraction(outcome: "commit" | "cancel" | "escape"): boolean
         activeScaleCursor = "";
     }
     if(previous !== editor.document) { refreshDocument(previous); }
-    else { updatePropControls(); drawPropOverlay(); updateProjectButtons(); }
+    else { updatePropControls(); drawPropOverlay(); updateLevelButtons(); }
     if(outcome === "escape") { refreshTool(); }
     collectAssets();
     return clickedScaleHandle;
@@ -689,7 +689,7 @@ function resetSample(): void
 
 function dialogOpen(): boolean
 {
-    return required("project-dialog", HTMLDialogElement).open || required("resize-dialog", HTMLDialogElement).open;
+    return required("level-dialog", HTMLDialogElement).open || required("resize-dialog", HTMLDialogElement).open;
 }
 
 let pendingMapSize: number | null = null;
@@ -852,11 +852,16 @@ async function start(): Promise<void>
 {
     try
     {
-        await refreshProjects();
-        if(required("project-choice", HTMLSelectElement).value) { await fileAction("open"); }
+        await refreshLevels();
+        if(required("level-choice", HTMLSelectElement).value) { await fileAction("open"); }
+        else
+        {
+            required("level-dialog", HTMLDialogElement).showModal();
+            setMessage(controls.status, "Choose a level to begin.", false);
+        }
     }
     catch(error) { showError(error); }
-    finally { required("mosaic", HTMLElement).inert = false; updateProjectButtons(); }
+    finally { required("mosaic", HTMLElement).inert = false; updateLevelButtons(); }
 }
 
 function setMessage(output: HTMLOutputElement, message: string, error: boolean): void
@@ -874,7 +879,15 @@ function updateSaveStatus(status: SaveStatus): void
 {
     const state = status.error ? `Save failed: ${status.error} — press Ctrl/Cmd+S to retry`
         : status.saving ? "Saving…" : status.dirty ? "Unsaved" : "Saved";
-    setMessage(required("save-status", HTMLOutputElement), `${status.filename ? decodeURIComponent(new URL(status.filename).pathname.split("/").at(-2)!) : "No project"} — ${state}`, status.error !== null);
+    const filename = status.filename ? decodeURIComponent(new URL(status.filename).pathname.split("/").at(-1)!) : "No level";
+    const output = required("save-status", HTMLOutputElement);
+    const fileLine = document.createElement("span");
+    fileLine.textContent = filename;
+    const stateLine = document.createElement("span");
+    stateLine.textContent = state;
+    output.replaceChildren(fileLine, stateLine);
+    output.classList.toggle("error", status.error !== null);
+    output.title = `${filename} — ${state}. Changes save automatically. Press Ctrl/Cmd+S to save now or retry a failed save.`;
 }
 
 const session = new ProjectSession(() => editor.committedDocument, writeProject, updateSaveStatus, 600);
@@ -946,7 +959,7 @@ function refreshDocument(previous: ProjectDocument | null): void
         drawPropOverlay();
     }
     updateGrid();
-    updateProjectButtons();
+    updateLevelButtons();
 }
 
 function installDocument(next: ProjectDocument): void
@@ -1004,15 +1017,17 @@ function changeHistory(redo: boolean): void
     applyEdit(() => editor.changeHistory(redo));
 }
 
-let currentFolder: string | null = null;
-let projectListing = false;
-let projectListingRequest = 0;
+const projectFolder = new URL("/project/", location.href).href;
+let currentLevel: string | null = null;
+let levelListing = false;
+let levelListingRequest = 0;
+let newLevel = false;
 
-function updateProjectButtons(): void
+function updateLevelButtons(): void
 {
-    required("project-open", HTMLButtonElement).disabled = fileBusy;
+    required("level-open", HTMLButtonElement).disabled = fileBusy;
     updateChooserButtons();
-    required("project-reload", HTMLButtonElement).disabled = !ready;
+    required("level-reload", HTMLButtonElement).disabled = !ready;
     const undo = required("project-undo", HTMLButtonElement);
     const redo = required("project-redo", HTMLButtonElement);
     undo.disabled = !ready || editor.history.undoLabel === null;
@@ -1023,101 +1038,91 @@ function updateProjectButtons(): void
 
 function updateChooserButtons(): void
 {
-    const busy = projectListing || fileBusy;
-    const choices = required("project-choice", HTMLSelectElement);
-    choices.disabled = busy;
-    required("project-confirm", HTMLButtonElement).disabled = busy || !choices.value;
-    required("project-refresh", HTMLButtonElement).disabled = busy;
-    required("project-cancel", HTMLButtonElement).disabled = fileBusy;
+    const busy = levelListing || fileBusy;
+    required("level-choice", HTMLSelectElement).disabled = busy;
+    required("level-confirm", HTMLButtonElement).disabled = busy || !required("level-choice", HTMLSelectElement).value;
+    required("level-refresh", HTMLButtonElement).disabled = busy;
+    required("level-cancel", HTMLButtonElement).disabled = fileBusy;
 }
 
-async function refreshProjects(): Promise<void>
+async function refreshLevels(): Promise<void>
 {
-    const request = ++projectListingRequest;
-    const choices = required("project-choice", HTMLSelectElement);
-    const dialog = required("project-dialog", HTMLDialogElement);
-    const message = required("project-message", HTMLOutputElement);
-    const selected = choices.value;
-    projectListing = true;
-    setMessage(message, "Loading projects…", false);
+    const request = ++levelListingRequest;
+    const choices = required("level-choice", HTMLSelectElement);
+    const message = required("level-message", HTMLOutputElement);
+    choices.replaceChildren();
+    newLevel = false;
+    levelListing = true;
+    setMessage(message, "Loading levels…", false);
     updateChooserButtons();
     try
     {
-        const urls = await listDirectory(new URL("/projects/", location.href).href, true);
-        if(request !== projectListingRequest) { return; }
-        choices.replaceChildren(...urls.map((url) =>
-            new Option(decodeURIComponent(new URL(url).pathname.split("/").at(-2)!), url)));
-        choices.value = urls.includes(selected) ? selected : urls[0] ?? "";
-        setMessage(message, urls.length ? "Select a project, then click Open."
-            : "No projects found. Add a project folder, then click Refresh Projects.", false);
-        if(!dialog.open && !urls.length) { setMessage(controls.status, message.value, false); }
+        const names = await listLevels(projectFolder);
+        if(request !== levelListingRequest) { return; }
+        newLevel = names.length === 0;
+        choices.replaceChildren(...(newLevel ? [new Option("level.json (new level)", "level.json")]
+            : names.map((name) => new Option(name, name))));
+        choices.value = names.length === 1 ? names[0] : newLevel ? "level.json" : "";
+        setMessage(message, newLevel ? "No level files found. Open to start a new level.json."
+            : "Select a level, then click Open.", false);
     }
     catch(error)
     {
-        if(request !== projectListingRequest) { return; }
-        choices.replaceChildren();
+        if(request !== levelListingRequest) { return; }
         setMessage(message, error instanceof Error ? error.message : String(error), true);
-        if(!dialog.open) { showError(error); }
     }
     finally
     {
-        if(request === projectListingRequest)
-        {
-            projectListing = false;
-            updateProjectButtons();
-        }
+        if(request === levelListingRequest) { levelListing = false; updateChooserButtons(); }
     }
 }
 
-async function showProjectChooser(): Promise<void>
+async function showLevelChooser(): Promise<void>
 {
     if(fileBusy || dialogOpen()) { return; }
     finishInteraction("commit");
-    const dialog = required("project-dialog", HTMLDialogElement);
-    if(dialog.open) { return; }
-    if(currentFolder !== null) { required("project-choice", HTMLSelectElement).value = currentFolder; }
-    dialog.showModal();
+    required("level-dialog", HTMLDialogElement).showModal();
     hoverClient = null;
     if(ready) { drawPropOverlay(); }
-    await refreshProjects();
+    await refreshLevels();
 }
 
 async function fileAction(action: "open" | "save" | "reload"): Promise<void>
 {
-    if(fileBusy || required("resize-dialog", HTMLDialogElement).open || (action === "open" && projectListing)) { return; }
+    if(fileBusy || required("resize-dialog", HTMLDialogElement).open || (action === "open" && levelListing)) { return; }
     finishInteraction("commit");
     closeScalePanel();
     fileBusy = true;
     hoverClient = null;
     if(ready) { drawPropOverlay(); }
-    updateProjectButtons();
+    updateLevelButtons();
     required("mosaic", HTMLElement).inert = true;
     try
     {
         if(action === "save") { await session.flush(); return; }
-        const folder = action === "reload" ? currentFolder : required("project-choice", HTMLSelectElement).value;
-        if(!folder) { return; }
-        if(action === "open") { setMessage(required("project-message", HTMLOutputElement), "Opening project…", false); }
+        const filename = action === "reload" ? currentLevel : required("level-choice", HTMLSelectElement).value;
+        if(!filename) { return; }
+        if(action === "open") { setMessage(required("level-message", HTMLOutputElement), "Opening level…", false); }
         if(ready) { await session.flush(); }
-        const next = await loadProject(folder);
+        const next = await loadProject(projectFolder, filename, action === "open" && newLevel);
         installDocument(next.project);
-        currentFolder = folder;
-        session.attach(new URL("level.json", folder).href, next.saved);
-        if(action === "open") { required("project-dialog", HTMLDialogElement).close(); }
+        currentLevel = filename;
+        session.attach(new URL(filename, projectFolder).href, next.saved);
+        if(action === "open") { required("level-dialog", HTMLDialogElement).close(); }
     }
     catch(error)
     {
         showError(error);
         if(action === "open")
         {
-            setMessage(required("project-message", HTMLOutputElement), error instanceof Error ? error.message : String(error), true);
+            setMessage(required("level-message", HTMLOutputElement), error instanceof Error ? error.message : String(error), true);
         }
     }
     finally
     {
         fileBusy = false;
         required("mosaic", HTMLElement).inert = false;
-        updateProjectButtons();
+        updateLevelButtons();
         collectAssets();
     }
 }
@@ -1147,28 +1152,34 @@ globalThis.addEventListener("keydown", (event) => {
     }
 });
 
-required("project-reload", HTMLButtonElement).addEventListener("click", () => { void fileAction("reload"); });
-required("project-open", HTMLButtonElement).addEventListener("click", () => { void showProjectChooser(); });
-required("project-confirm", HTMLButtonElement).addEventListener("click", () => { void fileAction("open"); });
-required("project-refresh", HTMLButtonElement).addEventListener("click", () => { void refreshProjects(); });
-required("project-cancel", HTMLButtonElement).addEventListener("click", () => {
-    required("project-dialog", HTMLDialogElement).close();
+required("level-reload", HTMLButtonElement).addEventListener("click", () => { void fileAction("reload"); });
+required("level-open", HTMLButtonElement).addEventListener("click", () => { void showLevelChooser(); });
+required("level-confirm", HTMLButtonElement).addEventListener("click", () => { void fileAction("open"); });
+required("level-refresh", HTMLButtonElement).addEventListener("click", () => { void refreshLevels(); });
+required("level-cancel", HTMLButtonElement).addEventListener("click", () => {
+    required("level-dialog", HTMLDialogElement).close();
 });
-required("project-dialog", HTMLDialogElement).addEventListener("cancel", (event) => {
+required("level-dialog", HTMLDialogElement).addEventListener("cancel", (event) => {
     if(fileBusy) { event.preventDefault(); }
 });
-required("project-dialog", HTMLDialogElement).addEventListener("close", () => {
+required("level-dialog", HTMLDialogElement).addEventListener("close", () => {
     // Ignore a directory response that arrives after the user cancels.
-    projectListingRequest++;
-    projectListing = false;
+    levelListingRequest++;
+    levelListing = false;
     updateChooserButtons();
 });
-required("project-choice", HTMLSelectElement).addEventListener("change", updateChooserButtons);
-required("project-choice", HTMLSelectElement).addEventListener("keydown", (event) => {
-    if(event.key === "Enter")
+required("level-choice", HTMLSelectElement).addEventListener("change", updateChooserButtons);
+required("level-choice", HTMLSelectElement).addEventListener("dblclick", (event) => {
+    if(event.button === 0 && !required("level-confirm", HTMLButtonElement).disabled)
+    {
+        void fileAction("open");
+    }
+});
+required("level-dialog", HTMLDialogElement).addEventListener("keydown", (event) => {
+    if(event.key === "Enter" && event.target instanceof HTMLSelectElement)
     {
         event.preventDefault();
-        if(!required("project-confirm", HTMLButtonElement).disabled) { void fileAction("open"); }
+        if(!required("level-confirm", HTMLButtonElement).disabled) { void fileAction("open"); }
     }
 });
 required("project-undo", HTMLButtonElement).addEventListener("click", () => changeHistory(false));

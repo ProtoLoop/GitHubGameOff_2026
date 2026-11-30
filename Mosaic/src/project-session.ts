@@ -44,7 +44,7 @@ export class ProjectSession
     /// Call only after the old document has been saved.
     attach(file: string | null, saved: boolean): void
     {
-        if(this.running !== null) { throw new Error("Cannot switch projects during a save"); }
+        if(this.running !== null) { throw new Error("Cannot switch levels during a save"); }
         this.cancelTimer();
         this.file = file;
         this.revision = 0;
@@ -58,7 +58,7 @@ export class ProjectSession
         this.cancelTimer();
         if(this.running !== null) { return await this.running; }
         if(!this.dirty) { return; }
-        if(this.file === null) { throw new Error("Open a project first"); }
+        if(this.file === null) { throw new Error("Open a level first"); }
         const file = this.file;
         // Start in a microtask so running is assigned before status is published.
         const work = Promise.resolve().then(async () => {
