@@ -78,7 +78,7 @@ struct App
     struct LoadingState
     {
         LoadingState(const FilePath& levelPath,
-            Renderer renderer,
+            Renderer&& renderer,
             AudioPlayer&& audioPlayer,
             class WebGpu& webGpu)
             : Renderer(std::move(renderer)),
@@ -267,9 +267,10 @@ App::Update()
             // Save the references to systems prior to destroying the old state
             Renderer renderer = std::move(oldState.Renderer);
             AudioPlayer audioPlayer = std::move(oldState.AudioPlayer);
+            ParsedLevel parsedLevel = std::move(*oldState.ParsedLevel);
 
             auto gameResult = Game::Create(Input,
-                oldState.ParsedLevel->GetLevelDef(),
+                std::move(parsedLevel),
                 std::move(*levelResult),
                 std::move(renderer),
                 std::move(audioPlayer));

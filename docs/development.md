@@ -298,9 +298,10 @@ SDL_mixer plays audio. [`App`](../src/main.cpp) loads the level and transfers it
 the renderer, and audio player to [`Game`](../src/Game.cpp). Game owns entities
 and advances simulation in fixed 1/60-second steps. The browser is single-threaded.
 
-`Game::Create` copies the prop and actor type and placement definitions needed
-to populate the level. `Begin` opens the title screen and clears input accumulated
-during loading. A key or mouse button press starts gameplay.
+`Game::Create` takes ownership of the parsed level and retains it through the
+title screen. `Begin` opens the title screen and clears input accumulated during
+loading. A key or mouse button press starts gameplay. After successfully queuing
+initial entities and creating gameplay labels, `Game` releases the parsed level.
 
 Entering gameplay queues the caretaker and initial level placements. The next
 running tick commits those spawns before advancing simulation. Placements select

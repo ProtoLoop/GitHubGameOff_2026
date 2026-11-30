@@ -145,21 +145,15 @@ CalcLabelPos(const Renderer& renderer,
 } // namespace
 
 Game::Game(Input& input,
+    ParsedLevel&& parsedLevel,
     Level&& level,
     Renderer&& renderer,
-    AudioPlayer&& audioPlayer,
-    BoundedVector<PropTypeDef>&& propTypeDefs,
-    BoundedVector<ActorTypeDef>&& actorTypeDefs,
-    BoundedVector<PropInstanceDef>&& propInstDefs,
-    BoundedVector<ActorInstanceDef>&& actorInstDefs)
+    AudioPlayer&& audioPlayer)
     : m_Input(&input),
+      m_ParsedLevel(std::move(parsedLevel)),
       m_Level(std::move(level)),
       m_Renderer(std::move(renderer)),
-      m_AudioPlayer(std::move(audioPlayer)),
-      m_PropTypeDefs(std::move(propTypeDefs)),
-      m_ActorTypeDefs(std::move(actorTypeDefs)),
-      m_PropInstDefs(std::move(propInstDefs)),
-      m_ActorInstDefs(std::move(actorInstDefs))
+      m_AudioPlayer(std::move(audioPlayer))
 {
 }
 
@@ -172,46 +166,16 @@ Game& Game::operator=(Game&&) noexcept = default;
 
 Result<Game>
 Game::Create(Input& input,
-    const LevelDef& levelDef,
+    ParsedLevel&& parsedLevel,
     Level&& level,
     Renderer&& renderer,
     AudioPlayer&& audioPlayer)
 {
-    BoundedVector<PropTypeDef> propTypeDefs{ levelDef.PropTypeDefs.size() };
-    BoundedVector<ActorTypeDef> actorTypeDefs{ levelDef.ActorTypeDefs.size() };
-    BoundedVector<PropInstanceDef> propInstDefs{ levelDef.PropInstDefs.size() };
-    BoundedVector<ActorInstanceDef> actorInstDefs{ levelDef.ActorInstDefs.size() };
-
-    for(const PropTypeDef& propTypeDef : levelDef.PropTypeDefs)
-    {
-        propTypeDefs.push_back(propTypeDef);
-    }
-
-    for(const ActorTypeDef& actorTypeDef : levelDef.ActorTypeDefs)
-    {
-        actorTypeDefs.push_back(actorTypeDef);
-    }
-
-    for(const PropInstanceDef& propInstDef : levelDef.PropInstDefs)
-    {
-        propInstDefs.push_back(propInstDef);
-    }
-
-    for(const ActorInstanceDef& actorInstDef : levelDef.ActorInstDefs)
-    {
-        actorInstDefs.push_back(actorInstDef);
-    }
-
-    Game game(input,
+    return Game(input,
+        std::move(parsedLevel),
         std::move(level),
         std::move(renderer),
-        std::move(audioPlayer),
-        std::move(propTypeDefs),
-        std::move(actorTypeDefs),
-        std::move(propInstDefs),
-        std::move(actorInstDefs));
-
-    return std::move(game);
+        std::move(audioPlayer));
 }
 
 Result<>
@@ -424,10 +388,14 @@ Game::EnterRunning()
 {
     GG_CHECKB(QueueSpawnCaretaker(Transform2D{}), "Failed to spawn caretaker");
 
+    GG_ASSERT(m_ParsedLevel.has_value());
+
+    const LevelDef& levelDef = m_ParsedLevel->GetLevelDef();
+
     // Spawn props
-    for(const PropInstanceDef& propDef : m_PropInstDefs)
+    for(const PropInstanceDef& propDef : levelDef.PropInstDefs)
     {
-        const auto propTypeDefResult = GetPropTypeDef(propDef.TypeName);
+        const auto propTypeDefResult = levelDef.GetPropTypeDef(propDef.TypeName);
         GG_CHECK(propTypeDefResult, "Failed to get prop type definition for {}", propDef.TypeName);
 
         Transform2D transform = propDef.Transform;
@@ -444,9 +412,9 @@ Game::EnterRunning()
     m_TotalScore = 0;
 
     // Spawn actors
-    for(const ActorInstanceDef& actorDef : m_ActorInstDefs)
+    for(const ActorInstanceDef& actorDef : levelDef.ActorInstDefs)
     {
-        const auto actorTypeDefResult = GetActorTypeDef(actorDef.TypeName);
+        const auto actorTypeDefResult = levelDef.GetActorTypeDef(actorDef.TypeName);
         GG_CHECK(actorTypeDefResult,
             "Failed to get actor type definition for {}",
             actorDef.TypeName);
@@ -477,6 +445,9 @@ Game::EnterRunning()
     GG_CHECKB(m_ScorePopupLabel, "Failed to create score popup label");
 
     m_Stage = Stage::Running;
+
+    // Release the parsed level as it is no longer needed.
+    m_ParsedLevel.reset();
 
     return Result<>::Ok;
 }
@@ -537,22 +508,6 @@ Game::TickRunning(float deltaTime)
     GG_CHECK(RenderScore());
 
     return Result<>::Ok;
-}
-
-Result<ActorTypeDef>
-Game::GetActorTypeDef(const std::string_view name)
-{
-    auto it = std::ranges::find(m_ActorTypeDefs, name, &ActorTypeDef::Name);
-    GG_CHECKB(it != m_ActorTypeDefs.end(), "Actor type not found");
-    return *it;
-}
-
-Result<PropTypeDef>
-Game::GetPropTypeDef(const std::string_view name)
-{
-    auto it = std::ranges::find(m_PropTypeDefs, name, &PropTypeDef::Name);
-    GG_CHECKB(it != m_PropTypeDefs.end(), "Prop type not found");
-    return *it;
 }
 
 Result<>

@@ -1320,7 +1320,8 @@ See [fonts and text](../development.md#fonts-and-text),
 
 ## Title stage and deferred initial population
 
-Date: 2026-11-30. Status: Accepted.
+Date: 2026-11-30. Status: Accepted. Definition ownership is superseded by
+[Parsed level ownership through initial population](#parsed-level-ownership-through-initial-population).
 
 `Game` retains copies of type and placement definitions so initial population can
 wait until the player dismisses the title screen. Entering gameplay queues the
@@ -1378,3 +1379,13 @@ The level format and save lifecycle are unchanged.
 
 See the [Mosaic guide](../../Mosaic/README.md) and
 [HTTP contract](../../Mosaic/docs/FILE_FORMATS.md#http-contract).
+
+## Parsed level ownership through initial population
+
+Date: 2026-11-30. Status: Accepted.
+
+`Game` owns `ParsedLevel` through the title screen and releases it after successful
+initial population. This keeps the borrowed `LevelDef` views valid until spawning
+finishes.
+
+See the [runtime boundary](../development.md#runtime-boundary).

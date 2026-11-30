@@ -154,4 +154,6 @@ struct LevelDef
     Result<const SpriteDef&> GetSpriteDef(const ResourceName& name) const;
     Result<const PropTypeDef&> GetPropTypeDef(const ResourceName& name) const;
     Result<const ActorTypeDef&> GetActorTypeDef(const ResourceName& name) const;
+    Result<const PropInstanceDef&> GetPropInstanceDef(const ResourceName& name) const;
+    Result<const ActorInstanceDef&> GetActorInstanceDef(const ResourceName& name) const;
 };

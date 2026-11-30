@@ -37,3 +37,21 @@ LevelDef::GetActorTypeDef(const ResourceName& name) const
     GG_CHECKB(it != ActorTypeDefs.end());
     return *it;
 }
+
+Result<const PropInstanceDef&>
+LevelDef::GetPropInstanceDef(const ResourceName& name) const
+{
+    auto it = std::ranges::find(PropInstDefs, name, &PropInstanceDef::TypeName);
+
+    GG_CHECKB(it != PropInstDefs.end());
+    return *it;
+}
+
+Result<const ActorInstanceDef&>
+LevelDef::GetActorInstanceDef(const ResourceName& name) const
+{
+    auto it = std::ranges::find(ActorInstDefs, name, &ActorInstanceDef::TypeName);
+
+    GG_CHECKB(it != ActorInstDefs.end());
+    return *it;
+}

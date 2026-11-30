@@ -7,23 +7,20 @@
 #include "AudioPlayer.h"
 #include "EntityComponents.h"
 #include "Level.h"
+#include "LevelParser.h"
 #include "Pool.h"
 #include "Prop.h"
 #include "Random.h"
 #include "Renderer.h"
 
 #include <memory>
+#include <optional>
 #include <variant>
 
 class Input;
 class Renderer;
 class AudioPlayer;
 class AmbientAudio;
-struct LevelDef;
-struct PropTypeDef;
-struct ActorTypeDef;
-struct PropInstanceDef;
-struct ActorInstanceDef;
 
 class Game
 {
@@ -40,7 +37,7 @@ public:
     Game& operator=(Game&&) noexcept;
 
     static Result<Game> Create(Input& input,
-        const LevelDef& levelDef,
+        ParsedLevel&& parsedLevel,
         Level&& level,
         Renderer&& renderer,
         AudioPlayer&& audioPlayer);
@@ -105,23 +102,16 @@ private:
     };
 
     Game(Input& input,
+        ParsedLevel&& parsedLevel,
         Level&& level,
         Renderer&& renderer,
-        AudioPlayer&& audioPlayer,
-        BoundedVector<PropTypeDef>&& propTypeDefs,
-        BoundedVector<ActorTypeDef>&& actorTypeDefs,
-        BoundedVector<PropInstanceDef>&& propInstDefs,
-        BoundedVector<ActorInstanceDef>&& actorInstDefs);
+        AudioPlayer&& audioPlayer);
 
     Result<> EnterTitlePage();
     Result<> EnterRunning();
 
     Result<> TickTitlePage(float deltaTime);
     Result<> TickRunning(float deltaTime);
-
-    Result<ActorTypeDef> GetActorTypeDef(const std::string_view name);
-
-    Result<PropTypeDef> GetPropTypeDef(const std::string_view name);
 
     Result<> TickEntities(float deltaTime);
 
@@ -155,14 +145,10 @@ private:
     Stage m_Stage{ Stage::None };
 
     Input* m_Input;
+    std::optional<ParsedLevel> m_ParsedLevel;
     Level m_Level;
     Renderer m_Renderer;
     AudioPlayer m_AudioPlayer;
-
-    BoundedVector<PropTypeDef> m_PropTypeDefs;
-    BoundedVector<ActorTypeDef> m_ActorTypeDefs;
-    BoundedVector<PropInstanceDef> m_PropInstDefs;
-    BoundedVector<ActorInstanceDef> m_ActorInstDefs;
 
     std::unique_ptr<AmbientAudio> m_AmbientAudio;
 
