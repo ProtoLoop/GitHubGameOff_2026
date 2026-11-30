@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Colors.h"
 #include "EntityId.h"
 #include "Sprite.h"
 #include "Timer.h"
@@ -11,6 +12,10 @@ class Renderer;
 class LostSoul : public Transform2DLike<LostSoul>
 {
 public:
+
+    /// Ethereal color tint for the lost soul.
+    static constexpr glm::vec4 kColorTint = glm::vec4{ glm::vec3{ Colors::kCyan } * 10.f, 1 };
+
     LostSoul() = delete;
     ~LostSoul() = default;
     LostSoul(const LostSoul&) = delete;

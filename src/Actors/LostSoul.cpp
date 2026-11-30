@@ -14,6 +14,8 @@ constexpr float kMoveSpeed = 0.5f;
 constexpr float kAnimPeriod = 1.0f;
 constexpr float kFlashSpawnTime = 0.25f;
 constexpr float kFadeInTime = 1.5f;
+
+// Make lost souls translucent
 constexpr float tintAlpha = 0.4f;
 
 // Offset to align the sprite with the isometric view.
@@ -89,16 +91,20 @@ LostSoul::Render(Renderer& renderer) const
     SpriteFrame spriteFrame =
         m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle() + angleOffset);
 
-    // Saturate the base tint color for the lost soul to make it glow.
-    constexpr glm::vec4 kBaseTint = glm::vec4{ glm::vec3{ Colors::kCyan } * 10.f, tintAlpha };
-    // Saturate even more to make it flash.
-    constexpr glm::vec4 kFlashColor = glm::vec4{ glm::vec3{ kBaseTint } * 10.0f, tintAlpha };
+    const glm::vec4 baseTint = spriteFrame.GetTint();
 
-    glm::vec4 tint = kBaseTint;
+    // Saturate the base tint color to make it glow.
+    const glm::vec4 glowColor =
+        glm::vec4{ glm::vec3{ baseTint } + glm::vec3{ kColorTint }, tintAlpha };
+
+    glm::vec4 tint = glowColor;
 
     if(State::FlashSpawn == m_State)
     {
-        tint = kFlashColor;
+        // Saturate even more to make it flash.
+        constexpr glm::vec4 kFlashColor = kColorTint * 10.0f;
+
+        tint = glm::vec4{ glm::vec3{ glowColor } + glm::vec3{ kFlashColor }, tintAlpha };
     }
     else if(State::FadingIn == m_State)
     {

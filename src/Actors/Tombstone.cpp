@@ -15,7 +15,7 @@ constexpr float kMinLostSoulSpawnWait = 1.0f;
 constexpr float kMaxLostSoulSpawnWait = 15.0f;
 constexpr float kLostSoulSpawnOffsetY = 1.0f;
 
-constexpr float kShimmerPeriod = 1.5f;
+constexpr float kShimmerPeriod = 1.0f;
 
 constexpr AudioPlayer::PlayParams kAudioPlayParams //
     {
@@ -91,7 +91,7 @@ Tombstone::Render(Renderer& renderer) const
     SpriteFrame spriteFrame = m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle());
 
     const glm::vec4 baseTint = spriteFrame.GetTint();
-    const glm::vec3 glow = glm::vec3(Colors::kEctoplasmGreen) * 5.0f;
+    constexpr glm::vec3 glow = glm::vec3{Colors::kEctoplasmGreen} * 5.0f;
 
     if(m_State == State::WaitingForCollection)
     {
@@ -103,11 +103,19 @@ Tombstone::Render(Renderer& renderer) const
     else if(m_State == State::WaitingForDropoff)
     {
         // Shimmer while waiting for dropoff
-        const float shimmer =
-            (std::cos(m_ShimmerCycle * 2.0f * std::numbers::pi_v<float> / kShimmerPeriod) + 1)
-            * 0.5f;
+        float shimmer =
+            std::cos(m_ShimmerCycle * 2.0f * std::numbers::pi_v<float> / kShimmerPeriod);
 
-        const glm::vec4 tint{ glm::vec3(baseTint) + glow * shimmer, baseTint.a };
+        // Convert cosine output from [-1, 1] to [0, 1] for shimmer effect.
+        shimmer = (shimmer + 1) * 0.5f;
+
+        // Shimmer in the same color as lost souls.
+        glm::vec3 shimmerColor = glm::vec3{LostSoul::kColorTint} * shimmer;
+
+        // Amplify the shimmer color.
+        shimmerColor *= 2;//NOLINT
+
+        const glm::vec4 tint{ glm::vec3(baseTint) + shimmerColor, baseTint.a };
         spriteFrame.SetTint(tint);
     }
 

@@ -65,7 +65,11 @@ private:
 
     Caretaker(const Sprites& sprites, const AudioClips& audioClips);
 
-    void PlayFootstep(Game& game);
+    bool CarryingLostSoul() const { return m_LostSoulId.has_value(); }
+
+    void PlayCollectionSound(Game& game) const;
+    void PlayDropoffSound(Game& game) const;
+    void PlayFootstepSound(Game& game);
 
     EntityId m_EntityId{ EntityId::NextId() };
 

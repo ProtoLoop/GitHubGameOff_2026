@@ -168,7 +168,7 @@ Caretaker::Tick(const float deltaTime, Game& game)
 
             if(crossed)
             {
-                PlayFootstep(game);
+                PlayFootstepSound(game);
                 break;
             }
         }
@@ -185,8 +185,15 @@ Caretaker::Render(Renderer& renderer) const
         ? kIsoAngleOffset
         : Angle(0.0f);
 
-    const SpriteFrame spriteFrame =
+    SpriteFrame spriteFrame =
         m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle() + angleOffset);
+
+    if(CarryingLostSoul())
+    {
+        // Glow the same color as lost souls.
+        spriteFrame.SetTint(LostSoul::kColorTint);
+    }
+
     GG_CHECKB(renderer.QueueSpriteAndShadow(spriteFrame, GetTransform()), "Failed to queue sprite");
 
     return Result<>::Ok;
@@ -199,7 +206,7 @@ Caretaker::OnCollided(Game& game,
     const float /*penDepth*/)
 {
     // If collided with the tombstone that owns our lost soul then drop it off.
-    if(m_TombstoneId.has_value() && entityId == m_TombstoneId.value())
+    if(CarryingLostSoul() && entityId == *m_TombstoneId)
     {
         // Notify the tombstone that its lost soul has been dropped off.
         Tombstone* ts = game.TryGetTombstone(entityId);
@@ -208,17 +215,14 @@ Caretaker::OnCollided(Game& game,
             ts->OnLostSoulDroppedOff(game, *m_LostSoulId);
         }
 
-        // Play the dropoff sound.
-        GG_VERIFYB(game.GetAudioPlayer().Play(*m_AudioClips.LostSoulDropoff, kAudioPlayParams),
-            "Failed to play audio clip: {}",
-            m_AudioClips.LostSoulDropoff->GetName());
+        PlayDropoffSound(game);
 
         game.AddOneToScore();
 
         m_LostSoulId.reset();
         m_TombstoneId.reset();
     }
-    else if(!m_LostSoulId.has_value())
+    else if(!CarryingLostSoul())
     {
         // If collided with a lost soul and we are not already carrying one, attempt to collect it.
 
@@ -229,10 +233,7 @@ Caretaker::OnCollided(Game& game,
             return;
         }
 
-        // Play the collection sound.
-        GG_VERIFYB(game.GetAudioPlayer().Play(*m_AudioClips.LostSoulCollect, kAudioPlayParams),
-            "Failed to play audio clip: {}",
-            m_AudioClips.LostSoulCollect->GetName());
+        PlayCollectionSound(game);
 
         // Despawn the lost soul.
         if(!GG_VERIFYB(game.QueueDespawn(entityId), "Failed to queue despawn for lost soul"))
@@ -256,7 +257,23 @@ Caretaker::OnCollided(Game& game,
 // private:
 
 void
-Caretaker::PlayFootstep(Game& game)
+Caretaker::PlayCollectionSound(Game& game) const
+{
+    GG_VERIFYB(game.GetAudioPlayer().Play(*m_AudioClips.LostSoulCollect, kAudioPlayParams),
+        "Failed to play audio clip: {}",
+        m_AudioClips.LostSoulCollect->GetName());
+}
+
+void
+Caretaker::PlayDropoffSound(Game& game) const
+{
+    GG_VERIFYB(game.GetAudioPlayer().Play(*m_AudioClips.LostSoulDropoff, kAudioPlayParams),
+        "Failed to play audio clip: {}",
+        m_AudioClips.LostSoulDropoff->GetName());
+}
+
+void
+Caretaker::PlayFootstepSound(Game& game)
 {
     game.GetAudioPlayer().Stop(m_FootstepTrackId);
 
