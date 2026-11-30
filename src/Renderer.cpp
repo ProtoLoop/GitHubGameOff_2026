@@ -700,6 +700,98 @@ Renderer::RenderText(const Font& font,
         "TextTexture");
 }
 
+Result<wgpu::Texture>
+Renderer::RenderOutlineText(const Font& font,
+    const std::string_view text,
+    const float fontSize,
+    const float outlineThickness,
+    const glm::vec4& color) const
+{
+    constexpr SDL_Color sdlOutlineColor //
+        {
+            .r = 0,
+            .g = 0,
+            .b = 0,
+            .a = 255,
+        };
+    const SDL_Color sdlColor //
+        {
+            .r = static_cast<Uint8>(color.r * 255.0f),
+            .g = static_cast<Uint8>(color.g * 255.0f),
+            .b = static_cast<Uint8>(color.b * 255.0f),
+            .a = static_cast<Uint8>(color.a * 255.0f),
+        };
+
+    // FIXME(KB) - this purges the glyph cache in SDL_ttf, which can be expensive if done
+    // frequently.
+    GG_CHECKB(TTF_SetFontSize(font.GetFont(), fontSize),
+        "Failed to set font size: {}",
+        SDL_GetError());
+
+    GG_CHECKB(TTF_SetFontOutline(font.GetFont(), static_cast<int>(outlineThickness)),
+        "Failed to set font outline: {}",
+        SDL_GetError());
+
+    auto restoreFont = GG_DEFER
+    {
+        // On error restore the font to no outline.
+        TTF_SetFontOutline(font.GetFont(), 0);
+    };
+
+    SDL_Surface* outline =
+        TTF_RenderText_Blended(font.GetFont(), text.data(), text.length(), sdlOutlineColor);
+    GG_CHECKB(outline, "Failed to render text: {}", SDL_GetError());
+
+    auto cleanupOutline = GG_DEFER
+    {
+        SDL_DestroySurface(outline);
+    };
+
+    GG_CHECKB(TTF_SetFontOutline(font.GetFont(), 0),
+        "Failed to set font outline: {}",
+        SDL_GetError());
+
+    SDL_Surface* fill =
+        TTF_RenderText_Blended(font.GetFont(), text.data(), text.length(), sdlColor);
+    GG_CHECKB(fill, "Failed to render text: {}", SDL_GetError());
+
+    auto cleanupFill = GG_DEFER
+    {
+        SDL_DestroySurface(fill);
+    };
+
+    const SDL_Rect dst //
+        {
+            .x = static_cast<int>(outlineThickness),
+            .y = static_cast<int>(outlineThickness),
+            .w = fill->w,
+            .h = fill->h,
+        };
+    GG_CHECKB(SDL_SetSurfaceBlendMode(fill, SDL_BLENDMODE_BLEND),
+        "Failed to set surface blend mode: {}",
+        SDL_GetError());
+
+    GG_CHECKB(SDL_BlitSurface(fill, nullptr, outline, &dst),
+        "Failed to blit surface: {}",
+        SDL_GetError());
+
+    const uint32_t width = static_cast<uint32_t>(outline->w);
+    const uint32_t height = static_cast<uint32_t>(outline->h);
+    const uint32_t rowPitch = static_cast<uint32_t>(outline->pitch);
+    const size_t size = static_cast<size_t>(outline->h) * static_cast<size_t>(outline->pitch);
+
+    const std::span<const std::byte> pixels(static_cast<const std::byte*>(outline->pixels), size);
+
+    return m_WebGpu->CreateTexture(width,
+        height,
+        rowPitch,
+        // SDL use ARGB format for the surface pixels,
+        // which is the same as BGRA8Unorm on little endian.
+        wgpu::TextureFormat::BGRA8Unorm,
+        pixels,
+        "TextTexture");
+}
+
 Result<wgpu::BindGroup>
 Renderer::CreateSpriteTextureBindGroup(const wgpu::Texture& texture)
 {

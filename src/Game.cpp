@@ -17,6 +17,8 @@ constexpr const std::string_view kTitleText{ "Graveyard Shift" };
 constexpr float kPressAnyFontSize{ 64 };
 constexpr const std::string_view kPressAnyText{ "Click or press any key" };
 
+constexpr float kTitleOutlineThickness{ 10.0f };
+
 constexpr uint32_t kTextSpritePriority{ 100 };
 
 Result<Sprite>
@@ -25,12 +27,14 @@ CreateTextSprite(const Level& level,
     const std::string_view fontName,
     const std::string_view text,
     const float fontSize,
-    const glm::vec4& color)
+    const glm::vec4& color,
+    const float outlineThickness)
 {
     auto fontResult = level.GetFont(fontName);
     GG_CHECKB(fontResult, "Failed to get font");
 
-    auto texResult = renderer.RenderText(*fontResult, text, fontSize, color);
+    auto texResult =
+        renderer.RenderOutlineText(*fontResult, text, fontSize, outlineThickness, color);
     GG_CHECKB(texResult, "Failed to render text");
 
     auto texBgResult = renderer.CreateSpriteTextureBindGroup(*texResult);
@@ -39,8 +43,7 @@ CreateTextSprite(const Level& level,
     auto name = ResourceName::Create(text);
     GG_CHECKB(name, "Failed to create text sprite resource name");
 
-    auto spriteResult =
-        Sprite::Create(*name, std::move(*texResult), std::move(*texBgResult));
+    auto spriteResult = Sprite::Create(*name, std::move(*texResult), std::move(*texBgResult));
     GG_CHECKB(spriteResult, "Failed to create text sprite");
 
     return std::move(*spriteResult);
@@ -54,7 +57,8 @@ CreateTitleSprite(const Level& level, Renderer& renderer)
         kFontName_TitleFont,
         kTitleText,
         kTitleFontSize,
-        Colors::kPaleLavender);
+        Colors::kPaleLavender,
+        kTitleOutlineThickness);
 }
 
 Result<Sprite>
@@ -65,7 +69,8 @@ CreatePressAnySprite(const Level& level, Renderer& renderer)
         kFontName_TitleFont,
         kPressAnyText,
         kPressAnyFontSize,
-        Colors::kPaleLavender);
+        Colors::kPaleLavender,
+        kTitleOutlineThickness);
 }
 } // namespace
 
@@ -404,14 +409,14 @@ Game::TickTitlePage(float /*deltaTime*/)
 
         const Transform2D titleTransform //
             {
-                .Pos = { -9.5f, 4.0f },
+                .Pos = { -9.5f, 6.0f },
                 .Rot = Angle{},
                 .Scale = 1.0f,
             };
 
         const Transform2D pressAnyTransform //
             {
-                .Pos = { -6.5f, -2.0f },
+                .Pos = { -6.5f, -0.0f },
                 .Rot = Angle{},
                 .Scale = 1.0f,
             };

@@ -756,6 +756,31 @@
       "type": "Cemetery_Ancient_Tree_003",
       "pos": {"x":-2.825,"y":-5.425},
       "rot": 0
+    },
+    {
+      "type": "Cemetery_Stonewall_and_Boundary_004",
+      "pos": {"x":-2.647,"y":7.185},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Stonewall_and_Boundary_004",
+      "pos": {"x":-1.882,"y":7.153},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Stonewall_and_Boundary_004",
+      "pos": {"x":-1.115,"y":7.144},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Stonewall_and_Boundary_004",
+      "pos": {"x":-0.403,"y":7.175},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Stonewall_and_Boundary_003",
+      "pos": {"x":0.386,"y":7.162},
+      "rot": 0
     }
   ],
   "actors": [

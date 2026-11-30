@@ -85,6 +85,12 @@ public:
         const float fontSize,
         const glm::vec4& color) const;
 
+    Result<wgpu::Texture> RenderOutlineText(const Font& font,
+        const std::string_view text,
+        const float fontSize,
+        const float outlineThickness,
+        const glm::vec4& color) const;
+
     Result<wgpu::BindGroup> CreateSpriteTextureBindGroup(const wgpu::Texture& texture);
 
     Result<wgpu::BindGroup> CreateTileSetTextureBindGroup(const wgpu::Texture& texture);

@@ -115,6 +115,7 @@ Caretaker::Tick(const float deltaTime, Game& game)
     bool isMoving = false;
     m_Velocity = glm::vec2(0.0f);
 
+#ifndef NDEBUG
     if(input.IsTriggered(Input::ActionId::MoveLeft, value))
     {
         m_Velocity -= glm::vec2(1, 0) * value * kMoveSpeed;
@@ -125,6 +126,7 @@ Caretaker::Tick(const float deltaTime, Game& game)
         m_Velocity += glm::vec2(1, 0) * value * kMoveSpeed;
         isMoving = true;
     }
+#endif // NDEBUG
     if(input.IsTriggered(Input::ActionId::MoveForward, value))
     {
         m_Velocity += forward * value * kMoveSpeed;
