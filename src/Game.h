@@ -240,7 +240,6 @@ public:
 
     Result<> Tick(const float deltaTime);
 
-    /// Toggle debug drawing.
     void ToggleDebugDraw();
 
     bool IsRunning() const { return m_Stage == Stage::Running; }
@@ -293,6 +292,7 @@ private:
     Result<> AddCollidable(const Collidable& collidable);
     Result<> RemoveCollidable(const EntityId entityId);
 
+    Result<> RenderTitlePage();
     Result<> RenderScore();
 
     Result<> Render();

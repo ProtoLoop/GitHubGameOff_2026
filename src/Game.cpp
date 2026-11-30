@@ -7,8 +7,10 @@
 #include "Input.h"
 #include "Renderer.h"
 #include "ResourceDefs.h"
+#include "Sprite.h"
 
 #include <format>
+#include <glm/ext/vector_float2.hpp>
 #include <string_view>
 
 namespace
@@ -94,6 +96,32 @@ CreateScoreSprite(
         kScoreFontSize,
         Colors::kPaleLavender,
         kScoreOutlineThickness);
+}
+
+/// Calculates the position of a label in cell coordinates based on its normalized position and
+/// sprite frame. normPos is the normalized position of the center of the label (0 to 1 in both x
+/// and y).  0,0 corresponds to the top-left corner and 1,1 corresponds to the bottom-right corner.
+/// camPos is the camera position in cell coordinates.
+///
+/// This is a really jacked up way to render labels, but it's what we're doing for now.
+glm::vec2
+CalcLabelPos(const Renderer& renderer,
+    const glm::vec2& camPos,
+    const glm::vec2& normPos,
+    const SpriteFrame& frame)
+{
+    const glm::vec2 logicalDisplaySize = renderer.GetLogicalDisplaySize();
+    glm::vec2 pixelPos = logicalDisplaySize * normPos - glm::vec2{ frame.GetSize() } * 0.5f;
+
+    // Flip Y
+    pixelPos *= glm::vec2{ 1, -1 };
+
+    // Translate to center the origin at the middle of the logical display.
+    pixelPos += logicalDisplaySize * glm::vec2{ -0.5f, 0.5f };
+
+    // Apply inverse projection and convert to cell coordinates.
+    const glm::mat2x2 invProj = glm::inverse(renderer.GetProjectionMatrix());
+    return camPos + (invProj * pixelPos / static_cast<float>(renderer.GetCellPixelsPerSide()));
 }
 } // namespace
 
@@ -444,31 +472,7 @@ Game::TickTitlePage(float /*deltaTime*/)
     }
     else
     {
-        // Render title text.
-
-        const Transform2D titleTransform //
-            {
-                .Pos = { -9.5f, 6.0f },
-                .Rot = Angle{},
-                .Scale = 1.0f,
-            };
-
-        const Transform2D pressAnyTransform //
-            {
-                .Pos = { -6.5f, -0.0f },
-                .Rot = Angle{},
-                .Scale = 1.0f,
-            };
-
-        GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
-                      titleTransform,
-                      kTextSpritePriority),
-            "Failed to queue title sprite");
-
-        GG_CHECKB(m_Renderer.QueueSprite(m_PressAnySprite->GetFrame(0.0f, Angle{}),
-                      pressAnyTransform,
-                      kTextSpritePriority),
-            "Failed to queue press any sprite");
+        GG_CHECK(RenderTitlePage());
     }
 
     return Result<>::Ok;
@@ -640,14 +644,69 @@ Game::RemoveCollidable(const EntityId entityId)
 }
 
 Result<>
+Game::RenderTitlePage()
+{
+    GG_CHECKB(m_TitleSprite, "Title sprite not available");
+    GG_CHECKB(m_PressAnySprite, "Press any sprite not available");
+
+    const SpriteFrame titleFrame = m_TitleSprite->GetFrame(0.0f, Angle{});
+    const SpriteFrame pressAnyFrame = m_PressAnySprite->GetFrame(0.0f, Angle{});
+
+    const glm::vec2 logicalDisplaySize = m_Renderer.GetLogicalDisplaySize();
+
+    // Center horizontally, 2/5 down from the top
+    constexpr glm::vec2 titleNormPos{ 0.5f, 2.0f / 5.0f };
+
+    // Center horizontally, one title height below the title.
+    const float normTitleHeight = static_cast<float>(titleFrame.GetSize().y) / logicalDisplaySize.y;
+    const glm::vec2 pressAnyNormPos{ 0.5f, titleNormPos.y + normTitleHeight };
+
+    const Transform2D titleTransform //
+        {
+            .Pos = CalcLabelPos(m_Renderer, glm::vec2{ 0, 0 }, titleNormPos, titleFrame),
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    const Transform2D pressAnyTransform //
+        {
+            .Pos = CalcLabelPos(m_Renderer, glm::vec2{ 0, 0 }, pressAnyNormPos, pressAnyFrame),
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
+                  titleTransform,
+                  kTextSpritePriority),
+        "Failed to queue title sprite");
+
+    GG_CHECKB(m_Renderer.QueueSprite(m_PressAnySprite->GetFrame(0.0f, Angle{}),
+                  pressAnyTransform,
+                  kTextSpritePriority),
+        "Failed to queue press any sprite");
+
+    return Result<>::Ok;
+}
+
+Result<>
 Game::RenderScore()
 {
     GG_CHECKB(m_ScoreSprite, "Score sprite not available");
 
-    constexpr glm::vec2 scorePos{ -11.0f, 13.0f };
+    const glm::vec2& camPos = m_Caretakers[0].GetTransform().Pos;
+    const SpriteFrame spriteFrame = m_ScoreSprite->GetFrame(0.0f, Angle{});
+
+    // Position in the upper left corner.
+    glm::vec2 normScorePos =
+        glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer.GetLogicalDisplaySize() };
+
+    // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
+    normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.75f };
+    const glm::vec2 scorePos = CalcLabelPos(m_Renderer, camPos, normScorePos, spriteFrame);
+
     const Transform2D scoreTransform //
         {
-            .Pos = scorePos + m_Caretakers[0].GetTransform().Pos,
+            .Pos = scorePos,
             .Rot = Angle{},
             .Scale = 1.0f,
         };

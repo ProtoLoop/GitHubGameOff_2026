@@ -564,11 +564,18 @@ Renderer::Renderer(const Params& params, const WebGpu& webGpu)
 {
 }
 
+glm::uvec2
+Renderer::GetLogicalDisplaySize() const
+{
+    return glm::uvec2{ m_Params.LogicalDisplayWidth, m_Params.LogicalDisplayHeight };
+}
+
 uint32_t
 Renderer::GetCellPixelsPerSide() const
 {
     return m_Params.CellPixelsPerSide;
 }
+
 Renderer::ProjectionType
 // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 Renderer::GetProjectionType() const

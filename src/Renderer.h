@@ -44,6 +44,9 @@ public:
     Renderer(Renderer&&) = default;
     Renderer& operator=(Renderer&&) = default;
 
+    /// Returns the logical display size in pixels.
+    glm::uvec2 GetLogicalDisplaySize() const;
+
     /// Returns the number of pixels along each axis of a cell.
     uint32_t GetCellPixelsPerSide() const;
 
