@@ -174,7 +174,6 @@ set(GAMEOFF_SOURCES
     src/Actors/AmbientAudio.cpp
     src/Actors/Caretaker.h
     src/Actors/Caretaker.cpp
-    src/Actors/Colors.h
     src/Actors/LostSoul.h
     src/Actors/LostSoul.cpp
     src/Actors/Tombstone.h
@@ -189,6 +188,7 @@ set(GAMEOFF_SOURCES
     src/BoundedVector.h
     src/CellMap.h
     src/CellMap.cpp
+    src/Colors.h
     src/Defer.h
     src/Diag.h
     src/Diag.cpp

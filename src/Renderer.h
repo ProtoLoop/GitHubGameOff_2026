@@ -17,7 +17,7 @@ class Font;
 class Renderer
 {
 public:
-    static constexpr size_t kMaxSpritesPerFrame = 1024;
+    static constexpr size_t kMaxSpritesPerFrame = 256;
     static constexpr size_t kMaxRectanglesPerFrame = kMaxSpritesPerFrame * 3 / 2;
 
     enum class ProjectionType
@@ -67,16 +67,23 @@ public:
     Result<> QueueSprite(
         const SpriteFrame& spriteFrame, const Transform2D& transform, const uint32_t priority);
 
+    /// Queues a sprite and its shadow for the next Render() call.
+    /// Transform rotation does not rotate the sprite or its shadow.
+    /// Returns an error if either queue is full.
+    Result<> QueueSpriteAndShadow(const SpriteFrame& spriteFrame, const Transform2D& transform);
+
     /// Queues a rectangle for the next Render() call.
     /// Transform rotation does not rotate the rectangle.
     /// Returns an error if the queue is full.
     Result<> QueueRectangle(
         const Rectf& rectangle, const Transform2D& transform, const glm::vec4& color);
 
-    /// Renders the text using the specified font and font size.
+    /// Renders the text using the specified font, font size, and color.
     /// Returns a texture containing the rendered text.
-    Result<wgpu::Texture> RenderText(
-        const Font& font, const std::string_view text, const float fontSize) const;
+    Result<wgpu::Texture> RenderText(const Font& font,
+        const std::string_view text,
+        const float fontSize,
+        const glm::vec4& color) const;
 
     Result<wgpu::BindGroup> CreateSpriteTextureBindGroup(const wgpu::Texture& texture);
 
@@ -184,13 +191,17 @@ private:
     Result<> EnsureRectangleBindGroups();
 
     /// Backing storage for GPU sprite state data.
-    BoundedVector<GpuSpriteState> m_SpriteStates{ kMaxSpritesPerFrame };
+    /// Reserve space both sprites and shadows.
+    BoundedVector<GpuSpriteState> m_GpuSpriteStates{ kMaxSpritesPerFrame * 2 };
 
     /// Backing storage for GPU rectangle state data.
     BoundedVector<GpuRectangleState> m_RectangleStates{ kMaxRectanglesPerFrame };
 
     /// Queue of sprites to be drawn this frame.
     BoundedVector<SpriteDrawRecord> m_SpriteDrawQueue{ kMaxSpritesPerFrame };
+
+    /// Queue of sprites that cast shadows.
+    BoundedVector<SpriteDrawRecord> m_SpriteShadowQueue{ kMaxSpritesPerFrame };
 
     /// Queue of rectangles to be drawn this frame.
     BoundedVector<RectangleDrawRecord> m_RectangleDrawQueue{ kMaxRectanglesPerFrame };

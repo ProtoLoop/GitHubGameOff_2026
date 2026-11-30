@@ -335,6 +335,7 @@ private:
     BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
     Result<Sprite> m_TitleSprite;
+    Result<Sprite> m_PressAnySprite;
 
     float m_TimeAccum{ 0.0f };
 

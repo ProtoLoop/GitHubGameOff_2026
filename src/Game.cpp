@@ -2,6 +2,7 @@
 
 #include "Actors/AmbientAudio.h"
 #include "AudioPlayer.h"
+#include "Colors.h"
 #include "Defer.h"
 #include "Input.h"
 #include "Renderer.h"
@@ -13,28 +14,58 @@ constexpr const std::string_view kFontName_TitleFont{ "TitleFont" };
 constexpr float kTitleFontSize{ 128 };
 constexpr const std::string_view kTitleText{ "Graveyard Shift" };
 
+constexpr float kPressAnyFontSize{ 64 };
+constexpr const std::string_view kPressAnyText{ "Click or press any key" };
+
 constexpr uint32_t kTextSpritePriority{ 100 };
+
+Result<Sprite>
+CreateTextSprite(const Level& level,
+    Renderer& renderer,
+    const std::string_view fontName,
+    const std::string_view text,
+    const float fontSize,
+    const glm::vec4& color)
+{
+    auto fontResult = level.GetFont(fontName);
+    GG_CHECKB(fontResult, "Failed to get font");
+
+    auto texResult = renderer.RenderText(*fontResult, text, fontSize, color);
+    GG_CHECKB(texResult, "Failed to render text");
+
+    auto texBgResult = renderer.CreateSpriteTextureBindGroup(*texResult);
+    GG_CHECKB(texBgResult, "Failed to create text texture bind group");
+
+    auto name = ResourceName::Create(text);
+    GG_CHECKB(name, "Failed to create text sprite resource name");
+
+    auto spriteResult =
+        Sprite::Create(*name, std::move(*texResult), std::move(*texBgResult));
+    GG_CHECKB(spriteResult, "Failed to create text sprite");
+
+    return std::move(*spriteResult);
+}
 
 Result<Sprite>
 CreateTitleSprite(const Level& level, Renderer& renderer)
 {
-    auto titleFontResult = level.GetFont(kFontName_TitleFont);
-    GG_CHECKB(titleFontResult, "Failed to get title font");
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_TitleFont,
+        kTitleText,
+        kTitleFontSize,
+        Colors::kPaleLavender);
+}
 
-    auto titleTexResult = renderer.RenderText(*titleFontResult, kTitleText, kTitleFontSize);
-    GG_CHECKB(titleTexResult, "Failed to render title text");
-
-    auto titleTexBgResult = renderer.CreateSpriteTextureBindGroup(*titleTexResult);
-    GG_CHECKB(titleTexBgResult, "Failed to create title texture bind group");
-
-    auto titleName = ResourceName::Create("TitleSprite");
-    GG_CHECKB(titleName, "Failed to create title sprite resource name");
-
-    auto titleSpriteResult =
-        Sprite::Create(*titleName, std::move(*titleTexResult), std::move(*titleTexBgResult));
-    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
-
-    return std::move(*titleSpriteResult);
+Result<Sprite>
+CreatePressAnySprite(const Level& level, Renderer& renderer)
+{
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_TitleFont,
+        kPressAnyText,
+        kPressAnyFontSize,
+        Colors::kPaleLavender);
 }
 } // namespace
 
@@ -297,6 +328,10 @@ Game::EnterTitlePage()
     GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
     m_TitleSprite = std::move(*titleSpriteResult);
 
+    auto pressAnySpriteResult = CreatePressAnySprite(m_Level, m_Renderer);
+    GG_CHECKB(pressAnySpriteResult, "Failed to create press any sprite");
+    m_PressAnySprite = std::move(*pressAnySpriteResult);
+
     // Clear input that might have accumulated during loading.
     m_Input->Reset();
 
@@ -367,17 +402,29 @@ Game::TickTitlePage(float /*deltaTime*/)
     {
         // Render title text.
 
-        const Transform2D transform //
+        const Transform2D titleTransform //
             {
                 .Pos = { -9.5f, 4.0f },
                 .Rot = Angle{},
                 .Scale = 1.0f,
             };
 
+        const Transform2D pressAnyTransform //
+            {
+                .Pos = { -6.5f, -2.0f },
+                .Rot = Angle{},
+                .Scale = 1.0f,
+            };
+
         GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
-                      transform,
+                      titleTransform,
                       kTextSpritePriority),
             "Failed to queue title sprite");
+
+        GG_CHECKB(m_Renderer.QueueSprite(m_PressAnySprite->GetFrame(0.0f, Angle{}),
+                      pressAnyTransform,
+                      kTextSpritePriority),
+            "Failed to queue press any sprite");
     }
 
     return Result<>::Ok;

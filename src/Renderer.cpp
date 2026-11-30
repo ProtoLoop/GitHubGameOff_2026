@@ -613,6 +613,30 @@ Renderer::QueueSprite(
 
     return Result<>::Ok;
 }
+Result<>
+Renderer::QueueSpriteAndShadow(const SpriteFrame& spriteFrame, const Transform2D& transform)
+{
+    GG_CHECKB(m_SpriteDrawQueue.size() < m_SpriteDrawQueue.capacity(),
+        "Exceeded sprite draw queue");
+    GG_CHECKB(m_SpriteShadowQueue.size() < m_SpriteShadowQueue.capacity(),
+        "Exceeded sprite draw queue");
+
+    m_SpriteDrawQueue.push_back( //
+        {
+            .Transform = transform,
+            .SpriteFrame = spriteFrame,
+            .SortTieBreaker = m_SpriteDrawQueue.size(),
+        });
+
+    m_SpriteShadowQueue.push_back( //
+        {
+            .Transform = transform,
+            .SpriteFrame = spriteFrame,
+            .SortTieBreaker = m_SpriteShadowQueue.size(),
+        });
+
+    return Result<>::Ok;
+}
 
 Result<>
 Renderer::QueueRectangle(
@@ -632,9 +656,18 @@ Renderer::QueueRectangle(
 }
 
 Result<wgpu::Texture>
-Renderer::RenderText(const Font& font, const std::string_view text, const float fontSize) const
+Renderer::RenderText(const Font& font,
+    const std::string_view text,
+    const float fontSize,
+    const glm::vec4& color) const
 {
-    constexpr SDL_Color kWhite{ .r = 255, .g = 255, .b = 255, .a = 255 };
+    const SDL_Color sdlColor //
+        {
+            .r = static_cast<Uint8>(color.r * 255.0f),
+            .g = static_cast<Uint8>(color.g * 255.0f),
+            .b = static_cast<Uint8>(color.b * 255.0f),
+            .a = static_cast<Uint8>(color.a * 255.0f),
+        };
 
     // FIXME(KB) - this purges the glyph cache in SDL_ttf, which can be expensive if done
     // frequently.
@@ -643,7 +676,7 @@ Renderer::RenderText(const Font& font, const std::string_view text, const float 
         SDL_GetError());
 
     SDL_Surface* surface =
-        TTF_RenderText_Blended(font.GetFont(), text.data(), text.length(), kWhite);
+        TTF_RenderText_Blended(font.GetFont(), text.data(), text.length(), sdlColor);
     GG_CHECKB(surface, "Failed to render text: {}", SDL_GetError());
 
     auto cleanup = GG_DEFER
@@ -745,9 +778,10 @@ Renderer::Render(const Level& level)
 {
     auto cleanup = GG_DEFER
     {
-        m_SpriteStates.clear();
+        m_GpuSpriteStates.clear();
         m_RectangleStates.clear();
         m_SpriteDrawQueue.clear();
+        m_SpriteShadowQueue.clear();
         m_RectangleDrawQueue.clear();
     };
 
@@ -789,11 +823,12 @@ Renderer::Render(const Level& level)
 Result<>
 Renderer::CommitSpriteDrawQueueToGpu()
 {
-    if(m_SpriteDrawQueue.empty())
+    if(m_SpriteDrawQueue.empty() && m_SpriteShadowQueue.empty())
     {
         return Result<>::Ok;
     }
 
+    // Sort sprites.  Shadows don't need to be sorted.
     if(GetProjectionType() == ProjectionType::Isometric)
     {
         // Sort so that sprites render in the correct order for an isometric projection.
@@ -841,36 +876,46 @@ Renderer::CommitSpriteDrawQueueToGpu()
             });
     }
 
-    GG_ASSERT(m_SpriteStates.empty());
+    GG_ASSERT(m_GpuSpriteStates.empty());
 
     // Copy sprite data to GPU
-    for(const SpriteDrawRecord& rec : m_SpriteDrawQueue)
+
+    const std::span<const SpriteDrawRecord> queues[] //
+        {
+            { m_SpriteDrawQueue },
+            { m_SpriteShadowQueue },
+        };
+
+    for(const std::span<const SpriteDrawRecord>& queue : queues)
     {
-        const SpriteFrame& spriteFrame = rec.SpriteFrame;
-        GpuSpriteState& spriteState = m_SpriteStates.emplace_back();
+        for(const SpriteDrawRecord& rec : queue)
+        {
+            const SpriteFrame& spriteFrame = rec.SpriteFrame;
+            GpuSpriteState& spriteState = m_GpuSpriteStates.emplace_back();
 
-        spriteState.cellXY = rec.Transform.Pos;
+            spriteState.cellXY = rec.Transform.Pos;
 
-        spriteState.pivot = spriteFrame.GetPivot();
+            spriteState.pivot = spriteFrame.GetPivot();
 
-        spriteState.tint = spriteFrame.GetTint();
+            spriteState.tint = spriteFrame.GetTint();
 
-        const Rect& srcRect = spriteFrame.GetSrcRect();
+            const Rect& srcRect = spriteFrame.GetSrcRect();
 
-        spriteState.srcRect = glm::vec4{ srcRect.Origin(), srcRect.Size() };
+            spriteState.srcRect = glm::vec4{ srcRect.Origin(), srcRect.Size() };
 
-        spriteState.dstRect =
-            glm::vec4{ -spriteFrame.GetPivot(), srcRect.Size() } * rec.Transform.Scale;
+            spriteState.dstRect =
+                glm::vec4{ -spriteFrame.GetPivot(), srcRect.Size() } * rec.Transform.Scale;
+        }
     }
 
-    GG_CHECK(EnsureSpriteStateBuffer(sizeof(GpuSpriteState) * m_SpriteStates.size()),
+    GG_CHECK(EnsureSpriteStateBuffer(sizeof(GpuSpriteState) * m_GpuSpriteStates.size()),
         "Failed to ensure sprite state buffer");
 
     // Update the sprite state buffer with the current sprite states
     m_WebGpu->GetQueue().WriteBuffer(m_SpriteStateBuffer,
         0,
-        m_SpriteStates.data(),
-        sizeof(GpuSpriteState) * std::size(m_SpriteStates));
+        m_GpuSpriteStates.data(),
+        sizeof(GpuSpriteState) * std::size(m_GpuSpriteStates));
 
     return Result<>::Ok;
 }
@@ -906,7 +951,7 @@ Renderer::RenderCellMap(const CellMap& cellMap, const wgpu::RenderPassEncoder& r
 Result<>
 Renderer::RenderShadows(const wgpu::RenderPassEncoder& renderPass)
 {
-    if(m_SpriteDrawQueue.empty())
+    if(m_SpriteShadowQueue.empty())
     {
         return Result<>::Ok;
     }
@@ -916,9 +961,10 @@ Renderer::RenderShadows(const wgpu::RenderPassEncoder& renderPass)
     renderPass.SetBindGroup(0, m_SpriteBindGroup0);
     renderPass.SetPipeline(m_SpriteShadowPipeline);
 
-    uint32_t instanceIndex = 0;
+    // Start instance index after the last sprite in the draw queue.
+    uint32_t instanceIndex = static_cast<uint32_t>(m_SpriteDrawQueue.size());
 
-    for(const SpriteDrawRecord& rec : m_SpriteDrawQueue)
+    for(const SpriteDrawRecord& rec : m_SpriteShadowQueue)
     {
         const SpriteFrame& spriteFrame = rec.SpriteFrame;
         renderPass.SetBindGroup(1, spriteFrame.GetTextureBindGroup());

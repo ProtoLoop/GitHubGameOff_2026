@@ -11,7 +11,8 @@ Prop::Prop(Sprite::Instance spriteInstance, const Transform2D& transform)
 Result<>
 Prop::Render(Renderer& renderer) const
 {
-    GG_CHECK(renderer.QueueSprite(GetSpriteFrame(), GetTransform()), "Failed to queue sprite");
+    GG_CHECK(renderer.QueueSpriteAndShadow(GetSpriteFrame(), GetTransform()),
+        "Failed to queue sprite");
 
     return Result<>::Ok;
 }

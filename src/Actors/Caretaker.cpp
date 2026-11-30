@@ -25,15 +25,15 @@ constexpr const std::string_view kSpriteName_Run{ "Caretaker_Run" };
 constexpr const std::string_view kAudioClipName_LostSoulCollect{ "LostSoulCollect" };
 constexpr const std::string_view kAudioClipName_LostSoulDropoff{ "LostSoulDropoff" };
 
-constexpr const std::string_view kAudioClipName_Footsteps[]//
-{
-    "Footstep1",
-    "Footstep2",
-    "Footstep3",
-    "Footstep4",
-    "Footstep5",
-    "Footstep6"
-};
+constexpr const std::string_view kAudioClipName_Footsteps[] //
+    {
+        "Footstep1",
+        "Footstep2",
+        "Footstep3",
+        "Footstep4",
+        "Footstep5",
+        "Footstep6",
+    };
 
 constexpr AudioPlayer::PlayParams kAudioPlayParams //
     {
@@ -185,7 +185,7 @@ Caretaker::Render(Renderer& renderer) const
 
     const SpriteFrame spriteFrame =
         m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle() + angleOffset);
-    GG_CHECKB(renderer.QueueSprite(spriteFrame, GetTransform()), "Failed to queue sprite");
+    GG_CHECKB(renderer.QueueSpriteAndShadow(spriteFrame, GetTransform()), "Failed to queue sprite");
 
     return Result<>::Ok;
 }

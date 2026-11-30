@@ -19,7 +19,7 @@ constexpr float tintAlpha = 0.4f;
 // Offset to align the sprite with the isometric view.
 const Angle kIsoAngleOffset(0.125f);
 
-constexpr const std::string_view kSpriteName_hover{"LostSoul_Hover"};
+constexpr const std::string_view kSpriteName_hover{ "LostSoul_Hover" };
 
 } // namespace
 
@@ -85,14 +85,14 @@ LostSoul::Render(Renderer& renderer) const
     const Angle angleOffset = renderer.GetProjectionType() == Renderer::ProjectionType::Isometric
         ? kIsoAngleOffset
         : Angle(0.0f);
-        
+
     SpriteFrame spriteFrame =
         m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle() + angleOffset);
 
     // Saturate the base tint color for the lost soul to make it glow.
-    constexpr glm::vec4 kBaseTint = glm::vec4{glm::vec3{Colors::kCyan} * 10.f, tintAlpha};
+    constexpr glm::vec4 kBaseTint = glm::vec4{ glm::vec3{ Colors::kCyan } * 10.f, tintAlpha };
     // Saturate even more to make it flash.
-    constexpr glm::vec4 kFlashColor = glm::vec4{glm::vec3{kBaseTint} * 10.0f, tintAlpha};
+    constexpr glm::vec4 kFlashColor = glm::vec4{ glm::vec3{ kBaseTint } * 10.0f, tintAlpha };
 
     glm::vec4 tint = kBaseTint;
 
@@ -102,13 +102,14 @@ LostSoul::Render(Renderer& renderer) const
     }
     else if(State::FadingIn == m_State)
     {
-        const float fadeProgress = (m_Timer.GetDuration() - m_Timer.GetRemaining()) / m_Timer.GetDuration();
+        const float fadeProgress =
+            (m_Timer.GetDuration() - m_Timer.GetRemaining()) / m_Timer.GetDuration();
 
         tint.a *= fadeProgress;
     }
 
     spriteFrame.SetTint(tint);
-    GG_CHECKB(renderer.QueueSprite(spriteFrame, GetTransform()), "Failed to queue sprite");
+    GG_CHECKB(renderer.QueueSpriteAndShadow(spriteFrame, GetTransform()), "Failed to queue sprite");
 
     return Result<>::Ok;
 }

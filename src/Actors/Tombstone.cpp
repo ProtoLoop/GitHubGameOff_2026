@@ -42,7 +42,8 @@ Tombstone::Create(Game& game, const std::string_view spriteName)
 
     GG_TRY(clipLostSoulSpawn,
         level.GetAudioClip(kAudioClipName_LostSoulSpawn),
-        "Failed to load audio clip: {}", kAudioClipName_LostSoulSpawn);
+        "Failed to load audio clip: {}",
+        kAudioClipName_LostSoulSpawn);
 
     const AudioClips audioClips //
         {
@@ -77,7 +78,7 @@ Tombstone::Tick(const float deltaTime, Game& game)
 
     m_ShimmerCycle += deltaTime;
 
-    m_ShimmerCycle = fmod(m_ShimmerCycle, kShimmerPeriod);    
+    m_ShimmerCycle = fmod(m_ShimmerCycle, kShimmerPeriod);
 
     m_Timer.Tick(deltaTime);
 
@@ -87,8 +88,7 @@ Tombstone::Tick(const float deltaTime, Game& game)
 Result<>
 Tombstone::Render(Renderer& renderer) const
 {
-    SpriteFrame spriteFrame =
-        m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle());
+    SpriteFrame spriteFrame = m_CurSprite.GetFrame(m_CurSprite.GetPhase(), m_CurSprite.GetAngle());
 
     const glm::vec4 baseTint = spriteFrame.GetTint();
     const glm::vec3 glow = glm::vec3(Colors::kEctoplasmGreen) * 5.0f;
@@ -111,13 +111,13 @@ Tombstone::Render(Renderer& renderer) const
         spriteFrame.SetTint(tint);
     }
 
-    GG_CHECKB(renderer.QueueSprite(spriteFrame, GetTransform()), "Failed to queue sprite");
+    GG_CHECKB(renderer.QueueSpriteAndShadow(spriteFrame, GetTransform()), "Failed to queue sprite");
 
     return Result<>::Ok;
 }
 
 void
-Tombstone::OnLostSoulCollected(Game& game,const EntityId GG_ASSERT_ONLY(lostSoulId))
+Tombstone::OnLostSoulCollected(Game& game, const EntityId GG_ASSERT_ONLY(lostSoulId))
 {
     GG_ASSERT(State::WaitingForCollection == m_State);
     GG_ASSERT(m_LostSoulId.has_value() && m_LostSoulId.value() == lostSoulId);
