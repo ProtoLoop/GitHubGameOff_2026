@@ -15,11 +15,7 @@ class ResourceName : public InlineString<detail::kResourceNameLength + 1>
 public:
     ResourceName() = delete;
 
-    static Result<ResourceName> Create(const std::string_view name)
-    {
-        GG_CHECKB(name.size() <= detail::kResourceNameLength, "Resource name too long: {}", name);
-        return ResourceName(name);
-    }
+    static Result<ResourceName> Create(const std::string_view name);
 
 private:
     constexpr explicit ResourceName(const std::string_view name)
@@ -35,67 +31,19 @@ public:
 
     FilePath() = delete;
 
-    static Result<FilePath> Create(const std::string_view name)
-    {
-        GG_CHECKB(name.size() <= detail::kMaxFilePathLength, "File path too long: {}", name);
-        return FilePath(name);
-    }
+    static Result<FilePath> Create(const std::string_view name);
 
     /// Returns the file name component of the path, excluding the directory.
-    std::string_view GetFileName() const
-    {
-        std::string_view stem = *this;
-        auto lastSlash = stem.find_last_of("/\\");
-        if(lastSlash != std::string_view::npos)
-        {
-            stem.remove_prefix(lastSlash + 1);
-        }
-        return stem;
-    }
+    std::string_view GetFileName() const;
 
     /// Returns the directory component of the path, excluding the file name.
-    std::string_view GetDirectory() const
-    {
-        std::string_view stem = *this;
-        auto lastSlash = stem.find_last_of("/\\");
-        if(lastSlash != std::string_view::npos)
-        {
-            stem.remove_suffix(stem.size() - lastSlash - 1);
-        }
-        else
-        {
-            stem = "";
-        }
-        return stem;
-    }
+    std::string_view GetDirectory() const;
     
     /// Returns the file extension, including the dot, or an empty string if none exists.
-    std::string_view GetExtension() const
-    {
-        std::string_view fn = GetFileName();
-        auto dot = fn.find_last_of('.');
-        if(dot != std::string_view::npos)
-        {
-            fn.remove_prefix(dot);
-        }
-        else
-        {
-            fn = "";
-        }
-        return fn;
-    }
+    std::string_view GetExtension() const;
 
     /// Returns the file name without the directory and without the extension.
-    std::string_view GetStem() const
-    {
-        std::string_view fn = GetFileName();
-        auto dot = fn.find_last_of('.');
-        if(dot != std::string_view::npos)
-        {
-            fn.remove_suffix(fn.size() - dot);
-        }
-        return fn;
-    }
+    std::string_view GetStem() const;
 
 private:
     constexpr explicit FilePath(const std::string_view name)

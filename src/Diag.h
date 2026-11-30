@@ -29,44 +29,17 @@ public:
 
     template<Level level, class... Args>
     static void Log(
-        const char* file, const int line, std::format_string<Args...> pattern, Args&&... args)
+        const char* file,
+        const int line,
+        std::format_string<Args...> pattern,
+        // make_format_args borrows arguments as lvalues; forwarding is intentionally omitted.
+        // NOLINTNEXTLINE(cppcoreguidelines-missing-std-forward)
+        Args&&... args)
     {
         static_assert((std::formattable<Args, char> && ...),
             "All arguments must be formattable with std::format");
 
-        using LogFunc = void (*)(int, const char*, ...);
-
-        InstallLogOutputInterceptor();
-
-        LogFunc logFunc = nullptr;
-        if constexpr(level == Level::Debug)
-        {
-            logFunc = SDL_LogDebug;
-        }
-        else if constexpr(level == Level::Info)
-        {
-            logFunc = SDL_LogInfo;
-        }
-        else if constexpr(level == Level::Warn)
-        {
-            logFunc = SDL_LogWarn;
-        }
-        else if constexpr(level == Level::Error)
-        {
-            logFunc = SDL_LogError;
-        }
-
-        // Extract the relative path from the full file path to make log output more concise.
-        const std::string_view relativePath = GetRelativePath(file);
-
-        const char* relativePathCStr = relativePath.data();
-
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg)
-        logFunc(SDL_LOG_CATEGORY_APPLICATION,
-            "%s:%d: %s",
-            relativePathCStr,
-            line,
-            std::format(pattern, std::forward<Args>(args)...).c_str());
+        LogImpl(level, file, line, pattern.get(), std::make_format_args(args...));
     }
 
     /// Platform-specific check if a debugger is attached.
@@ -77,8 +50,10 @@ public:
     static std::string_view GetRelativePath(const char* path);
 
 private:
-
     static void InstallLogOutputInterceptor();
+
+    static void LogImpl(
+        Level level, const char* file, int line, std::string_view pattern, std::format_args args);
 };
 
 #define GG_DEBUG(...) Diag::Log<Diag::Level::Debug>(__FILE__, __LINE__, __VA_ARGS__)

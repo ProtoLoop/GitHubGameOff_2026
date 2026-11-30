@@ -31,7 +31,8 @@ EM_JS(void, BrowserLogWarn, (const char* message), { console.warn(UTF8ToString(m
 EM_JS(void, BrowserLogError, (const char* message), { console.error(UTF8ToString(message)); });
 
 void
-SDL_LogCb(void* /*userdata*/, int /*category*/, const SDL_LogPriority priority, const char* const message)
+SDL_LogCb(
+    void* /*userdata*/, int /*category*/, const SDL_LogPriority priority, const char* const message)
 {
     switch(priority)
     {
@@ -52,7 +53,7 @@ SDL_LogCb(void* /*userdata*/, int /*category*/, const SDL_LogPriority priority, 
         default:
             break;
     }
- }
+}
 #endif // defined(__EMSCRIPTEN__)}
 } // namespace
 
@@ -112,8 +113,7 @@ Diag::GetRelativePath(const char* path)
     const size_t filenameSeparator = relativePath.find_last_of("/\\");
     if(filenameSeparator != std::string_view::npos && filenameSeparator > 0)
     {
-        const size_t parentSeparator =
-            relativePath.find_last_of("/\\", filenameSeparator - 1);
+        const size_t parentSeparator = relativePath.find_last_of("/\\", filenameSeparator - 1);
         if(parentSeparator != std::string_view::npos)
         {
             relativePath.remove_prefix(parentSeparator + 1);
@@ -133,4 +133,43 @@ Diag::InstallLogOutputInterceptor()
         installed = true;
     }
 #endif // defined(__EMSCRIPTEN__)
+}
+
+void
+Diag::LogImpl(
+    Level level, const char* file, int line, std::string_view pattern, std::format_args args)
+{
+    using LogFunc = void (*)(int, const char*, ...);
+
+    InstallLogOutputInterceptor();
+
+    LogFunc logFunc = nullptr;
+    if(level == Level::Debug)
+    {
+        logFunc = SDL_LogDebug;
+    }
+    else if(level == Level::Info)
+    {
+        logFunc = SDL_LogInfo;
+    }
+    else if(level == Level::Warn)
+    {
+        logFunc = SDL_LogWarn;
+    }
+    else if(level == Level::Error)
+    {
+        logFunc = SDL_LogError;
+    }
+
+    // Extract the relative path from the full file path to make log output more concise.
+    const std::string_view relativePath = GetRelativePath(file);
+
+    const char* relativePathCStr = relativePath.data();
+
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg)
+    logFunc(SDL_LOG_CATEGORY_APPLICATION,
+        "%s:%d: %s",
+        relativePathCStr,
+        line,
+        std::vformat(pattern, args).c_str());
 }

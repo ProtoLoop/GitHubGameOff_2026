@@ -219,6 +219,7 @@ set(GAMEOFF_SOURCES
     src/LevelParser.cpp
     src/main.cpp
     src/NameTypes.h
+    src/NameTypes.cpp
     src/Prop.h
     src/Prop.cpp
     src/Renderer.h
