@@ -10,6 +10,7 @@
 #include "ResourceDefs.h"
 #include "Sprite.h"
 
+#include <algorithm>
 #include <format>
 #include <glm/ext/vector_float2.hpp>
 #include <string_view>
@@ -226,12 +227,10 @@ Game::Begin()
 LostSoul*
 Game::TryGetLostSoul(const EntityId entityId)
 {
-    for(LostSoul* ls : m_LostSoulPool.GetLiveList())
+    auto it = std::ranges::find(m_LostSoulPool.GetLiveList(), entityId, &LostSoul::GetEntityId);
+    if(it != m_LostSoulPool.GetLiveList().end())
     {
-        if(ls->GetEntityId() == entityId)
-        {
-            return ls;
-        }
+        return *it;
     }
     return nullptr;
 }
@@ -239,12 +238,10 @@ Game::TryGetLostSoul(const EntityId entityId)
 Tombstone*
 Game::TryGetTombstone(const EntityId entityId)
 {
-    for(Tombstone* ts : m_TombstonePool.GetLiveList())
+    auto it = std::ranges::find(m_TombstonePool.GetLiveList(), entityId, &Tombstone::GetEntityId);
+    if(it != m_TombstonePool.GetLiveList().end())
     {
-        if(ts->GetEntityId() == entityId)
-        {
-            return ts;
-        }
+        return *it;
     }
     return nullptr;
 }
@@ -345,48 +342,21 @@ Game::QueueSpawnScorePopup(const Transform2D& transform)
 Result<>
 Game::QueueDespawn(const EntityId entityId)
 {
-    bool inQueue = false;
+    const bool isInQueue = std::ranges::contains(m_DespawnQueue, entityId);
 
-    for(const EntityId& id : m_DespawnQueue)
-    {
-        if(id == entityId)
-        {
-            inQueue = true;
-            break;
-        }
-    }
-
-    if(inQueue)
+    if(isInQueue)
     {
         return Result<>::Ok;
     }
 
-    bool isValid = false;
-
     // Not in the queue - make sure it's "despawnable"" before adding to the despawn queue
 
-    for(const ScorePopup* sp : m_ScorePopupPool.GetLiveList())
-    {
-        if(sp->GetEntityId() == entityId)
-        {
-            isValid = true;
-            break;
-        }
-    }
+    const bool isScorePopup =
+        std::ranges::contains(m_ScorePopupPool.GetLiveList(), entityId, &ScorePopup::GetEntityId);
+    const bool isLostSoul =
+        std::ranges::contains(m_LostSoulPool.GetLiveList(), entityId, &LostSoul::GetEntityId);
 
-    if(!isValid)
-    {
-        for(const LostSoul* ls : m_LostSoulPool.GetLiveList())
-        {
-            if(ls->GetEntityId() == entityId)
-            {
-                isValid = true;
-                break;
-            }
-        }
-    }
-
-    GG_CHECKB(isValid, "Unsupported despawn type");
+    GG_CHECKB(isScorePopup || isLostSoul, "Unsupported despawn type");
 
     m_DespawnQueue.push_back(entityId);
 
@@ -454,6 +424,7 @@ Game::EnterRunning()
 {
     GG_CHECKB(QueueSpawnCaretaker(Transform2D{}), "Failed to spawn caretaker");
 
+    // Spawn props
     for(const PropInstanceDef& propDef : m_PropInstDefs)
     {
         const auto propTypeDefResult = GetPropTypeDef(propDef.TypeName);
@@ -472,6 +443,7 @@ Game::EnterRunning()
 
     m_TotalScore = 0;
 
+    // Spawn actors
     for(const ActorInstanceDef& actorDef : m_ActorInstDefs)
     {
         const auto actorTypeDefResult = GetActorTypeDef(actorDef.TypeName);
@@ -570,33 +542,17 @@ Game::TickRunning(float deltaTime)
 Result<ActorTypeDef>
 Game::GetActorTypeDef(const std::string_view name)
 {
-    const ActorTypeDef* found = nullptr;
-    for(const ActorTypeDef& actorTypeDef : m_ActorTypeDefs)
-    {
-        if(actorTypeDef.Name == name)
-        {
-            found = &actorTypeDef;
-            break;
-        }
-    }
-    GG_CHECKB(found, "Actor type not found");
-    return *found;
+    auto it = std::ranges::find(m_ActorTypeDefs, name, &ActorTypeDef::Name);
+    GG_CHECKB(it != m_ActorTypeDefs.end(), "Actor type not found");
+    return *it;
 }
 
 Result<PropTypeDef>
 Game::GetPropTypeDef(const std::string_view name)
 {
-    const PropTypeDef* found = nullptr;
-    for(const PropTypeDef& propTypeDef : m_PropTypeDefs)
-    {
-        if(propTypeDef.Name == name)
-        {
-            found = &propTypeDef;
-            break;
-        }
-    }
-    GG_CHECKB(found, "Prop type not found");
-    return *found;
+    auto it = std::ranges::find(m_PropTypeDefs, name, &PropTypeDef::Name);
+    GG_CHECKB(it != m_PropTypeDefs.end(), "Prop type not found");
+    return *it;
 }
 
 Result<>
@@ -944,9 +900,9 @@ Game::CommitSpawnQueue()
                     GG_CHECKB(AddTickable(Tickable(*entity)),
                         "Failed to add caretaker to tickables");
 
-                    m_LiveEntities.emplace_back(entity);
-
                     // Don't add the caretaker to collidables.
+
+                    m_LiveEntities.emplace_back(entity);
 
                     fail.cancel();
 
@@ -1047,22 +1003,20 @@ Game::CommitDespawnQueues()
 {
     for(const EntityId idToDespawn : m_DespawnQueue)
     {
-        GG_ASSERT_ONLY(bool found = false;)
-
-        for(LiveEntity& liveEntity : m_LiveEntities)
+        auto it = std::ranges::find(m_LiveEntities, idToDespawn, &LiveEntity::id);
+        if(!GG_VERIFYB(it != m_LiveEntities.end(), "Entity to despawn not found"))
         {
-            if(liveEntity.id != idToDespawn)
-            {
-                continue;
-            }
+            continue;
+        }
 
-            GG_ASSERT_ONLY(found = true;)
+        LiveEntity& liveEntity = *it;
 
-            RemoveRenderable(liveEntity.id);
-            RemoveTickable(liveEntity.id);
-            RemoveCollidable(liveEntity.id);
+        RemoveRenderable(liveEntity.id);
+        RemoveTickable(liveEntity.id);
+        RemoveCollidable(liveEntity.id);
 
-            std::visit([this](auto& entity)
+        std::visit(
+            [this](auto& entity)
             {
                 using T = std::decay_t<decltype(entity)>;
                 if constexpr(std::is_same_v<T, Caretaker*>)
@@ -1089,15 +1043,12 @@ Game::CommitDespawnQueues()
                 {
                     static_assert(false, "Unhandled spawnable type");
                 }
-            }, liveEntity.entity);
+            },
+            liveEntity.entity);
 
-            liveEntity = m_LiveEntities.back();
-            m_LiveEntities.pop_back();
-
-            break;
-        }
-
-        GG_ASSERT(found, "Failed to find entity to despawn");
+        liveEntity = m_LiveEntities.back();
+        m_LiveEntities.pop_back();
     }
+
     m_DespawnQueue.clear();
 }

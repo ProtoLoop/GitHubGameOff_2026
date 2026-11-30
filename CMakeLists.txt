@@ -194,6 +194,7 @@ set(GAMEOFF_SOURCES
     src/Defer.h
     src/Diag.h
     src/Diag.cpp
+    src/EntityComponents.h
     src/EntityId.h
     src/FileFetcher.h
     src/FileFetcher.cpp
