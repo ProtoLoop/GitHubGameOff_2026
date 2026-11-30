@@ -1028,7 +1028,8 @@ See the [runtime boundary](../development.md#runtime-boundary),
 
 ## Game-owned props and initial population
 
-Date: 2026-11-25. Status: Accepted.
+Date: 2026-11-25. Status: Accepted. Initial-population timing and definition-lifetime
+details are superseded by [Title stage and deferred initial population](#title-stage-and-deferred-initial-population).
 
 Props are moving beyond decoration toward gameplay behavior and independent
 spawn/despawn lifetimes. Headstones, for example, will spawn lost souls and react
@@ -1217,7 +1218,8 @@ See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-
 
 ## Deferred entity changes and borrowed registries
 
-Date: 2026-11-27. Status: Accepted.
+Date: 2026-11-27. Status: Accepted. Initial-population timing is superseded by
+[Title stage and deferred initial population](#title-stage-and-deferred-initial-population).
 
 Entities can request spawns while `Game` is advancing other entities. Applying
 those changes immediately would couple iteration to changes in live storage.
@@ -1312,3 +1314,17 @@ independently of the font resource.
 See [fonts and text](../development.md#fonts-and-text),
 [Font](../../src/Font.h), [Renderer](../../src/Renderer.h), and
 [Sprite](../../src/Sprite.h).
+
+## Title stage and deferred initial population
+
+Date: 2026-11-30. Status: Accepted.
+
+`Game` retains copies of type and placement definitions so initial population can
+wait until the player dismisses the title screen. Entering gameplay queues the
+caretaker, props, and actors. The next running tick commits them before simulation
+advances.
+
+This supersedes the initial-population timing and definition-lifetime details in
+[Game-owned props and initial population](#game-owned-props-and-initial-population)
+and [Deferred entity changes and borrowed registries](#deferred-entity-changes-and-borrowed-registries).
+Entity ownership and borrowed-registry rules remain unchanged.

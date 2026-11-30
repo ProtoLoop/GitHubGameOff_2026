@@ -38,11 +38,22 @@ CreateTitleSprite(const Level& level, Renderer& renderer)
 }
 } // namespace
 
-Game::Game(Input& input, Level&& level, Renderer&& renderer, AudioPlayer&& audioPlayer)
+Game::Game(Input& input,
+    Level&& level,
+    Renderer&& renderer,
+    AudioPlayer&& audioPlayer,
+    BoundedVector<PropTypeDef>&& propTypeDefs,
+    BoundedVector<ActorTypeDef>&& actorTypeDefs,
+    BoundedVector<PropInstanceDef>&& propInstDefs,
+    BoundedVector<ActorInstanceDef>&& actorInstDefs)
     : m_Input(&input),
       m_Level(std::move(level)),
       m_Renderer(std::move(renderer)),
-      m_AudioPlayer(std::move(audioPlayer))
+      m_AudioPlayer(std::move(audioPlayer)),
+      m_PropTypeDefs(std::move(propTypeDefs)),
+      m_ActorTypeDefs(std::move(actorTypeDefs)),
+      m_PropInstDefs(std::move(propInstDefs)),
+      m_ActorInstDefs(std::move(actorInstDefs))
 {
 }
 
@@ -60,46 +71,40 @@ Game::Create(Input& input,
     Renderer&& renderer,
     AudioPlayer&& audioPlayer)
 {
-    Game game(input, std::move(level), std::move(renderer), std::move(audioPlayer));
+    BoundedVector<PropTypeDef> propTypeDefs{ levelDef.PropTypeDefs.size() };
+    BoundedVector<ActorTypeDef> actorTypeDefs{ levelDef.ActorTypeDefs.size() };
+    BoundedVector<PropInstanceDef> propInstDefs{ levelDef.PropInstDefs.size() };
+    BoundedVector<ActorInstanceDef> actorInstDefs{ levelDef.ActorInstDefs.size() };
 
-    for(const PropInstanceDef& propDef : levelDef.PropInstDefs)
+    for(const PropTypeDef& propTypeDef : levelDef.PropTypeDefs)
     {
-        const auto propTypeDefResult = levelDef.GetPropTypeDef(propDef.TypeName);
-        GG_CHECK(propTypeDefResult, "Failed to get prop type definition for {}", propDef.TypeName);
-
-        Transform2D transform = propDef.Transform;
-
-        // Default scale is set on the type definition.
-        // It can be overridden by the instance definition.
-        transform.Scale = propDef.OptScale.value_or(propTypeDefResult->Scale);
-
-        GG_CHECK(game.QueueSpawnProp(propTypeDefResult->SpriteName, transform),
-            "Failed to spawn prop: {}",
-            propTypeDefResult->SpriteName);
+        propTypeDefs.push_back(propTypeDef);
     }
 
-    for(const ActorInstanceDef& actorDef : levelDef.ActorInstDefs)
+    for(const ActorTypeDef& actorTypeDef : levelDef.ActorTypeDefs)
     {
-        const auto actorTypeDefResult = levelDef.GetActorTypeDef(actorDef.TypeName);
-        GG_CHECK(actorTypeDefResult,
-            "Failed to get actor type definition for {}",
-            actorDef.TypeName);
-
-        if(GG_VERIFYB(actorTypeDefResult->ClassName == "Tombstone",
-               "Unknown actor class: {}",
-               actorTypeDefResult->ClassName))
-        {
-            Transform2D transform = actorDef.Transform;
-
-            // Default scale is set on the type definition.
-            // It can be overridden by the instance definition.
-            transform.Scale = actorDef.OptScale.value_or(actorTypeDefResult->Scale);
-
-            GG_CHECK(game.QueueSpawnTombstone(actorTypeDefResult->SpriteName, transform),
-                "Failed to spawn tombstone: {}",
-                actorTypeDefResult->SpriteName);
-        }
+        actorTypeDefs.push_back(actorTypeDef);
     }
+
+    for(const PropInstanceDef& propInstDef : levelDef.PropInstDefs)
+    {
+        propInstDefs.push_back(propInstDef);
+    }
+
+    for(const ActorInstanceDef& actorInstDef : levelDef.ActorInstDefs)
+    {
+        actorInstDefs.push_back(actorInstDef);
+    }
+
+    Game game(input,
+        std::move(level),
+        std::move(renderer),
+        std::move(audioPlayer),
+        std::move(propTypeDefs),
+        std::move(actorTypeDefs),
+        std::move(propInstDefs),
+        std::move(actorInstDefs));
+
     return std::move(game);
 }
 
@@ -108,19 +113,8 @@ Game::Begin()
 {
     GG_CHECKB(m_Stage == Stage::None, "Game has already begun");
 
-    auto titleSpriteResult = CreateTitleSprite(m_Level, m_Renderer);
-    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
-    m_TitleSprite = std::move(*titleSpriteResult);
+    GG_CHECKB(EnterTitlePage(), "Failed to enter title page");
 
-    GG_CHECKB(QueueSpawnCaretaker(Transform2D{}), "Failed to spawn caretaker");
-
-    auto amientAudioResult = AmbientAudio::Create(*this);
-    GG_CHECK(amientAudioResult, "Failed to create ambient audio");
-    m_AmbientAudio = std::make_unique<AmbientAudio>(std::move(*amientAudioResult));
-
-    GG_CHECKB(AddTickable(Tickable(*m_AmbientAudio)), "Failed to add ambient audio as tickable");
-
-    m_Stage = Stage::Running;
     return Result<>::Ok;
 }
 
@@ -262,8 +256,136 @@ Game::QueueDespawn(const EntityId entityId)
 Result<>
 Game::Tick(const float deltaTime)
 {
-    GG_CHECKB(m_Stage == Stage::Running, "Game is not running");
+    switch(m_Stage)
+    {
+        case Stage::None:
+            GG_CHECKB(false, "Game is not in a valid stage");
+            break;
+        case Stage::TitlePage:
+            GG_CHECK(TickTitlePage(deltaTime));
+            break;
+        case Stage::Running:
+            GG_CHECK(TickRunning(deltaTime));
+            break;
+    }
 
+    GG_CHECK(Render());
+
+    GG_CHECK(m_AudioPlayer.Tick(deltaTime));
+
+    return Result<>::Ok;
+}
+
+void
+Game::ToggleDebugDraw()
+{
+    m_DebugDraw = !m_DebugDraw;
+}
+
+// private:
+
+Result<>
+Game::EnterTitlePage()
+{
+    auto amientAudioResult = AmbientAudio::Create(*this);
+    GG_CHECK(amientAudioResult, "Failed to create ambient audio");
+    m_AmbientAudio = std::make_unique<AmbientAudio>(std::move(*amientAudioResult));
+
+    GG_CHECKB(AddTickable(Tickable(*m_AmbientAudio)), "Failed to add ambient audio as tickable");
+
+    auto titleSpriteResult = CreateTitleSprite(m_Level, m_Renderer);
+    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
+    m_TitleSprite = std::move(*titleSpriteResult);
+
+    // Clear input that might have accumulated during loading.
+    m_Input->Reset();
+
+    m_Stage = Stage::TitlePage;
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::EnterRunning()
+{
+    GG_CHECKB(QueueSpawnCaretaker(Transform2D{}), "Failed to spawn caretaker");
+
+    for(const PropInstanceDef& propDef : m_PropInstDefs)
+    {
+        const auto propTypeDefResult = GetPropTypeDef(propDef.TypeName);
+        GG_CHECK(propTypeDefResult, "Failed to get prop type definition for {}", propDef.TypeName);
+
+        Transform2D transform = propDef.Transform;
+
+        // Default scale is set on the type definition.
+        // It can be overridden by the instance definition.
+        transform.Scale = propDef.OptScale.value_or(propTypeDefResult->Scale);
+
+        GG_CHECK(QueueSpawnProp(propTypeDefResult->SpriteName, transform),
+            "Failed to spawn prop: {}",
+            propTypeDefResult->SpriteName);
+    }
+
+    for(const ActorInstanceDef& actorDef : m_ActorInstDefs)
+    {
+        const auto actorTypeDefResult = GetActorTypeDef(actorDef.TypeName);
+        GG_CHECK(actorTypeDefResult,
+            "Failed to get actor type definition for {}",
+            actorDef.TypeName);
+
+        if(GG_VERIFYB(actorTypeDefResult->ClassName == "Tombstone",
+               "Unknown actor class: {}",
+               actorTypeDefResult->ClassName))
+        {
+            Transform2D transform = actorDef.Transform;
+
+            // Default scale is set on the type definition.
+            // It can be overridden by the instance definition.
+            transform.Scale = actorDef.OptScale.value_or(actorTypeDefResult->Scale);
+
+            GG_CHECK(QueueSpawnTombstone(actorTypeDefResult->SpriteName, transform),
+                "Failed to spawn tombstone: {}",
+                actorTypeDefResult->SpriteName);
+        }
+    }
+
+    m_Stage = Stage::Running;
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickTitlePage(float /*deltaTime*/)
+{
+    // Any key or mouse button press will start the game.
+
+    if(m_Input->WasAnyPressed())
+    {
+        GG_CHECKB(EnterRunning(), "Failed to enter running stage");
+    }
+    else
+    {
+        // Render title text.
+
+        const Transform2D transform //
+            {
+                .Pos = { -9.5f, 4.0f },
+                .Rot = Angle{},
+                .Scale = 1.0f,
+            };
+
+        GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
+                      transform,
+                      kTextSpritePriority),
+            "Failed to queue title sprite");
+    }
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickRunning(float deltaTime)
+{
     GG_CHECK(CommitSpawnQueue());
     CommitDespawnQueues();
 
@@ -281,6 +403,13 @@ Game::Tick(const float deltaTime)
         m_Input->Update();
         m_TimeAccum -= kFrameDuration;
         GG_CHECK(TickEntities(kFrameDuration));
+
+        float value{};
+        if(m_Input->IsTriggered(Input::ActionId::DebugDraw, value))
+        {
+            ToggleDebugDraw();
+        }
+
         m_Input->Reset();
     }
 
@@ -290,20 +419,40 @@ Game::Tick(const float deltaTime)
 
     m_Renderer.SetView(caretaker.GetPos().x, caretaker.GetPos().y);
 
-    GG_CHECK(Render());
-
-    GG_CHECK(m_AudioPlayer.Tick(deltaTime));
-
     return Result<>::Ok;
 }
 
-void
-Game::ToggleDebugDraw()
+Result<ActorTypeDef>
+Game::GetActorTypeDef(const std::string_view name)
 {
-    m_DebugDraw = !m_DebugDraw;
+    const ActorTypeDef* found = nullptr;
+    for(const ActorTypeDef& actorTypeDef : m_ActorTypeDefs)
+    {
+        if(actorTypeDef.Name == name)
+        {
+            found = &actorTypeDef;
+            break;
+        }
+    }
+    GG_CHECKB(found, "Actor type not found");
+    return *found;
 }
 
-// private:
+Result<PropTypeDef>
+Game::GetPropTypeDef(const std::string_view name)
+{
+    const PropTypeDef* found = nullptr;
+    for(const PropTypeDef& propTypeDef : m_PropTypeDefs)
+    {
+        if(propTypeDef.Name == name)
+        {
+            found = &propTypeDef;
+            break;
+        }
+    }
+    GG_CHECKB(found, "Prop type not found");
+    return *found;
+}
 
 Result<>
 Game::TickEntities(float deltaTime)
@@ -412,11 +561,6 @@ Game::Render()
             QueueCollisionRects(spriteFrame, transform);
         }
     }
-
-    GG_CHECKB(m_Renderer.QueueSprite(m_TitleSprite->GetFrame(0.0f, Angle{}),
-                  Transform2D{},
-                  kTextSpritePriority),
-        "Failed to queue title sprite");
 
     return Result<>::Ok;
 }

@@ -135,10 +135,6 @@ Caretaker::Tick(const float deltaTime, Game& game)
         m_Velocity -= forward * value * kMoveSpeed;
         isMoving = true;
     }
-    if(input.IsTriggered(Input::ActionId::DebugDraw, value))
-    {
-        game.ToggleDebugDraw();
-    }
 
     MoveBy(m_Velocity * deltaTime);
 

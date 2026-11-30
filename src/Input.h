@@ -69,10 +69,15 @@ public:
     /// Returns true if the action is triggered, and retrieves its value.
     bool IsTriggered(const Input::ActionId action, float& value) const;
 
+    /// Returns true if any key or button was pressed.
+    bool WasAnyPressed() const;
+
     /// Resets all action states to their default values.
     void Reset();
 
 private:
 
     Input::ActionState m_ActionStates[static_cast<Uint8>(Input::ActionId::NumStates)];
+
+    bool m_WasAnyPressed{ false };
 };

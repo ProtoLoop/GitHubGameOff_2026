@@ -371,6 +371,12 @@ SDL_AppEvent(void* appstate, SDL_Event* event)
         case SDL_EVENT_KEY_UP:
             game.Input.TriggerKey(event->key.scancode, Input::Trigger::Released);
             break;
+        case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            game.Input.TriggerMouseButton(event->button.button, Input::Trigger::Pressed);
+            break;
+        case SDL_EVENT_MOUSE_BUTTON_UP:
+            game.Input.TriggerMouseButton(event->button.button, Input::Trigger::Released);
+            break;
         default:
             break;
     }

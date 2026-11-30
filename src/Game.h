@@ -17,6 +17,10 @@ class Renderer;
 class AudioPlayer;
 class AmbientAudio;
 struct LevelDef;
+struct PropTypeDef;
+struct ActorTypeDef;
+struct PropInstanceDef;
+struct ActorInstanceDef;
 
 /// Type-erased wrapper for renderable objects that provides a uniform interface for rendering,
 /// allowing objects with a Render method to be managed polymorphically.
@@ -250,10 +254,28 @@ private:
     enum class Stage
     {
         None,
+        TitlePage,
         Running,
     };
 
-    Game(Input& input, Level&& level, Renderer&& renderer, AudioPlayer&& audioPlayer);
+    Game(Input& input,
+        Level&& level,
+        Renderer&& renderer,
+        AudioPlayer&& audioPlayer,
+        BoundedVector<PropTypeDef>&& propTypeDefs,
+        BoundedVector<ActorTypeDef>&& actorTypeDefs,
+        BoundedVector<PropInstanceDef>&& propInstDefs,
+        BoundedVector<ActorInstanceDef>&& actorInstDefs);
+
+    Result<> EnterTitlePage();
+    Result<> EnterRunning();
+
+    Result<> TickTitlePage(float deltaTime);
+    Result<> TickRunning(float deltaTime);
+
+    Result<ActorTypeDef> GetActorTypeDef(const std::string_view name);
+
+    Result<PropTypeDef> GetPropTypeDef(const std::string_view name);
 
     Result<> TickEntities(float deltaTime);
 
@@ -287,6 +309,11 @@ private:
     Level m_Level;
     Renderer m_Renderer;
     AudioPlayer m_AudioPlayer;
+
+    BoundedVector<PropTypeDef> m_PropTypeDefs;
+    BoundedVector<ActorTypeDef> m_ActorTypeDefs;
+    BoundedVector<PropInstanceDef> m_PropInstDefs;
+    BoundedVector<ActorInstanceDef> m_ActorInstDefs;
 
     // Keep the single caretaker in stable storage so move operations do not invalidate references.
     BoundedVector<Caretaker> m_Caretakers{ kMaxCareTakers };

@@ -1,8 +1,9 @@
 #include "Input.h"
 
-#include <SDL3/SDL_scancode.h>
 #include <cstddef>
 #include <SDL3/SDL_keyboard.h>
+#include <SDL3/SDL_mouse.h>
+#include <SDL3/SDL_scancode.h>
 #include <span>
 
 namespace
@@ -111,6 +112,10 @@ Input::TriggerKey(SDL_Scancode key, Input::Trigger trigger)
             TriggerAction(mapping.Action, mapping.Value);
         }
     }
+
+    const bool pressed = (trigger == Input::Trigger::Pressed || trigger == Input::Trigger::Held);
+
+    m_WasAnyPressed = m_WasAnyPressed || pressed;
 }
 
 void
@@ -123,6 +128,10 @@ Input::TriggerMouseButton(Uint8 button, Input::Trigger trigger)
             TriggerAction(mapping.Action, mapping.Value);
         }
     }
+
+    const bool pressed = (trigger == Input::Trigger::Pressed || trigger == Input::Trigger::Held);
+
+    m_WasAnyPressed = m_WasAnyPressed || pressed;
 }
 
 void
@@ -153,6 +162,12 @@ Input::IsTriggered(const Input::ActionId action, float& value) const
     return false;
 }
 
+bool
+Input::WasAnyPressed() const
+{
+    return m_WasAnyPressed;
+}
+
 void
 Input::Reset()
 {
@@ -161,4 +176,6 @@ Input::Reset()
         state.Triggered = false;
         state.Value = 1;
     }
+
+    m_WasAnyPressed = false;
 }

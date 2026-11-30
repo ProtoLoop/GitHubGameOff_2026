@@ -297,14 +297,21 @@ SDL_mixer plays audio. [`App`](../src/main.cpp) loads the level and transfers it
 the renderer, and audio player to [`Game`](../src/Game.cpp). Game owns entities
 and advances simulation in fixed 1/60-second steps. The browser is single-threaded.
 
-Level placements select entries in `propTypes` and `actorTypes`. Actor placements
-currently support the `Tombstone` class. Unsupported classes are logged and
-skipped. Missing definitions or failures to create supported actors fail startup.
+`Game::Create` copies the prop and actor type and placement definitions needed
+to populate the level. `Begin` opens the title screen and clears input accumulated
+during loading. A key or mouse button press starts gameplay.
+
+Entering gameplay queues the caretaker and initial level placements. The next
+running tick commits those spawns before advancing simulation. Placements select
+entries in `propTypes` and `actorTypes`. Actor placements currently support the
+`Tombstone` class. Unsupported classes are logged and skipped. Missing definitions
+or failures to create supported entities stop the application when gameplay starts.
 
 For ownership and lifecycle details, see the decisions on
 [entity state](architecture/decisions.md#entity-owned-state-and-sprite-submission),
 [initial population](architecture/decisions.md#game-owned-props-and-initial-population),
 [deferred entity changes](architecture/decisions.md#deferred-entity-changes-and-borrowed-registries),
+[title stage](architecture/decisions.md#title-stage-and-deferred-initial-population),
 and [audio ownership](architecture/decisions.md#level-owned-audio-resources-and-game-owned-playback).
 
 ### Fonts and text
