@@ -707,6 +707,11 @@ Renderer::RenderOutlineText(const Font& font,
     const float outlineThickness,
     const glm::vec4& color) const
 {
+    if(0 == outlineThickness)
+    {
+        return RenderText(font, text, fontSize, color);
+    }
+
     constexpr SDL_Color sdlOutlineColor //
         {
             .r = 0,

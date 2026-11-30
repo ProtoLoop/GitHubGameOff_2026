@@ -8,16 +8,21 @@
 #include "Renderer.h"
 #include "ResourceDefs.h"
 
+#include <format>
+#include <string_view>
+
 namespace
 {
 constexpr const std::string_view kFontName_TitleFont{ "TitleFont" };
 constexpr float kTitleFontSize{ 128 };
+constexpr float kTitleOutlineThickness{ 10.0f };
 constexpr const std::string_view kTitleText{ "Graveyard Shift" };
 
 constexpr float kPressAnyFontSize{ 64 };
 constexpr const std::string_view kPressAnyText{ "Click or press any key" };
 
-constexpr float kTitleOutlineThickness{ 10.0f };
+constexpr float kScoreFontSize{ 64 };
+constexpr float kScoreOutlineThickness{ 5.0f };
 
 constexpr uint32_t kTextSpritePriority{ 100 };
 
@@ -71,6 +76,24 @@ CreatePressAnySprite(const Level& level, Renderer& renderer)
         kPressAnyFontSize,
         Colors::kPaleLavender,
         kTitleOutlineThickness);
+}
+
+Result<Sprite>
+CreateScoreSprite(
+    const Level& level, Renderer& renderer, const uint32_t score, const uint32_t total)
+{
+    char buffer[64]; // NOLINT
+    auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "{} / {}", score, total);
+
+    const std::string_view scoreText(&buffer[0], static_cast<size_t>(len));
+
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_TitleFont,
+        scoreText,
+        kScoreFontSize,
+        Colors::kPaleLavender,
+        kScoreOutlineThickness);
 }
 } // namespace
 
@@ -178,6 +201,14 @@ Game::TryGetTombstone(const EntityId entityId)
         }
     }
     return nullptr;
+}
+
+void
+Game::AddOneToScore()
+{
+    GG_ASSERT(m_Score < m_TotalScore, "Score exceeds total score: {}/{}", m_Score, m_TotalScore);
+    ++m_Score;
+    m_ScoreSprite = CreateScoreSprite(m_Level, m_Renderer, m_Score, m_TotalScore);
 }
 
 Result<EntityId>
@@ -366,6 +397,8 @@ Game::EnterRunning()
             propTypeDefResult->SpriteName);
     }
 
+    m_TotalScore = 0;
+
     for(const ActorInstanceDef& actorDef : m_ActorInstDefs)
     {
         const auto actorTypeDefResult = GetActorTypeDef(actorDef.TypeName);
@@ -386,8 +419,14 @@ Game::EnterRunning()
             GG_CHECK(QueueSpawnTombstone(actorTypeDefResult->SpriteName, transform),
                 "Failed to spawn tombstone: {}",
                 actorTypeDefResult->SpriteName);
+
+            // Each tombstone spawns a lost soul, so increment the total score accordingly.
+            ++m_TotalScore;
         }
     }
+
+    m_ScoreSprite = CreateScoreSprite(m_Level, m_Renderer, m_Score, m_TotalScore);
+    GG_CHECKB(m_ScoreSprite, "Failed to create score sprite");
 
     m_Stage = Stage::Running;
 
@@ -470,6 +509,8 @@ Game::TickRunning(float deltaTime)
     const Caretaker& caretaker = GetCaretaker();
 
     m_Renderer.SetView(caretaker.GetPos().x, caretaker.GetPos().y);
+
+    GG_CHECK(RenderScore());
 
     return Result<>::Ok;
 }
@@ -595,6 +636,27 @@ Game::RemoveCollidable(const EntityId entityId)
     }
 
     GG_CHECKB(found, "Collidable not found");
+    return Result<>::Ok;
+}
+
+Result<>
+Game::RenderScore()
+{
+    GG_CHECKB(m_ScoreSprite, "Score sprite not available");
+
+    constexpr glm::vec2 scorePos{ -11.0f, 13.0f };
+    const Transform2D scoreTransform //
+        {
+            .Pos = scorePos + m_Caretakers[0].GetTransform().Pos,
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    GG_CHECKB(m_Renderer.QueueSprite(m_ScoreSprite->GetFrame(0.0f, Angle{}),
+                  scoreTransform,
+                  kTextSpritePriority),
+        "Failed to queue score sprite");
+
     return Result<>::Ok;
 }
 

@@ -213,6 +213,8 @@ Caretaker::OnCollided(Game& game,
             "Failed to play audio clip: {}",
             m_AudioClips.LostSoulDropoff->GetName());
 
+        game.AddOneToScore();
+
         m_LostSoulId.reset();
         m_TombstoneId.reset();
     }

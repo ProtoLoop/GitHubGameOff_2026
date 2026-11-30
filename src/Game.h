@@ -221,6 +221,8 @@ public:
 
     Tombstone* TryGetTombstone(const EntityId entityId);
 
+    void AddOneToScore();
+
     Random& GetEntityRng() { return m_EntityRng; }
 
     Result<EntityId> QueueSpawnCaretaker(const Transform2D& transform);
@@ -291,6 +293,8 @@ private:
     Result<> AddCollidable(const Collidable& collidable);
     Result<> RemoveCollidable(const EntityId entityId);
 
+    Result<> RenderScore();
+
     Result<> Render();
 
     void QueueFrameRect(const SpriteFrame& spriteFrame, const Transform2D& transform);
@@ -336,6 +340,10 @@ private:
 
     Result<Sprite> m_TitleSprite;
     Result<Sprite> m_PressAnySprite;
+    Result<Sprite> m_ScoreSprite;
+
+    uint32_t m_Score{ 0 };
+    uint32_t m_TotalScore{ 0 };
 
     float m_TimeAccum{ 0.0f };
 
