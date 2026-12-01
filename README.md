@@ -1,12 +1,25 @@
 # GitHub GameOff 2026
 
-A game project for GitHub GameOff 2026 by Main Loop Games.
+A game project for GitHub GameOff 2026.
 
-Early development is underway. The game’s concept and title are still to be decided.
+The jam theme is ***SHIFT***.
 
-Source lives on `main`. Debug or Release files are staged into the sibling `gh-pages`
-worktree and published from that branch through GitHub Pages. See the
-[deployment instructions](docs/development.md#stage-a-github-pages-deployment)
-and [architectural decisions](docs/architecture/decisions.md#github-pages-deployment-and-sibling-worktrees).
+So this game is called:
 
-[Development guide](docs/development.md) · [AI disclosure](AI_DISCLOSURE.md) · [License](LICENSE)
+# Graveyard Shift
+
+You're a cemetery caretaker.
+
+When night falls lost souls emerge from the grave and wander the graveyard.
+
+Collect them one by one and return them to their proper graves before sunrise.
+
+Controls:
+- W - move forward
+- A - turn left
+- D - turn right
+
+Playable at:
+
+- [GraveyardShift itch.io](https://protoloop.itch.io/graveyard-shift)
+- [GraveyardShift github](https://protoloop.github.io/GitHubGameOff_2026/)
