@@ -18,7 +18,7 @@
     {
       "name": "Cemetery_Ancient_Tree_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_001.png",
       "pivot": {"x":0.5,"y":0.9},
       "srcRect": {},
       "collisionRects": []
@@ -26,7 +26,7 @@
     {
       "name": "Cemetery_Ancient_Tree_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_002.png",
       "pivot": {"x":0.5,"y":0.9},
       "srcRect": {},
       "collisionRects": []
@@ -34,7 +34,7 @@
     {
       "name": "Cemetery_Ancient_Tree_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_003.png",
       "pivot": {"x":0.5,"y":0.9},
       "srcRect": {},
       "collisionRects": []
@@ -42,7 +42,455 @@
     {
       "name": "Cemetery_Ancient_Tree_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_004.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_005",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_005.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_006",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_006.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_007",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_007.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_008",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_008.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_009",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_009.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_010",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_010.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_011",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_011.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_012",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_012.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_013",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_013.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_014",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_014.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_015",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_015.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_016",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_016.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_017",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_017.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_018",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_018.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_019",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_019.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_020",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_020.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_021",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_021.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_022",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_022.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_023",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_023.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_024",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_024.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_025",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_025.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_026",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_026.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_027",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_027.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_028",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_028.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_029",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_029.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_030",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_030.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_031",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_031.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_032",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_032.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_033",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_033.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_034",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_034.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_035",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_035.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_036",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_036.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_037",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_037.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_038",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_038.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_039",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_039.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_040",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_040.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_041",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_041.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_042",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_042.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_043",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_043.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_044",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_044.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_045",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_045.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_046",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_046.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_047",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_047.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_048",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_048.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_049",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_049.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_050",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_050.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_051",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_051.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_052",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_052.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_053",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_053.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_054",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_054.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_055",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_055.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_056",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_056.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_057",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_057.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_058",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_058.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_059",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_059.png",
+      "pivot": {"x":0.5,"y":0.9},
+      "srcRect": {},
+      "collisionRects": []
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_060",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Ancient_Tree/Cemetery_Ancient_Tree_060.png",
       "pivot": {"x":0.5,"y":0.9},
       "srcRect": {},
       "collisionRects": []
@@ -50,7 +498,7 @@
     {
       "name": "Cemetery_Bell_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Bell/Cemetery_Bell_001.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": []
@@ -58,7 +506,7 @@
     {
       "name": "Cemetery_Bell_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Bell/Cemetery_Bell_002.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": []
@@ -66,7 +514,7 @@
     {
       "name": "Cemetery_Bell_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Bell/Cemetery_Bell_003.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": []
@@ -74,7 +522,7 @@
     {
       "name": "Cemetery_Bell_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Bell/Cemetery_Bell_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Bell/Cemetery_Bell_004.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": []
@@ -82,7 +530,7 @@
     {
       "name": "Cemetery_Stonewall_and_Boundary_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_001.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -92,7 +540,7 @@
     {
       "name": "Cemetery_Stonewall_and_Boundary_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_002.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -102,7 +550,7 @@
     {
       "name": "Cemetery_Stonewall_and_Boundary_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_003.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -112,7 +560,7 @@
     {
       "name": "Cemetery_Stonewall_and_Boundary_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Cemetery_Stonewall_and_Boundary/Cemetery_Stonewall_and_Boundary_004.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -122,7 +570,7 @@
     {
       "name": "Forgotten_Headstone_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_001.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -132,7 +580,7 @@
     {
       "name": "Forgotten_Headstone_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_002.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -142,7 +590,7 @@
     {
       "name": "Forgotten_Headstone_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_003.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -152,7 +600,527 @@
     {
       "name": "Forgotten_Headstone_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Forgotten_Headstone/Forgotten_Headstone_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_005",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_005.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_006",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_006.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_007",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_007.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_008",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_008.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_009",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_009.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_010",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_010.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_011",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_011.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_012",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_012.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_013",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_013.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_014",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_014.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_015",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_015.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_016",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_016.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_017",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_017.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_018",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_018.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_019",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_019.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_020",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_020.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_021",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_021.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_022",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_022.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_023",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_023.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_024",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_024.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_025",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_025.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_026",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_026.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_027",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_027.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_028",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_028.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_029",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_029.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_030",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_030.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_031",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_031.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_032",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_032.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_033",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_033.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_034",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_034.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_035",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_035.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_036",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_036.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_037",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_037.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_038",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_038.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_039",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_039.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_040",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_040.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_041",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_041.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_042",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_042.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_043",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_043.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_044",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_044.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_045",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_045.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_046",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_046.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_047",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_047.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_048",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_048.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_049",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_049.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_050",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_050.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_051",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_051.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_052",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_052.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_053",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_053.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_054",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_054.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_055",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_055.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_056",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Forgotten_Headstone/Forgotten_Headstone_056.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -162,7 +1130,7 @@
     {
       "name": "Gothic_Necropolis_Gate_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_001.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -172,7 +1140,7 @@
     {
       "name": "Gothic_Necropolis_Gate_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_002.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -182,7 +1150,7 @@
     {
       "name": "Gothic_Necropolis_Gate_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_003.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -192,7 +1160,7 @@
     {
       "name": "Gothic_Necropolis_Gate_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Gothic_Necropolis_Gate/Gothic_Necropolis_Gate_004.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -202,7 +1170,7 @@
     {
       "name": "Noble_Family_Tombstone_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_001.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_001.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -212,7 +1180,7 @@
     {
       "name": "Noble_Family_Tombstone_002",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_002.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_002.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -222,7 +1190,7 @@
     {
       "name": "Noble_Family_Tombstone_003",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_003.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_003.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -232,7 +1200,567 @@
     {
       "name": "Noble_Family_Tombstone_004",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
-      "texPath": "/assets/props/Haunted-Cemetery-1-Free-24-Assets/Noble_Family_Tombstone/Noble_Family_Tombstone_004.png",
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_004.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_005",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_005.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_006",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_006.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_007",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_007.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_008",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_008.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_009",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_009.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_010",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_010.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_011",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_011.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_012",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_012.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_013",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_013.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_014",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_014.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_015",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_015.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_016",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_016.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_017",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_017.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_018",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_018.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_019",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_019.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_020",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_020.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_021",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_021.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_022",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_022.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_023",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_023.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_024",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_024.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_025",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_025.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_026",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_026.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_027",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_027.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_028",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_028.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_029",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_029.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_030",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_030.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_031",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_031.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_032",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_032.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_033",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_033.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_034",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_034.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_035",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_035.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_036",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_036.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_037",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_037.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_038",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_038.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_039",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_039.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_040",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_040.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_041",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_041.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_042",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_042.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_043",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_043.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_044",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_044.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_045",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_045.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_046",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_046.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_047",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_047.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_048",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_048.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_049",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_049.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_050",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_050.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_051",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_051.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_052",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_052.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_053",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_053.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_054",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_054.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_055",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_055.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_056",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_056.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_057",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_057.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_058",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_058.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_059",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_059.png",
+      "pivot": {"x":0.5,"y":0.95},
+      "srcRect": {},
+      "collisionRects": [
+        {"x":0.2,"y":0.2,"w":0.6,"h":0.8}
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_060",
+      "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
+      "texPath": "/assets/props/Haunted-Cemetery-1-Complete/Noble_Family_Tombstone/Noble_Family_Tombstone_060.png",
       "pivot": {"x":0.5,"y":0.95},
       "srcRect": {},
       "collisionRects": [
@@ -530,6 +2058,342 @@
       ]
     },
     {
+      "name": "Cemetery_Ancient_Tree_005",
+      "sequences": [
+        "Cemetery_Ancient_Tree_005"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_006",
+      "sequences": [
+        "Cemetery_Ancient_Tree_006"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_007",
+      "sequences": [
+        "Cemetery_Ancient_Tree_007"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_008",
+      "sequences": [
+        "Cemetery_Ancient_Tree_008"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_009",
+      "sequences": [
+        "Cemetery_Ancient_Tree_009"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_010",
+      "sequences": [
+        "Cemetery_Ancient_Tree_010"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_011",
+      "sequences": [
+        "Cemetery_Ancient_Tree_011"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_012",
+      "sequences": [
+        "Cemetery_Ancient_Tree_012"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_013",
+      "sequences": [
+        "Cemetery_Ancient_Tree_013"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_014",
+      "sequences": [
+        "Cemetery_Ancient_Tree_014"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_015",
+      "sequences": [
+        "Cemetery_Ancient_Tree_015"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_016",
+      "sequences": [
+        "Cemetery_Ancient_Tree_016"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_017",
+      "sequences": [
+        "Cemetery_Ancient_Tree_017"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_018",
+      "sequences": [
+        "Cemetery_Ancient_Tree_018"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_019",
+      "sequences": [
+        "Cemetery_Ancient_Tree_019"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_020",
+      "sequences": [
+        "Cemetery_Ancient_Tree_020"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_021",
+      "sequences": [
+        "Cemetery_Ancient_Tree_021"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_022",
+      "sequences": [
+        "Cemetery_Ancient_Tree_022"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_023",
+      "sequences": [
+        "Cemetery_Ancient_Tree_023"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_024",
+      "sequences": [
+        "Cemetery_Ancient_Tree_024"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_025",
+      "sequences": [
+        "Cemetery_Ancient_Tree_025"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_026",
+      "sequences": [
+        "Cemetery_Ancient_Tree_026"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_027",
+      "sequences": [
+        "Cemetery_Ancient_Tree_027"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_028",
+      "sequences": [
+        "Cemetery_Ancient_Tree_028"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_029",
+      "sequences": [
+        "Cemetery_Ancient_Tree_029"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_030",
+      "sequences": [
+        "Cemetery_Ancient_Tree_030"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_031",
+      "sequences": [
+        "Cemetery_Ancient_Tree_031"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_032",
+      "sequences": [
+        "Cemetery_Ancient_Tree_032"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_033",
+      "sequences": [
+        "Cemetery_Ancient_Tree_033"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_034",
+      "sequences": [
+        "Cemetery_Ancient_Tree_034"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_035",
+      "sequences": [
+        "Cemetery_Ancient_Tree_035"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_036",
+      "sequences": [
+        "Cemetery_Ancient_Tree_036"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_037",
+      "sequences": [
+        "Cemetery_Ancient_Tree_037"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_038",
+      "sequences": [
+        "Cemetery_Ancient_Tree_038"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_039",
+      "sequences": [
+        "Cemetery_Ancient_Tree_039"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_040",
+      "sequences": [
+        "Cemetery_Ancient_Tree_040"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_041",
+      "sequences": [
+        "Cemetery_Ancient_Tree_041"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_042",
+      "sequences": [
+        "Cemetery_Ancient_Tree_042"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_043",
+      "sequences": [
+        "Cemetery_Ancient_Tree_043"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_044",
+      "sequences": [
+        "Cemetery_Ancient_Tree_044"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_045",
+      "sequences": [
+        "Cemetery_Ancient_Tree_045"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_046",
+      "sequences": [
+        "Cemetery_Ancient_Tree_046"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_047",
+      "sequences": [
+        "Cemetery_Ancient_Tree_047"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_048",
+      "sequences": [
+        "Cemetery_Ancient_Tree_048"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_049",
+      "sequences": [
+        "Cemetery_Ancient_Tree_049"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_050",
+      "sequences": [
+        "Cemetery_Ancient_Tree_050"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_051",
+      "sequences": [
+        "Cemetery_Ancient_Tree_051"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_052",
+      "sequences": [
+        "Cemetery_Ancient_Tree_052"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_053",
+      "sequences": [
+        "Cemetery_Ancient_Tree_053"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_054",
+      "sequences": [
+        "Cemetery_Ancient_Tree_054"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_055",
+      "sequences": [
+        "Cemetery_Ancient_Tree_055"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_056",
+      "sequences": [
+        "Cemetery_Ancient_Tree_056"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_057",
+      "sequences": [
+        "Cemetery_Ancient_Tree_057"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_058",
+      "sequences": [
+        "Cemetery_Ancient_Tree_058"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_059",
+      "sequences": [
+        "Cemetery_Ancient_Tree_059"
+      ]
+    },
+    {
+      "name": "Cemetery_Ancient_Tree_060",
+      "sequences": [
+        "Cemetery_Ancient_Tree_060"
+      ]
+    },
+    {
       "name": "Cemetery_Bell_001",
       "sequences": [
         "Cemetery_Bell_001"
@@ -602,6 +2466,318 @@
       ]
     },
     {
+      "name": "Forgotten_Headstone_005",
+      "sequences": [
+        "Forgotten_Headstone_005"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_006",
+      "sequences": [
+        "Forgotten_Headstone_006"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_007",
+      "sequences": [
+        "Forgotten_Headstone_007"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_008",
+      "sequences": [
+        "Forgotten_Headstone_008"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_009",
+      "sequences": [
+        "Forgotten_Headstone_009"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_010",
+      "sequences": [
+        "Forgotten_Headstone_010"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_011",
+      "sequences": [
+        "Forgotten_Headstone_011"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_012",
+      "sequences": [
+        "Forgotten_Headstone_012"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_013",
+      "sequences": [
+        "Forgotten_Headstone_013"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_014",
+      "sequences": [
+        "Forgotten_Headstone_014"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_015",
+      "sequences": [
+        "Forgotten_Headstone_015"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_016",
+      "sequences": [
+        "Forgotten_Headstone_016"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_017",
+      "sequences": [
+        "Forgotten_Headstone_017"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_018",
+      "sequences": [
+        "Forgotten_Headstone_018"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_019",
+      "sequences": [
+        "Forgotten_Headstone_019"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_020",
+      "sequences": [
+        "Forgotten_Headstone_020"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_021",
+      "sequences": [
+        "Forgotten_Headstone_021"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_022",
+      "sequences": [
+        "Forgotten_Headstone_022"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_023",
+      "sequences": [
+        "Forgotten_Headstone_023"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_024",
+      "sequences": [
+        "Forgotten_Headstone_024"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_025",
+      "sequences": [
+        "Forgotten_Headstone_025"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_026",
+      "sequences": [
+        "Forgotten_Headstone_026"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_027",
+      "sequences": [
+        "Forgotten_Headstone_027"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_028",
+      "sequences": [
+        "Forgotten_Headstone_028"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_029",
+      "sequences": [
+        "Forgotten_Headstone_029"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_030",
+      "sequences": [
+        "Forgotten_Headstone_030"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_031",
+      "sequences": [
+        "Forgotten_Headstone_031"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_032",
+      "sequences": [
+        "Forgotten_Headstone_032"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_033",
+      "sequences": [
+        "Forgotten_Headstone_033"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_034",
+      "sequences": [
+        "Forgotten_Headstone_034"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_035",
+      "sequences": [
+        "Forgotten_Headstone_035"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_036",
+      "sequences": [
+        "Forgotten_Headstone_036"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_037",
+      "sequences": [
+        "Forgotten_Headstone_037"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_038",
+      "sequences": [
+        "Forgotten_Headstone_038"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_039",
+      "sequences": [
+        "Forgotten_Headstone_039"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_040",
+      "sequences": [
+        "Forgotten_Headstone_040"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_041",
+      "sequences": [
+        "Forgotten_Headstone_041"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_042",
+      "sequences": [
+        "Forgotten_Headstone_042"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_043",
+      "sequences": [
+        "Forgotten_Headstone_043"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_044",
+      "sequences": [
+        "Forgotten_Headstone_044"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_045",
+      "sequences": [
+        "Forgotten_Headstone_045"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_046",
+      "sequences": [
+        "Forgotten_Headstone_046"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_047",
+      "sequences": [
+        "Forgotten_Headstone_047"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_048",
+      "sequences": [
+        "Forgotten_Headstone_048"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_049",
+      "sequences": [
+        "Forgotten_Headstone_049"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_050",
+      "sequences": [
+        "Forgotten_Headstone_050"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_051",
+      "sequences": [
+        "Forgotten_Headstone_051"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_052",
+      "sequences": [
+        "Forgotten_Headstone_052"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_053",
+      "sequences": [
+        "Forgotten_Headstone_053"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_054",
+      "sequences": [
+        "Forgotten_Headstone_054"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_055",
+      "sequences": [
+        "Forgotten_Headstone_055"
+      ]
+    },
+    {
+      "name": "Forgotten_Headstone_056",
+      "sequences": [
+        "Forgotten_Headstone_056"
+      ]
+    },
+    {
       "name": "Gothic_Necropolis_Gate_001",
       "sequences": [
         "Gothic_Necropolis_Gate_001"
@@ -650,6 +2826,342 @@
       ]
     },
     {
+      "name": "Noble_Family_Tombstone_005",
+      "sequences": [
+        "Noble_Family_Tombstone_005"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_006",
+      "sequences": [
+        "Noble_Family_Tombstone_006"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_007",
+      "sequences": [
+        "Noble_Family_Tombstone_007"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_008",
+      "sequences": [
+        "Noble_Family_Tombstone_008"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_009",
+      "sequences": [
+        "Noble_Family_Tombstone_009"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_010",
+      "sequences": [
+        "Noble_Family_Tombstone_010"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_011",
+      "sequences": [
+        "Noble_Family_Tombstone_011"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_012",
+      "sequences": [
+        "Noble_Family_Tombstone_012"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_013",
+      "sequences": [
+        "Noble_Family_Tombstone_013"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_014",
+      "sequences": [
+        "Noble_Family_Tombstone_014"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_015",
+      "sequences": [
+        "Noble_Family_Tombstone_015"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_016",
+      "sequences": [
+        "Noble_Family_Tombstone_016"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_017",
+      "sequences": [
+        "Noble_Family_Tombstone_017"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_018",
+      "sequences": [
+        "Noble_Family_Tombstone_018"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_019",
+      "sequences": [
+        "Noble_Family_Tombstone_019"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_020",
+      "sequences": [
+        "Noble_Family_Tombstone_020"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_021",
+      "sequences": [
+        "Noble_Family_Tombstone_021"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_022",
+      "sequences": [
+        "Noble_Family_Tombstone_022"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_023",
+      "sequences": [
+        "Noble_Family_Tombstone_023"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_024",
+      "sequences": [
+        "Noble_Family_Tombstone_024"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_025",
+      "sequences": [
+        "Noble_Family_Tombstone_025"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_026",
+      "sequences": [
+        "Noble_Family_Tombstone_026"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_027",
+      "sequences": [
+        "Noble_Family_Tombstone_027"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_028",
+      "sequences": [
+        "Noble_Family_Tombstone_028"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_029",
+      "sequences": [
+        "Noble_Family_Tombstone_029"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_030",
+      "sequences": [
+        "Noble_Family_Tombstone_030"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_031",
+      "sequences": [
+        "Noble_Family_Tombstone_031"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_032",
+      "sequences": [
+        "Noble_Family_Tombstone_032"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_033",
+      "sequences": [
+        "Noble_Family_Tombstone_033"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_034",
+      "sequences": [
+        "Noble_Family_Tombstone_034"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_035",
+      "sequences": [
+        "Noble_Family_Tombstone_035"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_036",
+      "sequences": [
+        "Noble_Family_Tombstone_036"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_037",
+      "sequences": [
+        "Noble_Family_Tombstone_037"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_038",
+      "sequences": [
+        "Noble_Family_Tombstone_038"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_039",
+      "sequences": [
+        "Noble_Family_Tombstone_039"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_040",
+      "sequences": [
+        "Noble_Family_Tombstone_040"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_041",
+      "sequences": [
+        "Noble_Family_Tombstone_041"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_042",
+      "sequences": [
+        "Noble_Family_Tombstone_042"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_043",
+      "sequences": [
+        "Noble_Family_Tombstone_043"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_044",
+      "sequences": [
+        "Noble_Family_Tombstone_044"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_045",
+      "sequences": [
+        "Noble_Family_Tombstone_045"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_046",
+      "sequences": [
+        "Noble_Family_Tombstone_046"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_047",
+      "sequences": [
+        "Noble_Family_Tombstone_047"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_048",
+      "sequences": [
+        "Noble_Family_Tombstone_048"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_049",
+      "sequences": [
+        "Noble_Family_Tombstone_049"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_050",
+      "sequences": [
+        "Noble_Family_Tombstone_050"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_051",
+      "sequences": [
+        "Noble_Family_Tombstone_051"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_052",
+      "sequences": [
+        "Noble_Family_Tombstone_052"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_053",
+      "sequences": [
+        "Noble_Family_Tombstone_053"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_054",
+      "sequences": [
+        "Noble_Family_Tombstone_054"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_055",
+      "sequences": [
+        "Noble_Family_Tombstone_055"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_056",
+      "sequences": [
+        "Noble_Family_Tombstone_056"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_057",
+      "sequences": [
+        "Noble_Family_Tombstone_057"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_058",
+      "sequences": [
+        "Noble_Family_Tombstone_058"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_059",
+      "sequences": [
+        "Noble_Family_Tombstone_059"
+      ]
+    },
+    {
+      "name": "Noble_Family_Tombstone_060",
+      "sequences": [
+        "Noble_Family_Tombstone_060"
+      ]
+    },
+    {
       "name": "Caretaker_Run",
       "sequences": [
         "Caretaker_Run_N",
@@ -690,10 +3202,69 @@
     }
   ],
   "propTypes": [
+    {"name":"Caretaker_Idle","sprite":"Caretaker_Idle","scale":0.25},
+    {"name":"Caretaker_Run","sprite":"Caretaker_Run","scale":0.25},
+    {"name":"LostSoul_Hover","sprite":"LostSoul_Hover","scale":0.25},
     {"name":"Cemetery_Ancient_Tree_001","sprite":"Cemetery_Ancient_Tree_001","scale":1},
     {"name":"Cemetery_Ancient_Tree_002","sprite":"Cemetery_Ancient_Tree_002","scale":1},
     {"name":"Cemetery_Ancient_Tree_003","sprite":"Cemetery_Ancient_Tree_003","scale":1},
     {"name":"Cemetery_Ancient_Tree_004","sprite":"Cemetery_Ancient_Tree_004","scale":1},
+    {"name":"Cemetery_Ancient_Tree_005","sprite":"Cemetery_Ancient_Tree_005","scale":1},
+    {"name":"Cemetery_Ancient_Tree_006","sprite":"Cemetery_Ancient_Tree_006","scale":1},
+    {"name":"Cemetery_Ancient_Tree_007","sprite":"Cemetery_Ancient_Tree_007","scale":1},
+    {"name":"Cemetery_Ancient_Tree_008","sprite":"Cemetery_Ancient_Tree_008","scale":1},
+    {"name":"Cemetery_Ancient_Tree_009","sprite":"Cemetery_Ancient_Tree_009","scale":1},
+    {"name":"Cemetery_Ancient_Tree_010","sprite":"Cemetery_Ancient_Tree_010","scale":1},
+    {"name":"Cemetery_Ancient_Tree_011","sprite":"Cemetery_Ancient_Tree_011","scale":1},
+    {"name":"Cemetery_Ancient_Tree_012","sprite":"Cemetery_Ancient_Tree_012","scale":1},
+    {"name":"Cemetery_Ancient_Tree_013","sprite":"Cemetery_Ancient_Tree_013","scale":1},
+    {"name":"Cemetery_Ancient_Tree_014","sprite":"Cemetery_Ancient_Tree_014","scale":1},
+    {"name":"Cemetery_Ancient_Tree_015","sprite":"Cemetery_Ancient_Tree_015","scale":1},
+    {"name":"Cemetery_Ancient_Tree_016","sprite":"Cemetery_Ancient_Tree_016","scale":1},
+    {"name":"Cemetery_Ancient_Tree_017","sprite":"Cemetery_Ancient_Tree_017","scale":1},
+    {"name":"Cemetery_Ancient_Tree_018","sprite":"Cemetery_Ancient_Tree_018","scale":1},
+    {"name":"Cemetery_Ancient_Tree_019","sprite":"Cemetery_Ancient_Tree_019","scale":1},
+    {"name":"Cemetery_Ancient_Tree_020","sprite":"Cemetery_Ancient_Tree_020","scale":1},
+    {"name":"Cemetery_Ancient_Tree_021","sprite":"Cemetery_Ancient_Tree_021","scale":1},
+    {"name":"Cemetery_Ancient_Tree_022","sprite":"Cemetery_Ancient_Tree_022","scale":1},
+    {"name":"Cemetery_Ancient_Tree_023","sprite":"Cemetery_Ancient_Tree_023","scale":1},
+    {"name":"Cemetery_Ancient_Tree_024","sprite":"Cemetery_Ancient_Tree_024","scale":1},
+    {"name":"Cemetery_Ancient_Tree_025","sprite":"Cemetery_Ancient_Tree_025","scale":1},
+    {"name":"Cemetery_Ancient_Tree_026","sprite":"Cemetery_Ancient_Tree_026","scale":1},
+    {"name":"Cemetery_Ancient_Tree_027","sprite":"Cemetery_Ancient_Tree_027","scale":1},
+    {"name":"Cemetery_Ancient_Tree_028","sprite":"Cemetery_Ancient_Tree_028","scale":1},
+    {"name":"Cemetery_Ancient_Tree_029","sprite":"Cemetery_Ancient_Tree_029","scale":1},
+    {"name":"Cemetery_Ancient_Tree_030","sprite":"Cemetery_Ancient_Tree_030","scale":1},
+    {"name":"Cemetery_Ancient_Tree_031","sprite":"Cemetery_Ancient_Tree_031","scale":1},
+    {"name":"Cemetery_Ancient_Tree_032","sprite":"Cemetery_Ancient_Tree_032","scale":1},
+    {"name":"Cemetery_Ancient_Tree_033","sprite":"Cemetery_Ancient_Tree_033","scale":1},
+    {"name":"Cemetery_Ancient_Tree_034","sprite":"Cemetery_Ancient_Tree_034","scale":1},
+    {"name":"Cemetery_Ancient_Tree_035","sprite":"Cemetery_Ancient_Tree_035","scale":1},
+    {"name":"Cemetery_Ancient_Tree_036","sprite":"Cemetery_Ancient_Tree_036","scale":1},
+    {"name":"Cemetery_Ancient_Tree_037","sprite":"Cemetery_Ancient_Tree_037","scale":1},
+    {"name":"Cemetery_Ancient_Tree_038","sprite":"Cemetery_Ancient_Tree_038","scale":1},
+    {"name":"Cemetery_Ancient_Tree_039","sprite":"Cemetery_Ancient_Tree_039","scale":1},
+    {"name":"Cemetery_Ancient_Tree_040","sprite":"Cemetery_Ancient_Tree_040","scale":1},
+    {"name":"Cemetery_Ancient_Tree_041","sprite":"Cemetery_Ancient_Tree_041","scale":1},
+    {"name":"Cemetery_Ancient_Tree_042","sprite":"Cemetery_Ancient_Tree_042","scale":1},
+    {"name":"Cemetery_Ancient_Tree_043","sprite":"Cemetery_Ancient_Tree_043","scale":1},
+    {"name":"Cemetery_Ancient_Tree_044","sprite":"Cemetery_Ancient_Tree_044","scale":1},
+    {"name":"Cemetery_Ancient_Tree_045","sprite":"Cemetery_Ancient_Tree_045","scale":1},
+    {"name":"Cemetery_Ancient_Tree_046","sprite":"Cemetery_Ancient_Tree_046","scale":1},
+    {"name":"Cemetery_Ancient_Tree_047","sprite":"Cemetery_Ancient_Tree_047","scale":1},
+    {"name":"Cemetery_Ancient_Tree_048","sprite":"Cemetery_Ancient_Tree_048","scale":1},
+    {"name":"Cemetery_Ancient_Tree_049","sprite":"Cemetery_Ancient_Tree_049","scale":1},
+    {"name":"Cemetery_Ancient_Tree_050","sprite":"Cemetery_Ancient_Tree_050","scale":1},
+    {"name":"Cemetery_Ancient_Tree_051","sprite":"Cemetery_Ancient_Tree_051","scale":1},
+    {"name":"Cemetery_Ancient_Tree_052","sprite":"Cemetery_Ancient_Tree_052","scale":1},
+    {"name":"Cemetery_Ancient_Tree_053","sprite":"Cemetery_Ancient_Tree_053","scale":1},
+    {"name":"Cemetery_Ancient_Tree_054","sprite":"Cemetery_Ancient_Tree_054","scale":1},
+    {"name":"Cemetery_Ancient_Tree_055","sprite":"Cemetery_Ancient_Tree_055","scale":1},
+    {"name":"Cemetery_Ancient_Tree_056","sprite":"Cemetery_Ancient_Tree_056","scale":1},
+    {"name":"Cemetery_Ancient_Tree_057","sprite":"Cemetery_Ancient_Tree_057","scale":1},
+    {"name":"Cemetery_Ancient_Tree_058","sprite":"Cemetery_Ancient_Tree_058","scale":1},
+    {"name":"Cemetery_Ancient_Tree_059","sprite":"Cemetery_Ancient_Tree_059","scale":1},
+    {"name":"Cemetery_Ancient_Tree_060","sprite":"Cemetery_Ancient_Tree_060","scale":1},
     {"name":"Cemetery_Bell_001","sprite":"Cemetery_Bell_001","scale":0.25},
     {"name":"Cemetery_Bell_002","sprite":"Cemetery_Bell_002","scale":0.25},
     {"name":"Cemetery_Bell_003","sprite":"Cemetery_Bell_003","scale":0.25},
@@ -712,136 +3283,296 @@
     {"name":"Forgotten_Headstone_002","class":"Tombstone","sprite":"Forgotten_Headstone_002","scale":0.25},
     {"name":"Forgotten_Headstone_003","class":"Tombstone","sprite":"Forgotten_Headstone_003","scale":0.25},
     {"name":"Forgotten_Headstone_004","class":"Tombstone","sprite":"Forgotten_Headstone_004","scale":0.25},
+    {"name":"Forgotten_Headstone_005","class":"Tombstone","sprite":"Forgotten_Headstone_005","scale":0.25},
+    {"name":"Forgotten_Headstone_006","class":"Tombstone","sprite":"Forgotten_Headstone_006","scale":0.25},
+    {"name":"Forgotten_Headstone_007","class":"Tombstone","sprite":"Forgotten_Headstone_007","scale":0.25},
+    {"name":"Forgotten_Headstone_008","class":"Tombstone","sprite":"Forgotten_Headstone_008","scale":0.25},
+    {"name":"Forgotten_Headstone_009","class":"Tombstone","sprite":"Forgotten_Headstone_009","scale":0.25},
+    {"name":"Forgotten_Headstone_010","class":"Tombstone","sprite":"Forgotten_Headstone_010","scale":0.25},
+    {"name":"Forgotten_Headstone_011","class":"Tombstone","sprite":"Forgotten_Headstone_011","scale":0.25},
+    {"name":"Forgotten_Headstone_012","class":"Tombstone","sprite":"Forgotten_Headstone_012","scale":0.25},
+    {"name":"Forgotten_Headstone_013","class":"Tombstone","sprite":"Forgotten_Headstone_013","scale":0.25},
+    {"name":"Forgotten_Headstone_014","class":"Tombstone","sprite":"Forgotten_Headstone_014","scale":0.25},
+    {"name":"Forgotten_Headstone_015","class":"Tombstone","sprite":"Forgotten_Headstone_015","scale":0.25},
+    {"name":"Forgotten_Headstone_016","class":"Tombstone","sprite":"Forgotten_Headstone_016","scale":0.25},
+    {"name":"Forgotten_Headstone_017","class":"Tombstone","sprite":"Forgotten_Headstone_017","scale":0.25},
+    {"name":"Forgotten_Headstone_018","class":"Tombstone","sprite":"Forgotten_Headstone_018","scale":0.25},
+    {"name":"Forgotten_Headstone_019","class":"Tombstone","sprite":"Forgotten_Headstone_019","scale":0.25},
+    {"name":"Forgotten_Headstone_020","class":"Tombstone","sprite":"Forgotten_Headstone_020","scale":0.25},
+    {"name":"Forgotten_Headstone_021","class":"Tombstone","sprite":"Forgotten_Headstone_021","scale":0.25},
+    {"name":"Forgotten_Headstone_022","class":"Tombstone","sprite":"Forgotten_Headstone_022","scale":0.25},
+    {"name":"Forgotten_Headstone_023","class":"Tombstone","sprite":"Forgotten_Headstone_023","scale":0.25},
+    {"name":"Forgotten_Headstone_024","class":"Tombstone","sprite":"Forgotten_Headstone_024","scale":0.25},
+    {"name":"Forgotten_Headstone_025","class":"Tombstone","sprite":"Forgotten_Headstone_025","scale":0.25},
+    {"name":"Forgotten_Headstone_026","class":"Tombstone","sprite":"Forgotten_Headstone_026","scale":0.25},
+    {"name":"Forgotten_Headstone_027","class":"Tombstone","sprite":"Forgotten_Headstone_027","scale":0.25},
+    {"name":"Forgotten_Headstone_028","class":"Tombstone","sprite":"Forgotten_Headstone_028","scale":0.25},
+    {"name":"Forgotten_Headstone_029","class":"Tombstone","sprite":"Forgotten_Headstone_029","scale":0.25},
+    {"name":"Forgotten_Headstone_030","class":"Tombstone","sprite":"Forgotten_Headstone_030","scale":0.25},
+    {"name":"Forgotten_Headstone_031","class":"Tombstone","sprite":"Forgotten_Headstone_031","scale":0.25},
+    {"name":"Forgotten_Headstone_032","class":"Tombstone","sprite":"Forgotten_Headstone_032","scale":0.25},
+    {"name":"Forgotten_Headstone_033","class":"Tombstone","sprite":"Forgotten_Headstone_033","scale":0.25},
+    {"name":"Forgotten_Headstone_034","class":"Tombstone","sprite":"Forgotten_Headstone_034","scale":0.25},
+    {"name":"Forgotten_Headstone_035","class":"Tombstone","sprite":"Forgotten_Headstone_035","scale":0.25},
+    {"name":"Forgotten_Headstone_036","class":"Tombstone","sprite":"Forgotten_Headstone_036","scale":0.25},
+    {"name":"Forgotten_Headstone_037","class":"Tombstone","sprite":"Forgotten_Headstone_037","scale":0.25},
+    {"name":"Forgotten_Headstone_038","class":"Tombstone","sprite":"Forgotten_Headstone_038","scale":0.25},
+    {"name":"Forgotten_Headstone_039","class":"Tombstone","sprite":"Forgotten_Headstone_039","scale":0.25},
+    {"name":"Forgotten_Headstone_040","class":"Tombstone","sprite":"Forgotten_Headstone_040","scale":0.25},
+    {"name":"Forgotten_Headstone_041","class":"Tombstone","sprite":"Forgotten_Headstone_041","scale":0.25},
+    {"name":"Forgotten_Headstone_042","class":"Tombstone","sprite":"Forgotten_Headstone_042","scale":0.25},
+    {"name":"Forgotten_Headstone_043","class":"Tombstone","sprite":"Forgotten_Headstone_043","scale":0.25},
+    {"name":"Forgotten_Headstone_044","class":"Tombstone","sprite":"Forgotten_Headstone_044","scale":0.25},
+    {"name":"Forgotten_Headstone_045","class":"Tombstone","sprite":"Forgotten_Headstone_045","scale":0.25},
+    {"name":"Forgotten_Headstone_046","class":"Tombstone","sprite":"Forgotten_Headstone_046","scale":0.25},
+    {"name":"Forgotten_Headstone_047","class":"Tombstone","sprite":"Forgotten_Headstone_047","scale":0.25},
+    {"name":"Forgotten_Headstone_048","class":"Tombstone","sprite":"Forgotten_Headstone_048","scale":0.25},
+    {"name":"Forgotten_Headstone_049","class":"Tombstone","sprite":"Forgotten_Headstone_049","scale":0.25},
+    {"name":"Forgotten_Headstone_050","class":"Tombstone","sprite":"Forgotten_Headstone_050","scale":0.25},
+    {"name":"Forgotten_Headstone_051","class":"Tombstone","sprite":"Forgotten_Headstone_051","scale":0.25},
+    {"name":"Forgotten_Headstone_052","class":"Tombstone","sprite":"Forgotten_Headstone_052","scale":0.25},
+    {"name":"Forgotten_Headstone_053","class":"Tombstone","sprite":"Forgotten_Headstone_053","scale":0.25},
+    {"name":"Forgotten_Headstone_054","class":"Tombstone","sprite":"Forgotten_Headstone_054","scale":0.25},
+    {"name":"Forgotten_Headstone_055","class":"Tombstone","sprite":"Forgotten_Headstone_055","scale":0.25},
+    {"name":"Forgotten_Headstone_056","class":"Tombstone","sprite":"Forgotten_Headstone_056","scale":0.25},
     {"name":"Noble_Family_Tombstone_001","class":"Tombstone","sprite":"Noble_Family_Tombstone_001","scale":0.25},
     {"name":"Noble_Family_Tombstone_002","class":"Tombstone","sprite":"Noble_Family_Tombstone_002","scale":0.25},
     {"name":"Noble_Family_Tombstone_003","class":"Tombstone","sprite":"Noble_Family_Tombstone_003","scale":0.25},
-    {"name":"Noble_Family_Tombstone_004","class":"Tombstone","sprite":"Noble_Family_Tombstone_004","scale":0.25}
+    {"name":"Noble_Family_Tombstone_004","class":"Tombstone","sprite":"Noble_Family_Tombstone_004","scale":0.25},
+    {"name":"Noble_Family_Tombstone_005","class":"Tombstone","sprite":"Noble_Family_Tombstone_005","scale":0.25},
+    {"name":"Noble_Family_Tombstone_006","class":"Tombstone","sprite":"Noble_Family_Tombstone_006","scale":0.25},
+    {"name":"Noble_Family_Tombstone_007","class":"Tombstone","sprite":"Noble_Family_Tombstone_007","scale":0.25},
+    {"name":"Noble_Family_Tombstone_008","class":"Tombstone","sprite":"Noble_Family_Tombstone_008","scale":0.25},
+    {"name":"Noble_Family_Tombstone_009","class":"Tombstone","sprite":"Noble_Family_Tombstone_009","scale":0.25},
+    {"name":"Noble_Family_Tombstone_010","class":"Tombstone","sprite":"Noble_Family_Tombstone_010","scale":0.25},
+    {"name":"Noble_Family_Tombstone_011","class":"Tombstone","sprite":"Noble_Family_Tombstone_011","scale":0.25},
+    {"name":"Noble_Family_Tombstone_012","class":"Tombstone","sprite":"Noble_Family_Tombstone_012","scale":0.25},
+    {"name":"Noble_Family_Tombstone_013","class":"Tombstone","sprite":"Noble_Family_Tombstone_013","scale":0.25},
+    {"name":"Noble_Family_Tombstone_014","class":"Tombstone","sprite":"Noble_Family_Tombstone_014","scale":0.25},
+    {"name":"Noble_Family_Tombstone_015","class":"Tombstone","sprite":"Noble_Family_Tombstone_015","scale":0.25},
+    {"name":"Noble_Family_Tombstone_016","class":"Tombstone","sprite":"Noble_Family_Tombstone_016","scale":0.25},
+    {"name":"Noble_Family_Tombstone_017","class":"Tombstone","sprite":"Noble_Family_Tombstone_017","scale":0.25},
+    {"name":"Noble_Family_Tombstone_018","class":"Tombstone","sprite":"Noble_Family_Tombstone_018","scale":0.25},
+    {"name":"Noble_Family_Tombstone_019","class":"Tombstone","sprite":"Noble_Family_Tombstone_019","scale":0.25},
+    {"name":"Noble_Family_Tombstone_020","class":"Tombstone","sprite":"Noble_Family_Tombstone_020","scale":0.25},
+    {"name":"Noble_Family_Tombstone_021","class":"Tombstone","sprite":"Noble_Family_Tombstone_021","scale":0.25},
+    {"name":"Noble_Family_Tombstone_022","class":"Tombstone","sprite":"Noble_Family_Tombstone_022","scale":0.25},
+    {"name":"Noble_Family_Tombstone_023","class":"Tombstone","sprite":"Noble_Family_Tombstone_023","scale":0.25},
+    {"name":"Noble_Family_Tombstone_024","class":"Tombstone","sprite":"Noble_Family_Tombstone_024","scale":0.25},
+    {"name":"Noble_Family_Tombstone_025","class":"Tombstone","sprite":"Noble_Family_Tombstone_025","scale":0.25},
+    {"name":"Noble_Family_Tombstone_026","class":"Tombstone","sprite":"Noble_Family_Tombstone_026","scale":0.25},
+    {"name":"Noble_Family_Tombstone_027","class":"Tombstone","sprite":"Noble_Family_Tombstone_027","scale":0.25},
+    {"name":"Noble_Family_Tombstone_028","class":"Tombstone","sprite":"Noble_Family_Tombstone_028","scale":0.25},
+    {"name":"Noble_Family_Tombstone_029","class":"Tombstone","sprite":"Noble_Family_Tombstone_029","scale":0.25},
+    {"name":"Noble_Family_Tombstone_030","class":"Tombstone","sprite":"Noble_Family_Tombstone_030","scale":0.25},
+    {"name":"Noble_Family_Tombstone_031","class":"Tombstone","sprite":"Noble_Family_Tombstone_031","scale":0.25},
+    {"name":"Noble_Family_Tombstone_032","class":"Tombstone","sprite":"Noble_Family_Tombstone_032","scale":0.25},
+    {"name":"Noble_Family_Tombstone_033","class":"Tombstone","sprite":"Noble_Family_Tombstone_033","scale":0.25},
+    {"name":"Noble_Family_Tombstone_034","class":"Tombstone","sprite":"Noble_Family_Tombstone_034","scale":0.25},
+    {"name":"Noble_Family_Tombstone_035","class":"Tombstone","sprite":"Noble_Family_Tombstone_035","scale":0.25},
+    {"name":"Noble_Family_Tombstone_036","class":"Tombstone","sprite":"Noble_Family_Tombstone_036","scale":0.25},
+    {"name":"Noble_Family_Tombstone_037","class":"Tombstone","sprite":"Noble_Family_Tombstone_037","scale":0.25},
+    {"name":"Noble_Family_Tombstone_038","class":"Tombstone","sprite":"Noble_Family_Tombstone_038","scale":0.25},
+    {"name":"Noble_Family_Tombstone_039","class":"Tombstone","sprite":"Noble_Family_Tombstone_039","scale":0.25},
+    {"name":"Noble_Family_Tombstone_040","class":"Tombstone","sprite":"Noble_Family_Tombstone_040","scale":0.25},
+    {"name":"Noble_Family_Tombstone_041","class":"Tombstone","sprite":"Noble_Family_Tombstone_041","scale":0.25},
+    {"name":"Noble_Family_Tombstone_042","class":"Tombstone","sprite":"Noble_Family_Tombstone_042","scale":0.25},
+    {"name":"Noble_Family_Tombstone_043","class":"Tombstone","sprite":"Noble_Family_Tombstone_043","scale":0.25},
+    {"name":"Noble_Family_Tombstone_044","class":"Tombstone","sprite":"Noble_Family_Tombstone_044","scale":0.25},
+    {"name":"Noble_Family_Tombstone_045","class":"Tombstone","sprite":"Noble_Family_Tombstone_045","scale":0.25},
+    {"name":"Noble_Family_Tombstone_046","class":"Tombstone","sprite":"Noble_Family_Tombstone_046","scale":0.25},
+    {"name":"Noble_Family_Tombstone_047","class":"Tombstone","sprite":"Noble_Family_Tombstone_047","scale":0.25},
+    {"name":"Noble_Family_Tombstone_048","class":"Tombstone","sprite":"Noble_Family_Tombstone_048","scale":0.25},
+    {"name":"Noble_Family_Tombstone_049","class":"Tombstone","sprite":"Noble_Family_Tombstone_049","scale":0.25},
+    {"name":"Noble_Family_Tombstone_050","class":"Tombstone","sprite":"Noble_Family_Tombstone_050","scale":0.25},
+    {"name":"Noble_Family_Tombstone_051","class":"Tombstone","sprite":"Noble_Family_Tombstone_051","scale":0.25},
+    {"name":"Noble_Family_Tombstone_052","class":"Tombstone","sprite":"Noble_Family_Tombstone_052","scale":0.25},
+    {"name":"Noble_Family_Tombstone_053","class":"Tombstone","sprite":"Noble_Family_Tombstone_053","scale":0.25},
+    {"name":"Noble_Family_Tombstone_054","class":"Tombstone","sprite":"Noble_Family_Tombstone_054","scale":0.25},
+    {"name":"Noble_Family_Tombstone_055","class":"Tombstone","sprite":"Noble_Family_Tombstone_055","scale":0.25},
+    {"name":"Noble_Family_Tombstone_056","class":"Tombstone","sprite":"Noble_Family_Tombstone_056","scale":0.25},
+    {"name":"Noble_Family_Tombstone_057","class":"Tombstone","sprite":"Noble_Family_Tombstone_057","scale":0.25},
+    {"name":"Noble_Family_Tombstone_058","class":"Tombstone","sprite":"Noble_Family_Tombstone_058","scale":0.25},
+    {"name":"Noble_Family_Tombstone_059","class":"Tombstone","sprite":"Noble_Family_Tombstone_059","scale":0.25},
+    {"name":"Noble_Family_Tombstone_060","class":"Tombstone","sprite":"Noble_Family_Tombstone_060","scale":0.25}
   ],
   "props": [
     {
-      "type": "Cemetery_Ancient_Tree_001",
-      "pos": {"x":-5.742,"y":5.151},
+      "type": "Caretaker_Idle",
+      "pos": {"x":-32,"y":-32},
       "rot": 0
     },
     {
-      "type": "Cemetery_Ancient_Tree_002",
-      "pos": {"x":-2.3,"y":-1.369},
-      "rot": 0,
-      "scale": 0.7893715930558983
+      "type": "Caretaker_Run",
+      "pos": {"x":-32,"y":-32},
+      "rot": 0
     },
     {
-      "type": "Cemetery_Ancient_Tree_004",
-      "pos": {"x":5.886,"y":0.406},
+      "type": "LostSoul_Hover",
+      "pos": {"x":-32,"y":-32},
       "rot": 0
     },
     {
       "type": "Cemetery_Ancient_Tree_004",
-      "pos": {"x":-8.287,"y":-0.795},
+      "pos": {"x":5.105,"y":3.589},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":-7.29,"y":-8.188},
       "rot": 0,
       "scale": 0.8315591898788319
     },
     {
       "type": "Cemetery_Ancient_Tree_002",
-      "pos": {"x":0.662,"y":5.12},
-      "rot": 0,
-      "scale": 0.7883807442478423
-    },
-    {
-      "type": "Cemetery_Ancient_Tree_002",
-      "pos": {"x":2.207,"y":-3.358},
+      "pos": {"x":4.926,"y":-6.159},
       "rot": 0,
       "scale": 0.8519187972860855
     },
     {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":15.73,"y":5.929},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":17.128,"y":-5.017},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":-17.514,"y":-6.103},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_004",
+      "pos": {"x":-14.934,"y":8.394},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":0.17,"y":11.697},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":-16.47,"y":2.826},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_002",
+      "pos": {"x":11.061,"y":10.03},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_001",
+      "pos": {"x":-12.995,"y":-11.144},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_001",
+      "pos": {"x":17.951,"y":-12.655},
+      "rot": 0
+    },
+    {
       "type": "Cemetery_Ancient_Tree_003",
-      "pos": {"x":-2.825,"y":-5.425},
+      "pos": {"x":0.074,"y":-11.866},
       "rot": 0
     },
     {
-      "type": "Cemetery_Stonewall_and_Boundary_004",
-      "pos": {"x":-2.647,"y":7.185},
+      "type": "Cemetery_Ancient_Tree_003",
+      "pos": {"x":-5.045,"y":9.616},
       "rot": 0
     },
     {
-      "type": "Cemetery_Stonewall_and_Boundary_004",
-      "pos": {"x":-1.882,"y":7.153},
+      "type": "Cemetery_Ancient_Tree_020",
+      "pos": {"x":-9.347,"y":3.422},
+      "rot": 0,
+      "scale": 1.6233853942092016
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_030",
+      "pos": {"x":9.257,"y":-9.421},
+      "rot": 0,
+      "scale": 1.5873237818666133
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_037",
+      "pos": {"x":-8.894,"y":-3.252},
       "rot": 0
     },
     {
-      "type": "Cemetery_Stonewall_and_Boundary_004",
-      "pos": {"x":-1.115,"y":7.144},
+      "type": "Cemetery_Ancient_Tree_045",
+      "pos": {"x":12.295,"y":1.145},
+      "rot": 0,
+      "scale": 1.3972837059787016
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_047",
+      "pos": {"x":-1.79,"y":6.124},
+      "rot": 0,
+      "scale": 1.5533073592272724
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_044",
+      "pos": {"x":-10.283,"y":16.979},
       "rot": 0
     },
     {
-      "type": "Cemetery_Stonewall_and_Boundary_004",
-      "pos": {"x":-0.403,"y":7.175},
+      "type": "Cemetery_Ancient_Tree_044",
+      "pos": {"x":2.511,"y":20.769},
       "rot": 0
     },
     {
-      "type": "Cemetery_Stonewall_and_Boundary_003",
-      "pos": {"x":0.386,"y":7.162},
+      "type": "Cemetery_Ancient_Tree_051",
+      "pos": {"x":-24.847,"y":10.254},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_051",
+      "pos": {"x":24.96,"y":3.768},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_043",
+      "pos": {"x":13.57,"y":23.363},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_043",
+      "pos": {"x":-20.875,"y":-19.489},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_043",
+      "pos": {"x":12.514,"y":-19.66},
       "rot": 0
     }
   ],
   "actors": [
     {
       "type": "Noble_Family_Tombstone_003",
-      "pos": {"x":-1.291,"y":4.678},
+      "pos": {"x":4.011,"y":0.736},
       "rot": 0
     },
     {
-      "type": "Noble_Family_Tombstone_003",
-      "pos": {"x":2.387,"y":1.394},
+      "type": "Forgotten_Headstone_028",
+      "pos": {"x":-0.652,"y":3.426},
       "rot": 0
     },
     {
-      "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":2.008,"y":3.881},
+      "type": "Forgotten_Headstone_048",
+      "pos": {"x":-5.832,"y":1.035},
       "rot": 0
     },
     {
-      "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":-3.856,"y":3.574},
+      "type": "Noble_Family_Tombstone_015",
+      "pos": {"x":2.631,"y":-5.916},
       "rot": 0
     },
     {
-      "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":3.305,"y":-0.262},
-      "rot": 0
-    },
-    {
-      "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":0.907,"y":-3.175},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_004",
-      "pos": {"x":-4.887,"y":0.886},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_004",
-      "pos": {"x":4.163,"y":4.939},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":-7.377,"y":3.839},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":5.381,"y":-2.077},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":-6.301,"y":-2.741},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":-1.177,"y":-1.842},
+      "type": "Noble_Family_Tombstone_030",
+      "pos": {"x":-3.492,"y":-3.786},
       "rot": 0
     }
   ],
@@ -972,6 +3703,6 @@
   },
   "editor": {
     "activeLayer": 1,
-    "view": {"zoom":0.8748475478088603,"scrollLeft":1242,"scrollTop":1303.5,"showGrid":false}
+    "view": {"zoom":0.17662867367877177,"scrollLeft":0,"scrollTop":11,"showGrid":false}
   }
 }
