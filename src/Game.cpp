@@ -36,8 +36,12 @@ constexpr const std::string_view kScorePopupText{ "+1" };
 
 constexpr uint32_t kTextSpritePriority{ 100 };
 
+// Duration of the pre-match phase where "Night X" is displayed.
 constexpr float kPreMatchDuration{ 2.0f };
 constexpr float kPreMatchFadeDuration = kPreMatchDuration / 2;
+
+// Small delay after the target score is reached before showing the post-match screen.
+constexpr float kEndOfMatchDelay{ 2.0f };
 
 Result<Sprite>
 CreateTextSprite(const Level& level,
@@ -254,21 +258,27 @@ Game::TryGetTombstone(const EntityId entityId)
 void
 Game::AddOneToScore()
 {
-    GG_ASSERT(m_LevelState->m_Score < m_LevelState->m_TotalScore,
+    GG_ASSERT(m_LevelState->m_Score < m_LevelState->m_TargetScore,
         "Score exceeds total score: {}/{}",
         m_LevelState->m_Score,
-        m_LevelState->m_TotalScore);
+        m_LevelState->m_TargetScore);
 
     ++m_LevelState->m_Score;
 
     auto scoreLabelResult = CreateScoreLabel(*m_LevelState->m_Level,
         *m_Renderer,
         m_LevelState->m_Score,
-        m_LevelState->m_TotalScore);
+        m_LevelState->m_TargetScore);
 
     if(GG_VERIFYB(scoreLabelResult, "Failed to create score label"))
     {
         m_LevelState->m_ScoreLabel = std::move(*scoreLabelResult);
+    }
+
+    if(m_LevelState->m_Score >= m_LevelState->m_TargetScore && !m_LevelState->m_TargetScoreReached)
+    {
+        m_LevelState->m_TargetScoreReached = true;
+        m_LevelState->m_EndOfMatchDelayTimer.Start(kEndOfMatchDelay);
     }
 }
 
@@ -600,7 +610,7 @@ Game::EnterRunning()
             propTypeDefResult->SpriteName);
     }
 
-    m_LevelState->m_TotalScore = 0;
+    m_LevelState->m_TargetScore = 0;
 
     // Spawn actors
     for(const ActorInstanceDef& actorDef : levelDef.ActorInstDefs)
@@ -625,14 +635,14 @@ Game::EnterRunning()
                 actorTypeDefResult->SpriteName);
 
             // Each tombstone spawns a lost soul, so increment the total score accordingly.
-            ++m_LevelState->m_TotalScore;
+            ++m_LevelState->m_TargetScore;
         }
     }
 
     auto scoreLabelResult = CreateScoreLabel(*m_LevelState->m_Level,
         *m_Renderer,
         m_LevelState->m_Score,
-        m_LevelState->m_TotalScore);
+        m_LevelState->m_TargetScore);
     GG_CHECKB(scoreLabelResult, "Failed to create score label");
 
     m_LevelState->m_ScoreLabel = std::move(*scoreLabelResult);
@@ -666,7 +676,7 @@ Game::EnterPostMatchScreen()
         sizeof(buffer),
         "{}/{} Souls Saved",
         m_LevelState->m_Score,
-        m_LevelState->m_TotalScore);
+        m_LevelState->m_TargetScore);
 
     const std::string_view text(&buffer[0], static_cast<size_t>(len));
 
@@ -818,7 +828,10 @@ Game::TickRunning(float deltaTime)
 
     m_Renderer->SetCameraPos(caretaker.GetPos());
 
-    GG_CHECK(TickMatchTimer(deltaTime));
+    if(!m_LevelState->m_TargetScoreReached)
+    {
+        GG_CHECK(TickMatchTimer(deltaTime));
+    }
 
     GG_CHECK(RenderScore());
     GG_CHECK(RenderMatchTimer());
@@ -826,6 +839,15 @@ Game::TickRunning(float deltaTime)
     if(m_LevelState->m_MatchTimer.IsExpired())
     {
         GG_CHECKB(EnterPostMatchScreen(), "Failed to enter post match screen");
+    }
+    else if(m_LevelState->m_TargetScoreReached)
+    {
+        // Delay before entering the post-match screen after reaching the target score.
+        m_LevelState->m_EndOfMatchDelayTimer.Tick(deltaTime);
+        if(m_LevelState->m_EndOfMatchDelayTimer.IsExpired())
+        {
+            GG_CHECKB(EnterPostMatchScreen(), "Failed to enter post match screen");
+        }
     }
 
     return Result<>::Ok;

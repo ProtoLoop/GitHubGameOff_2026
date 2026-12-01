@@ -321,6 +321,10 @@ entries in `propTypes` and `actorTypes`. Actor placements currently support the
 `Tombstone` class. Unsupported classes are logged and skipped. Missing definitions
 or failures to create supported entities stop the application when gameplay starts.
 
+Gameplay ends when the match timer expires or all souls have been saved. Saving
+the final soul freezes the match timer and starts a two-second delay before the
+post-match screen appears.
+
 In debug builds, F2 ends gameplay and opens the post-match screen. A key or mouse
 button press there loads the next level, wrapping to the first after the last
 level. The transition despawns the previous level's entities before releasing

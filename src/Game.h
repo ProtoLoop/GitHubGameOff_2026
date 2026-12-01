@@ -34,10 +34,10 @@ public:
     static constexpr std::array<float, kNumLevels> kMatchDurations //
         {
             60.0f,
-            60.0f,
-            60.0f,
-            60.0f,
-            60.0f,
+            80.0f,
+            120.0f,
+            150.0f,
+            180.0f,
         };
 
     Game() = delete;
@@ -252,9 +252,12 @@ private:
         std::optional<Sprite> m_MatchTimerLabel;
 
         uint32_t m_Score{ 0 };
-        uint32_t m_TotalScore{ 0 };
+        uint32_t m_TargetScore{ 0 };
         uint32_t m_MatchTimerValue{ 0 };
         CountdownTimer m_MatchTimer;
+        CountdownTimer m_EndOfMatchDelayTimer;
+
+        bool m_TargetScoreReached{ false };
     };
 
     std::unique_ptr<LevelState> m_LevelState;
