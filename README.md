@@ -21,5 +21,5 @@ Controls:
 
 Playable at:
 
-- [GraveyardShift itch.io](https://protoloop.itch.io/graveyard-shift)
-- [GraveyardShift github](https://protoloop.github.io/GitHubGameOff_2026/)
+- [https://protoloop.itch.io/graveyard-shift](https://protoloop.itch.io/graveyard-shift)
+- [https://protoloop.github.io/GitHubGameOff_2026](https://protoloop.github.io/GitHubGameOff_2026/)
