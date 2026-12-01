@@ -1,6 +1,6 @@
 {
   "format": "mosaic",
-  "version": 30,
+  "version": 31,
   "gridSize": 64,
   "tileSheets": [
     "/assets/tiles/coast_sand_rocks_02_diff_1k.png",
@@ -3665,6 +3665,16 @@
       "type": "Noble_Family_Tombstone_004",
       "pos": {"x":-2.13,"y":6.386},
       "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_023",
+      "pos": {"x":7.102,"y":5.554},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_001",
+      "pos": {"x":-8.902,"y":-2.073},
+      "rot": 0
     }
   ],
   "layers": [
@@ -3796,6 +3806,6 @@
   },
   "editor": {
     "activeLayer": 1,
-    "view": {"zoom":0.24324025050087217,"scrollLeft":60.5,"scrollTop":150.5,"showGrid":false}
+    "view": {"zoom":0.4613004841522509,"scrollLeft":485,"scrollTop":598.5,"showGrid":false}
   }
 }

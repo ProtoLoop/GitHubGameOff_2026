@@ -1,6 +1,6 @@
 {
   "format": "mosaic",
-  "version": 30,
+  "version": 31,
   "gridSize": 64,
   "tileSheets": [
     "/assets/tiles/coast_sand_rocks_02_diff_1k.png",
@@ -3592,7 +3592,7 @@
     },
     {
       "type": "Noble_Family_Tombstone_033",
-      "pos": {"x":-2.543,"y":1.02},
+      "pos": {"x":-4.846,"y":-0.848},
       "rot": 0
     },
     {
@@ -3618,6 +3618,16 @@
     {
       "type": "Forgotten_Headstone_009",
       "pos": {"x":-3.111,"y":7.377},
+      "rot": 0
+    },
+    {
+      "type": "Forgotten_Headstone_014",
+      "pos": {"x":2.008,"y":-3.353},
+      "rot": 0
+    },
+    {
+      "type": "Noble_Family_Tombstone_009",
+      "pos": {"x":0.513,"y":6.102},
       "rot": 0
     }
   ],

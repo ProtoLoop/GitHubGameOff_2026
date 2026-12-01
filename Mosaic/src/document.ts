@@ -334,11 +334,13 @@ export function validateDocument(project: ProjectDocument): void
         }
         if(asset.kind !== "prop"
             || !Number.isSafeInteger(asset.width) || !Number.isSafeInteger(asset.height)
-            || asset.width < 1 || asset.height < 1 || asset.width > 4096 || asset.height > 4096
-            || !Number.isFinite(asset.pivotX) || asset.pivotX < 0 || asset.pivotX > 1
-            || !Number.isFinite(asset.pivotY) || asset.pivotY < 0 || asset.pivotY > 1)
+            || asset.width < 1 || asset.height < 1 || asset.width > 4096 || asset.height > 4096)
         {
             fail("invalid prop image");
+        }
+        if(!Number.isFinite(asset.pivotX) || !Number.isFinite(asset.pivotY))
+        {
+            fail("invalid sequence pivot: components must be finite numbers");
         }
         const rect = asset.srcRect;
         if(!rect || !Number.isSafeInteger(rect.x) || !Number.isSafeInteger(rect.y)

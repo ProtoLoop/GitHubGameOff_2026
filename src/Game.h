@@ -33,11 +33,11 @@ public:
 
     static constexpr std::array<float, kNumLevels> kMatchDurations //
         {
-            15.0f,
-            15.0f,
-            15.0f,
-            15.0f,
-            15.0f,
+            60.0f,
+            60.0f,
+            50.0f,
+            40.0f,
+            30.0f,
         };
 
     Game() = delete;
@@ -178,7 +178,7 @@ private:
     void RemoveCollidable(const EntityId entityId);
 
     Result<> RenderTitle();
-    Result<> RenderPressAny();
+    Result<> RenderConfirmationPrompt();
     Result<> RenderScore();
     Result<> RenderPreMatch();
     Result<> RenderPostMatch();
@@ -246,7 +246,7 @@ private:
         BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
         std::optional<Sprite> m_TitleLabel;
-        std::optional<Sprite> m_PressAnyLabel;
+        std::optional<Sprite> m_ConfirmationPromptLabel;
         std::optional<Sprite> m_PreMatchLabel;
         std::optional<Sprite> m_ScoreLabel;
         std::optional<Sprite> m_ScorePopupLabel;

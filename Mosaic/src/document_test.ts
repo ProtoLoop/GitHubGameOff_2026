@@ -165,19 +165,19 @@ Deno.test("prop decoding accepts rectangular alpha images and releases temporary
     }
 });
 
-Deno.test("sequence metadata validates normalized pivots", () => {
+Deno.test("sequence metadata accepts finite pivots outside the frame", () => {
     const project = createDocument([asset("tile")], [asset("mask")]);
     const image: SpriteSequence = { kind: "prop", id: "assets/props/a.png", label: "a",
         blob: new Blob(), url: "", width: 80, height: 20, image: {} as CanvasImageSource,
         srcRect: { x: 0, y: 0, w: 80, h: 20 },
         pivotX: 0.5, pivotY: 0.5, collisionRects: [] };
-    for(const pivot of [0, 0.5, 1])
+    for(const pivot of [-2, -0.01, 0, 0.5, 1, 1.3, 2])
     {
         project.sequences = [{ ...image, pivotX: pivot, pivotY: pivot }];
         validateDocument(project);
     }
     for(const fields of [
-        ...["pivotX", "pivotY"].flatMap((key) => [-0.01, 1.01, NaN, Infinity, -Infinity].map((value) => ({ [key]: value })))
+        ...["pivotX", "pivotY"].flatMap((key) => [NaN, Infinity, -Infinity].map((value) => ({ [key]: value })))
     ])
     {
         project.sequences = [{ ...image, ...fields }];

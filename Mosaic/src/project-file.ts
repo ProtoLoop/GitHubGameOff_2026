@@ -36,7 +36,7 @@ export function writeProject(project: ProjectDocument): Promise<Blob>
 {
     validateDocument(project);
     const blob = new Blob([formatJson({
-        format: "mosaic", version: 30,
+        format: "mosaic", version: 31,
         gridSize: project.gridSize,
         tileSheets: project.tileSheets.map((sheet) => "/" + sheet.id),
         maskSheets: project.masks.map((sheet) => "/" + sheet.id),
@@ -124,14 +124,14 @@ function numberOrDefault(value: unknown, fallback: number): number
 export async function projectTexturePaths(blob: Blob): Promise<string[]>
 {
     const data = object(JSON.parse(await blob.text()));
-    if(data.format !== "mosaic" || data.version !== 30) { throw new Error("Unsupported Mosaic project format/version"); }
+    if(data.format !== "mosaic" || data.version !== 31) { throw new Error("Unsupported Mosaic project format/version"); }
     return [...new Set(list(data.sequences, 0, 256).map((entry) => assetId(object(entry).texPath)))];
 }
 
 export async function readProject(blob: Blob, available: readonly (ImageAsset | SpriteSequence)[]): Promise<ProjectDocument>
 {
     const data = object(JSON.parse(await blob.text()));
-    if(data.format !== "mosaic" || data.version !== 30)
+    if(data.format !== "mosaic" || data.version !== 31)
     {
         throw new Error("Unsupported Mosaic project format/version");
     }

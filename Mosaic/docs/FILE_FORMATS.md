@@ -34,7 +34,7 @@ for discovery and level selection. The editor writes level JSON, never images.
 
 ## Level JSON
 
-The container has `format: "mosaic"` and `version: 30`. Only version 30 is supported.
+The container has `format: "mosaic"` and `version: 31`. Only version 31 is supported.
 Older versions are rejected. There is no migration loader.
 
 Saves use two-space indentation, with small objects containing only scalar values
@@ -83,7 +83,7 @@ This example has one base layer and no objects.
 ```json
 {
   "format": "mosaic",
-  "version": 30,
+  "version": 31,
   "gridSize": 64,
   "tileSheets": ["/assets/tiles/grass.png"],
   "maskSheets": ["/assets/masks/alpha.png"],
@@ -134,14 +134,15 @@ within one texture.
 | `texPath` | Required | Project-root image path under `/assets/` |
 | `srcRect` | Full texture | Texture region containing frames |
 | `size` | One frame covering `srcRect` | Frame width and height in pixels |
-| `pivot` | Each omitted component is `0.5` | Normalized pivot within one frame |
+| `pivot` | Each omitted component is `0.5` | Pivot in normalized frame coordinates |
 | `tint` | White: all components `1` | RGBA multipliers |
 | `collisionRects` | `[]` | Rectangles normalized to one frame |
 
 Each sequence entry requires `texPath`, a project-root image path under
 `/assets/`. Existing levels load only referenced sequence textures. Automatic discovery
-is limited to `/assets/props/` when creating a new level without a JSON file. `pivot.x` and `pivot.y` are finite numbers between 0 and 1, inclusive,
-measured from one frame's upper-left `(0, 0)` to its lower-right `(1, 1)`. Each
+is limited to `/assets/props/` when creating a new level without a JSON file. `pivot.x` and `pivot.y` accept any finite number, including negative values and values above 1,
+measured from one frame's upper-left `(0, 0)` to its lower-right `(1, 1)`. Values outside
+that range place the pivot outside the frame. Each
 omitted pivot component defaults to `0.5`. Explicit `null` values are invalid. Saves
 write `name`, `texPath`, `srcRect`, `pivot`, `tint`, and `collisionRects` explicitly. An omitted `pivot`
 uses both default components. Newly discovered prop images use the same defaults.
@@ -365,7 +366,7 @@ that browser memory, numeric precision, or filesystem constraints are unlimited.
 
 | Item | Limit |
 | --- | --- |
-| Supported format | `format: "mosaic"`, version 30 only |
+| Supported format | `format: "mosaic"`, version 31 only |
 | Map dimensions | Square, 2–512 cells per side, powers of two only |
 | Cell dimensions | Fixed at 64×64 world pixels |
 | Layers | 1–256, including the base |
@@ -394,7 +395,7 @@ that browser memory, numeric precision, or filesystem constraints are unlimited.
 | Source rectangle `w`, `h` | Positive integers. The complete rectangle must fit inside the texture |
 | Frame `size.w`, `size.h` | Positive integers no larger than the corresponding source-rectangle dimension |
 | Frames per sequence | Derived as `floor(srcRect.w / size.w) * floor(srcRect.h / size.h)`, with no separate count cap. Incomplete edge frames are ignored |
-| Sequence pivot components | Finite numbers from 0 to 1 |
+| Sequence pivot components | Any finite numbers, including values outside 0–1 |
 | Tint components `r`, `g`, `b`, `a` | Finite, nonnegative numbers, with no upper cap beyond finiteness |
 | Collision rectangles per sequence | No explicit count cap |
 | Collision rectangle `x`, `y` | Any finite numbers. Coordinates may extend outside the frame |

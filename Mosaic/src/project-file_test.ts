@@ -26,7 +26,7 @@ Deno.test("sparse occupancy round-trips with identical derived rendering choices
     const blob = await writeProject(project);
     assert.equal(blob.type, "application/json");
     const text = await blob.text();
-    assert(text.includes('\n  "version": 30,'));
+    assert(text.includes('\n  "version": 31,'));
     assert(!text.includes("image bytes"));
     const data = JSON.parse(text);
     assert.deepEqual(Object.keys(data), ["format", "version", "gridSize", "tileSheets", "maskSheets", "maskMode", "sequences", "sprites", "propTypes", "actorTypes", "props", "actors", "layers", "editor"]);
@@ -309,7 +309,8 @@ Deno.test("prop metadata defaults independently and round-trips without mutating
     project.placements = [{ id: 0, definition: project.propTypes[0], x: 1, y: 2, rotation: 90 }];
     project.nextPlacementId = 1;
     const data = JSON.parse(await (await writeProject(project)).text());
-    for(const fields of [{}, { pivotX: 0 }, { pivotY: 1 }, { pivotX: 0.25, pivotY: 1 }])
+    for(const fields of [{}, { pivotX: 0 }, { pivotY: 1 }, { pivotX: 0.25, pivotY: 1 },
+        { pivotX: -0.5, pivotY: 1.3 }, { pivotX: 2, pivotY: -1 }])
     {
         data.sequences = [{ texPath: "/" + asset.id, pivot: { x: fields.pivotX, y: fields.pivotY } }];
         const loaded = await readProject(new Blob([JSON.stringify(data)]), [tile, mask, extra, asset]);
@@ -327,7 +328,7 @@ Deno.test("prop metadata defaults independently and round-trips without mutating
         assert.deepEqual(JSON.parse(await (await writeProject(again)).text()), JSON.parse(await saved.text()));
     }
     for(const entry of [asset.id, {}, null, { texPath: "/" + tile.id }, { texPath: 42 },
-        ...["x", "y"].flatMap((key) => [-0.01, 1.01, null, "0.5", true].map((value) => ({ texPath: "/" + asset.id, pivot: { [key]: value } })))])
+        ...["x", "y"].flatMap((key) => [null, "0.5", true].map((value) => ({ texPath: "/" + asset.id, pivot: { [key]: value } })))])
     {
         data.sequences = [entry];
         await assert.rejects(() => readProject(new Blob([JSON.stringify(data)]), [tile, mask, asset]));
@@ -417,7 +418,7 @@ Deno.test("variable map sizes round-trip and enforce size-specific sparse indice
         project.nextPlacementId = 1;
         const blob = await writeProject(project);
         const data = JSON.parse(await blob.text());
-        assert.equal(data.version, 30);
+        assert.equal(data.version, 31);
         assert.deepEqual(data.layers[1].cells, [size * size - 1]);
         const loaded = await readProject(blob, [tile, mask, asset]);
         assert.equal(loaded.gridSize, size);

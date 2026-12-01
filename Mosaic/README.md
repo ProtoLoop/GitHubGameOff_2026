@@ -28,7 +28,7 @@ Masks use the [4×4 coverage layout](../docs/COVERAGE_MASKS.md). The sample
 Project2 contains 48 sequences grouped into 27 sprites: 24 static sprites and
 three directional actor sprites. The referenced actor textures are present in the
 project. There is no fallback to repository-level assets.
-Mosaic reads and writes version 30 only, with no migration support. Existing
+Mosaic reads and writes version 31 only, with no migration support. Existing
 level files from earlier versions cannot be opened by this version. A project without any level files starts a new `level.json`. Level files may be named
 `level.json`, `level1.json`, `level2.json`, and so on, sharing the project asset folders.
 
@@ -200,7 +200,7 @@ See [File formats](docs/FILE_FORMATS.md) for JSON,
 [Editor behavior](docs/EDITOR_BEHAVIOR.md) for editing rules, and
 [Project I/O](docs/PROJECT_IO.md) for discovery and HTTP persistence.
 
-Mosaic reads and writes version 30 only, without migration support. The game loads
+Mosaic reads and writes version 31 only, without migration support. The game loads
 prop and actor placements from their type catalogs. Actors currently support the
 `Tombstone` class. Unsupported classes are logged and skipped. See the
 [runtime boundary](../docs/development.md#runtime-boundary) for details.

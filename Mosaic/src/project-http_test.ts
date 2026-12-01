@@ -130,7 +130,7 @@ Deno.test("explicit sequence textures load once within the project root and fail
     const folder = "http://localhost/project/";
     const texture = folder + "assets/props/actor%20%23.png";
     const data = {
-        format: "mosaic", version: 30, gridSize: 2,
+        format: "mosaic", version: 31, gridSize: 2,
         tileSheets: ["/assets/tiles/tile.png"], maskSheets: ["/assets/masks/mask.png"], maskMode: "random",
         layers: [{ sheet: 0, cells: [] }], props: [], actors: [], propTypes: [], actorTypes: [],
         sprites: [{ name: "Actor", sequences: ["Walk", "Idle"] }],

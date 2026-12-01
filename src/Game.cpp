@@ -31,7 +31,9 @@ constexpr float kMediumOutlineThickness{ 5.0f };
 constexpr glm::vec4 kTextColor{ Colors::kPaleLavender };
 
 constexpr const std::string_view kTitleText{ "Graveyard Shift" };
-constexpr const std::string_view kPressAnyText{ "Click or press any key" };
+constexpr const std::string_view kStartText{ "Start" };
+constexpr const std::string_view kTryAgainText{ "Try Again" };
+constexpr const std::string_view kContinueText{ "Continue" };
 constexpr const std::string_view kScorePopupText{ "+1" };
 
 constexpr uint32_t kTextSpritePriority{ 100 };
@@ -89,12 +91,12 @@ CreateTitleLabel(const Level& level, Renderer& renderer)
 }
 
 Result<Sprite>
-CreatePressAnyLabel(const Level& level, Renderer& renderer)
+CreateConfirmationPromptLabel(const Level& level, Renderer& renderer, const std::string_view text)
 {
     return CreateTextSprite(level,
         renderer,
         kFontName_MainFont,
-        kPressAnyText,
+        text,
         kMediumFontSize,
         kTextColor,
         kMediumOutlineThickness);
@@ -483,10 +485,15 @@ Game::NextLevel()
     if(GG_VERIFYB(Stage::PostMatchScreen == m_Stage,
            "NextLevel called when not in post match screen"))
     {
-        m_CurrentLevel = m_CurrentLevel + 1;
-        if(m_CurrentLevel >= kNumLevels)
+        const bool won = m_LevelState->m_Score >= m_LevelState->m_TargetScore;
+
+        if(won)
         {
-            m_CurrentLevel = 0;
+            m_CurrentLevel = m_CurrentLevel + 1;
+            if(m_CurrentLevel >= kNumLevels)
+            {
+                m_CurrentLevel = 0;
+            }
         }
 
         GG_CHECK(EnterParsingLevel());
@@ -546,10 +553,6 @@ Game::EnterLoadingLevel()
 Result<>
 Game::EnterPreGame()
 {
-    auto pressAnyLabelResult = CreatePressAnyLabel(*m_LevelState->m_Level, *m_Renderer);
-    GG_CHECKB(pressAnyLabelResult, "Failed to create press any label");
-    m_LevelState->m_PressAnyLabel = std::move(*pressAnyLabelResult);
-
     GG_CHECK(QueueSpawnAmbientAudio(), "Failed to spawn ambient audio");
 
     if(!m_ShowedTitleScreen)
@@ -571,6 +574,11 @@ Game::EnterTitleScreen()
     auto titleLabelResult = CreateTitleLabel(*m_LevelState->m_Level, *m_Renderer);
     GG_CHECKB(titleLabelResult, "Failed to create title label");
     m_LevelState->m_TitleLabel = std::move(*titleLabelResult);
+
+    auto confLabelResult =
+        CreateConfirmationPromptLabel(*m_LevelState->m_Level, *m_Renderer, kStartText);
+    GG_CHECKB(confLabelResult, "Failed to create confirmation prompt label");
+    m_LevelState->m_ConfirmationPromptLabel = std::move(*confLabelResult);
 
     // Clear input that might have accumulated during loading.
     m_Input->Reset();
@@ -700,6 +708,15 @@ Game::EnterPostMatchScreen()
     GG_CHECKB(labelResult, "Failed to create post match label");
     m_LevelState->m_PostMatchLabel = std::move(*labelResult);
 
+    const bool won = m_LevelState->m_Score >= m_LevelState->m_TargetScore;
+
+    const std::string_view confText = won ? kContinueText : kTryAgainText;
+
+    auto confLabelResult =
+        CreateConfirmationPromptLabel(*m_LevelState->m_Level, *m_Renderer, confText);
+    GG_CHECKB(confLabelResult, "Failed to create confirmation prompt label");
+    m_LevelState->m_ConfirmationPromptLabel = std::move(*confLabelResult);
+
     m_Stage = Stage::PostMatchScreen;
 
     return Result<>::Ok;
@@ -770,7 +787,7 @@ Game::TickTitleScreen(float /*deltaTime*/)
     else
     {
         GG_CHECK(RenderTitle());
-        GG_CHECK(RenderPressAny());
+        GG_CHECK(RenderConfirmationPrompt());
     }
 
     return Result<>::Ok;
@@ -887,7 +904,7 @@ Game::TickPostMatchScreen(float /*deltaTime*/)
     else
     {
         GG_CHECK(RenderPostMatch());
-        GG_CHECK(RenderPressAny());
+        GG_CHECK(RenderConfirmationPrompt());
     }
 
     return Result<>::Ok;
@@ -1044,11 +1061,11 @@ Game::RenderTitle()
 }
 
 Result<>
-Game::RenderPressAny()
+Game::RenderConfirmationPrompt()
 {
-    GG_CHECKB(m_LevelState->m_PressAnyLabel, "Press any label not available");
+    GG_CHECKB(m_LevelState->m_ConfirmationPromptLabel, "Confirmation label not available");
 
-    const SpriteFrame spriteFrame = m_LevelState->m_PressAnyLabel->GetFrame(0.0f, Angle{});
+    const SpriteFrame spriteFrame = m_LevelState->m_ConfirmationPromptLabel->GetFrame(0.0f, Angle{});
 
     const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
 
@@ -1065,7 +1082,7 @@ Game::RenderPressAny()
         };
 
     GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
-        "Failed to queue press any label");
+        "Failed to queue confirmation label");
 
     return Result<>::Ok;
 }

@@ -38,6 +38,21 @@ Deno.test("picking follows scaled rectangles rotated about non-center pivots", (
     assert.deepEqual(propsInBox([anchored], { start: { x: -0.01, y: -0.01 }, end: { x: 0.01, y: 0.01 } }), [prop.id]);
 });
 
+Deno.test("external pivots preserve scaled bounds and rotated picking", () => {
+    const sequence = { ...asset, pivotX: -0.5, pivotY: 1.5 };
+    const placed = { ...prop, x: 0, y: 0, rotation: 90,
+        definition: { ...prop.definition, scale: 2, sprite: { name: "External", sequences: [sequence] } } };
+    assert.deepEqual(placementImageRect(placed), { x: 80, y: -60, width: 160, height: 40 });
+    // Rotated artwork occupies X [20, 60], Y [80, 240] in screen pixels.
+    assert.equal(hitProp([placed], 40 / 64, -160 / 64), placed);
+    assert.equal(hitProp([placed], 0, 0), null);
+    for(const [x, y] of [[19, 160], [61, 160], [40, 79], [40, 241]])
+    {
+        assert.equal(hitProp([placed], x / 64, -y / 64), null);
+    }
+    assert.equal(scaleHandles(placed).length, 4);
+});
+
 Deno.test("pointer conversion matches centered Y-up cells and reverses the drawing transform", () => {
     for(const size of [2, 4, 64, 512])
     {

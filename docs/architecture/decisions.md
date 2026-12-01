@@ -1434,3 +1434,18 @@ This changes the editor's asset discovery policy, not the serialized layout or
 interpretation of saved entries. The format remains version 30. See
 [Project I/O](../../Mosaic/docs/PROJECT_IO.md#asset-discovery) for loading behavior
 and [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences) for sequence fields.
+
+
+## Mosaic pivots outside sprite frames
+
+Date: 2026-12-01. Status: Accepted.
+
+Version 31 accepts any finite sequence pivot component, including negative values
+and values above 1. Coordinates remain relative to one frame, with `(0, 0)` at
+the upper-left and `(1, 1)` at the lower-right. This lets artwork use anchors
+outside its frame without changing rendering or placement transforms.
+
+Mosaic reads and writes version 31 only, without migration support. This
+supersedes version 30 support in [Mosaic type-owned scales](#mosaic-type-owned-scales)
+and the previous 0–1 pivot restriction. See
+[sequence fields](../../Mosaic/docs/FILE_FORMATS.md#sequences).
