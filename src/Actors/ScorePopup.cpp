@@ -8,6 +8,7 @@ namespace
 
 constexpr float kFadeDuration = 1.0f;
 constexpr float kSpeed = 2.0f;  // cells per second
+constexpr uint32_t kRenderPriority = 1;
 
 } // namespace
 
@@ -52,8 +53,6 @@ ScorePopup::Tick(const float deltaTime, Game& game)
 Result<>
 ScorePopup::Render(Renderer& renderer) const
 {
-    constexpr uint32_t kRenderPriority = 1;
-
     SpriteFrame spriteFrame = GetSpriteFrame();
 
     // The default pivot is the top-left corner, so we adjust it to be centered horizontally and at

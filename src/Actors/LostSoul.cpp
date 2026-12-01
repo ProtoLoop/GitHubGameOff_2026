@@ -14,6 +14,15 @@ constexpr float kAnimPeriod = 1.0f;
 constexpr float kFlashSpawnTime = 0.25f;
 constexpr float kFadeInTime = 1.5f;
 
+constexpr float kMinIdleTime = 1.0f;
+constexpr float kMaxIdleTime = 3.0f;
+
+constexpr float kMinMoveTime = 1.0f;
+constexpr float kMaxMoveTime = 3.0f;
+
+constexpr float kMinTurnTime = 0.1f;
+constexpr float kMaxTurnTime = 0.3f;
+
 // Make lost souls translucent
 constexpr float tintAlpha = 0.4f;
 
@@ -138,9 +147,6 @@ LostSoul::EnterFadingIn(Game& /*game*/)
 void
 LostSoul::EnterIdle(Game& game)
 {
-    constexpr float kMinIdleTime = 1.0f;
-    constexpr float kMaxIdleTime = 3.0f;
-
     const float idleTime = game.GetEntityRng().NextInRange(kMinIdleTime, kMaxIdleTime);
 
     m_State = State::Idle;
@@ -153,9 +159,6 @@ LostSoul::EnterIdle(Game& game)
 void
 LostSoul::EnterMoving(Game& game)
 {
-    constexpr float kMinMoveTime = 1.0f;
-    constexpr float kMaxMoveTime = 3.0f;
-
     const float moveTime = game.GetEntityRng().NextInRange(kMinMoveTime, kMaxMoveTime);
 
     m_State = State::Moving;
@@ -168,9 +171,6 @@ LostSoul::EnterMoving(Game& game)
 void
 LostSoul::EnterTurning(Game& game)
 {
-    constexpr float kMinTurnTime = 0.1f;
-    constexpr float kMaxTurnTime = 0.3f;
-
     const float turnTime = game.GetEntityRng().NextInRange(kMinTurnTime, kMaxTurnTime);
 
     m_TurnDir = game.GetEntityRng().NextBool(0.5f) ? 1.0f : -1.0f;

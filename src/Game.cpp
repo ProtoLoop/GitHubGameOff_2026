@@ -41,7 +41,7 @@ constexpr float kPreMatchDuration{ 2.0f };
 constexpr float kPreMatchFadeDuration = kPreMatchDuration / 2;
 
 // Small delay after the target score is reached before showing the post-match screen.
-constexpr float kEndOfMatchDelay{ 2.0f };
+constexpr float kEndOfMatchDelay{ 1.5f };
 
 Result<Sprite>
 CreateTextSprite(const Level& level,
@@ -589,6 +589,9 @@ Game::EnterPreMatchScreen()
     m_LevelState->m_PreMatchLabel = std::move(*labelResult);
 
     m_PreMatchTimer.Start(kPreMatchDuration);
+
+    // Clear input left over from post match screen.
+    m_Input->Reset();
 
     m_Stage = Stage::PreMatchScreen;
 
@@ -1201,12 +1204,10 @@ Game::Render()
 void
 Game::QueueFrameRect(const SpriteFrame& spriteFrame, const Transform2D& transform)
 {
-    static constexpr glm::vec4 kYellow{ 1, 1, 0, 1 };
-
     const Rectf drawRect =
         (Rectf{ spriteFrame.GetSize() } - spriteFrame.GetPivot()) * transform.Scale;
 
-    if(!m_Renderer->QueueRectangle(drawRect, transform, kYellow))
+    if(!m_Renderer->QueueRectangle(drawRect, transform, Colors::kYellow))
     {
         GG_ERROR("Failed to queue rectangle for prop");
     }
@@ -1215,13 +1216,11 @@ Game::QueueFrameRect(const SpriteFrame& spriteFrame, const Transform2D& transfor
 void
 Game::QueueCollisionRects(const SpriteFrame& spriteFrame, const Transform2D& transform)
 {
-    static constexpr glm::vec4 kMagenta{ 1, 0, 1, 1 };
-
     for(const Rectf colRect : spriteFrame.GetCollisionRects())
     {
         const Rectf drawRect = colRect * transform.Scale;
 
-        if(!m_Renderer->QueueRectangle(drawRect, transform, kMagenta))
+        if(!m_Renderer->QueueRectangle(drawRect, transform, Colors::kMagenta))
         {
             GG_ERROR("Failed to queue rectangle for prop collision rect");
             break;

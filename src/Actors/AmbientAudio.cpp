@@ -20,6 +20,24 @@ constexpr const std::string_view kAudioClipName_Peacock2{ "Peacock2" };
 constexpr const std::string_view kAudioClipName_Dog1{ "Dog1" };
 constexpr const std::string_view kAudioClipName_Rooster1{ "Rooster1" };
 
+constexpr std::string_view kClipNames[] //
+    {
+        kAudioClipName_Crickets,
+        kAudioClipName_Crow1,
+        kAudioClipName_Crow2,
+        kAudioClipName_Owl1,
+        kAudioClipName_Owl2,
+        kAudioClipName_Owl3,
+        kAudioClipName_Wolf1,
+        kAudioClipName_Wolf2,
+        kAudioClipName_Wolf3,
+        kAudioClipName_Wolf4,
+        kAudioClipName_Peacock1,
+        kAudioClipName_Peacock2,
+        kAudioClipName_Dog1,
+        kAudioClipName_Rooster1,
+    };
+
 constexpr float kCrowMinInterval{ 10.0f };
 constexpr float kCrowMaxInterval{ 15.0f };
 constexpr float kOwlMinInterval{ 15.0f };
@@ -50,29 +68,11 @@ AmbientAudio::Create(Game& game)
 {
     const Level& level = game.GetLevel();
 
-    constexpr std::string_view clipNames[] //
-        {
-            kAudioClipName_Crickets,
-            kAudioClipName_Crow1,
-            kAudioClipName_Crow2,
-            kAudioClipName_Owl1,
-            kAudioClipName_Owl2,
-            kAudioClipName_Owl3,
-            kAudioClipName_Wolf1,
-            kAudioClipName_Wolf2,
-            kAudioClipName_Wolf3,
-            kAudioClipName_Wolf4,
-            kAudioClipName_Peacock1,
-            kAudioClipName_Peacock2,
-            kAudioClipName_Dog1,
-            kAudioClipName_Rooster1,
-        };
+    const AudioClip* clips[std::size(kClipNames)];
 
-    const AudioClip* clips[std::size(clipNames)];
-
-    for(size_t i = 0; i < std::size(clipNames); ++i)
+    for(size_t i = 0; i < std::size(kClipNames); ++i)
     {
-        const std::string_view clipName = clipNames[i];
+        const std::string_view clipName = kClipNames[i];
         GG_TRY(clip, level.GetAudioClip(clipName), "Failed to load audio clip: {}", clipName);
         clips[i] = &clip;
     }
