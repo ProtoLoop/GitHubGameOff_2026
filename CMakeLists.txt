@@ -335,6 +335,7 @@ if(EMSCRIPTEN)
             "${GAMEOFF_WEB_OUTPUT}/level4.json"
             "${GAMEOFF_WEB_OUTPUT}/level5.json"
             "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+            "${CMAKE_CURRENT_SOURCE_DIR}/Credits.md"
             "${CMAKE_CURRENT_SOURCE_DIR}/ThirdPartyLicenses.txt"
             "${GAMEOFF_PAGES_OUTPUT}"
         COMMAND "${CMAKE_COMMAND}" -E rm -rf "${GAMEOFF_PAGES_OUTPUT}/assets"
