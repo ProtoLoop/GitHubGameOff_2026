@@ -1,6 +1,6 @@
 {
   "format": "mosaic",
-  "version": 30,
+  "version": 31,
   "gridSize": 64,
   "tileSheets": [
     "/assets/tiles/coast_sand_rocks_02_diff_1k.png",
@@ -15,6 +15,15 @@
   ],
   "maskMode": "random",
   "sequences": [
+    {
+      "name": "fire_pillar",
+      "size": {"w":23,"h":88},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/props/Pixel-Fire-VFX-Pack/attacks/sheets/fire_pillar.png",
+      "pivot": {"x":0.5,"y":1.3},
+      "srcRect": {},
+      "collisionRects": []
+    },
     {
       "name": "Cemetery_Ancient_Tree_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
@@ -2034,6 +2043,12 @@
   ],
   "sprites": [
     {
+      "name": "fire_pillar",
+      "sequences": [
+        "fire_pillar"
+      ]
+    },
+    {
       "name": "Cemetery_Ancient_Tree_001",
       "sequences": [
         "Cemetery_Ancient_Tree_001"
@@ -3202,6 +3217,7 @@
     }
   ],
   "propTypes": [
+    {"name":"fire_pillar","sprite":"fire_pillar","scale":0.25},
     {"name":"Caretaker_Idle","sprite":"Caretaker_Idle","scale":0.25},
     {"name":"Caretaker_Run","sprite":"Caretaker_Run","scale":0.25},
     {"name":"LostSoul_Hover","sprite":"LostSoul_Hover","scale":0.25},
@@ -3397,6 +3413,11 @@
     {"name":"Noble_Family_Tombstone_060","class":"Tombstone","sprite":"Noble_Family_Tombstone_060","scale":0.25}
   ],
   "props": [
+    {
+      "type": "fire_pillar",
+      "pos": {"x":-32,"y":-32},
+      "rot": 0
+    },
     {
       "type": "Caretaker_Idle",
       "pos": {"x":-32,"y":-32},
@@ -3693,12 +3714,14 @@
       {"name":"Peacock1","filePath":"/assets/audio/peacocks/alex_jauk-nearby-peacock-call-220346.mp3"},
       {"name":"Peacock2","filePath":"/assets/audio/peacocks/tanweraman-peacock-call-sound-effect-238053.mp3"},
       {"name":"Dog1","filePath":"/assets/audio/dogs/dragon-studio-distant-dog-barking-472373.mp3"},
+      {"name":"Rooster1","filePath":"/assets/audio/rooster/dragon-studio-rooster-crowing-364473.mp3"},
       {"name":"Footstep1","filePath":"/assets/audio/footsteps/footstep1.mp3"},
       {"name":"Footstep2","filePath":"/assets/audio/footsteps/footstep2.mp3"},
       {"name":"Footstep3","filePath":"/assets/audio/footsteps/footstep3.mp3"},
       {"name":"Footstep4","filePath":"/assets/audio/footsteps/footstep4.mp3"},
       {"name":"Footstep5","filePath":"/assets/audio/footsteps/footstep5.mp3"},
-      {"name":"Footstep6","filePath":"/assets/audio/footsteps/footstep6.mp3"}
+      {"name":"Footstep6","filePath":"/assets/audio/footsteps/footstep6.mp3"},
+      {"name":"FlameWhoosh","filePath":"/assets/audio/fire/biww-big-fire-blast-whoosh-sound-effect-561961.mp3"}
     ]
   },
   "editor": {

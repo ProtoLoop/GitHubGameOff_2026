@@ -1,0 +1,23 @@
+{
+  "image": "ember_burst.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 800,
+  "frameWidth": 94,
+  "frameHeight": 76,
+  "columns": 5,
+  "rows": 5,
+  "frameCount": 24,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    5,
+    7
+  ],
+  "renderedFrames": 88,
+  "droppedLeading": 39,
+  "droppedTrailing": 2,
+  "step": 2
+}

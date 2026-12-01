@@ -1,0 +1,178 @@
+[
+  {
+    "name": "candle",
+    "summary": "Tiny steady candle flame.",
+    "loop": true,
+    "frameWidth": 6,
+    "frameHeight": 19,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "match_flick",
+    "summary": "Small flickering lighter or match flame.",
+    "loop": true,
+    "frameWidth": 8,
+    "frameHeight": 20,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "lantern_flame",
+    "summary": "Soft contained flame for lanterns and lamps.",
+    "loop": true,
+    "frameWidth": 10,
+    "frameHeight": 22,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "torch",
+    "summary": "Wall or hand torch.",
+    "loop": true,
+    "frameWidth": 15,
+    "frameHeight": 44,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "torch_large",
+    "summary": "Big roaring torch.",
+    "loop": true,
+    "frameWidth": 22,
+    "frameHeight": 65,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "campfire",
+    "summary": "Classic campfire with drifting embers.",
+    "loop": true,
+    "frameWidth": 33,
+    "frameHeight": 56,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "campfire_low",
+    "summary": "Campfire dying down.",
+    "loop": true,
+    "frameWidth": 26,
+    "frameHeight": 42,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "bonfire",
+    "summary": "Tall bonfire.",
+    "loop": true,
+    "frameWidth": 44,
+    "frameHeight": 69,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "brazier_bowl",
+    "summary": "Wide flame sitting in a bowl.",
+    "loop": true,
+    "frameWidth": 30,
+    "frameHeight": 39,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_patch",
+    "summary": "Small patch of burning ground.",
+    "loop": true,
+    "frameWidth": 39,
+    "frameHeight": 22,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_wall_low",
+    "summary": "Long low line of fire.",
+    "loop": true,
+    "frameWidth": 90,
+    "frameHeight": 28,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_wall_tall",
+    "summary": "Long tall wall of fire.",
+    "loop": true,
+    "frameWidth": 86,
+    "frameHeight": 56,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_column",
+    "summary": "Narrow pillar of fire reaching high.",
+    "loop": true,
+    "frameWidth": 24,
+    "frameHeight": 75,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "flame_jet_up",
+    "summary": "Fast pressurised jet straight up.",
+    "loop": true,
+    "frameWidth": 13,
+    "frameHeight": 76,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "flame_wind_left",
+    "summary": "Flame bent over by wind. Flip for the other way.",
+    "loop": true,
+    "frameWidth": 46,
+    "frameHeight": 39,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "hand_flame",
+    "summary": "Small magic flame floating above a palm.",
+    "loop": true,
+    "frameWidth": 12,
+    "frameHeight": 34,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "image": "smoke_thin.png",
+  "loop": true,
+  "fps": 30,
+  "durationMs": 1000,
+  "frameWidth": 23,
+  "frameHeight": 60,
+  "columns": 6,
+  "rows": 5,
+  "frameCount": 30,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    37,
+    19
+  ],
+  "renderedFrames": 60,
+  "droppedLeading": 0,
+  "droppedTrailing": 0,
+  "step": 2
+}

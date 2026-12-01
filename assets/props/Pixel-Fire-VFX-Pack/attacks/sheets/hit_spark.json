@@ -1,0 +1,23 @@
+{
+  "image": "hit_spark.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 333,
+  "frameWidth": 29,
+  "frameHeight": 39,
+  "columns": 4,
+  "rows": 3,
+  "frameCount": 10,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    36,
+    25
+  ],
+  "renderedFrames": 60,
+  "droppedLeading": 39,
+  "droppedTrailing": 2,
+  "step": 2
+}

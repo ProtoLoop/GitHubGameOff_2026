@@ -1,6 +1,6 @@
 {
   "format": "mosaic",
-  "version": 30,
+  "version": 31,
   "gridSize": 64,
   "tileSheets": [
     "/assets/tiles/coast_sand_rocks_02_diff_1k.png",
@@ -15,6 +15,15 @@
   ],
   "maskMode": "random",
   "sequences": [
+    {
+      "name": "fire_pillar",
+      "size": {"w":23,"h":88},
+      "tint": {"r":1,"g":1,"b":1,"a":1},
+      "texPath": "/assets/props/Pixel-Fire-VFX-Pack/attacks/sheets/fire_pillar.png",
+      "pivot": {"x":0.5,"y":1.3},
+      "srcRect": {},
+      "collisionRects": []
+    },
     {
       "name": "Cemetery_Ancient_Tree_001",
       "tint": {"r":1.5,"g":1.5,"b":1.5,"a":1},
@@ -2034,6 +2043,12 @@
   ],
   "sprites": [
     {
+      "name": "fire_pillar",
+      "sequences": [
+        "fire_pillar"
+      ]
+    },
+    {
       "name": "Cemetery_Ancient_Tree_001",
       "sequences": [
         "Cemetery_Ancient_Tree_001"
@@ -3202,6 +3217,7 @@
     }
   ],
   "propTypes": [
+    {"name":"fire_pillar","sprite":"fire_pillar","scale":0.25},
     {"name":"Caretaker_Idle","sprite":"Caretaker_Idle","scale":0.25},
     {"name":"Caretaker_Run","sprite":"Caretaker_Run","scale":0.25},
     {"name":"LostSoul_Hover","sprite":"LostSoul_Hover","scale":0.25},
@@ -3398,6 +3414,11 @@
   ],
   "props": [
     {
+      "type": "fire_pillar",
+      "pos": {"x":-32,"y":-32},
+      "rot": 0
+    },
+    {
       "type": "Caretaker_Idle",
       "pos": {"x":-32,"y":-32},
       "rot": 0
@@ -3477,6 +3498,126 @@
       "type": "Cemetery_Ancient_Tree_002",
       "pos": {"x":-12.792,"y":-6.004},
       "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_005",
+      "pos": {"x":-12.939,"y":8.399},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_008",
+      "pos": {"x":-14.89,"y":1.878},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_009",
+      "pos": {"x":9.873,"y":12.756},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_010",
+      "pos": {"x":0.831,"y":-14.021},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_011",
+      "pos": {"x":14.85,"y":-1.802},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_015",
+      "pos": {"x":-3.116,"y":12.941},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_017",
+      "pos": {"x":15.681,"y":-4.69},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_018",
+      "pos": {"x":14.341,"y":10.494},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_019",
+      "pos": {"x":2.57,"y":15.666},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_020",
+      "pos": {"x":-18.505,"y":-4.857},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_021",
+      "pos": {"x":-7.903,"y":-12.903},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_025",
+      "pos": {"x":18.018,"y":-1.146},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_026",
+      "pos": {"x":-15.54,"y":-9.001},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_030",
+      "pos": {"x":-7.551,"y":11.436},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_034",
+      "pos": {"x":8.781,"y":18.379},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_035",
+      "pos": {"x":14.849,"y":-10.8},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_037",
+      "pos": {"x":-9.029,"y":2.21},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_040",
+      "pos": {"x":10.009,"y":6.187},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_044",
+      "pos": {"x":-18.933,"y":8.868},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_046",
+      "pos": {"x":20.117,"y":8.493},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_051",
+      "pos": {"x":-20.839,"y":0.147},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_053",
+      "pos": {"x":-13.428,"y":-13.298},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_059",
+      "pos": {"x":18.845,"y":-8.733},
+      "rot": 0
+    },
+    {
+      "type": "Cemetery_Ancient_Tree_060",
+      "pos": {"x":8.935,"y":-15.062},
+      "rot": 0
     }
   ],
   "actors": [
@@ -3502,11 +3643,6 @@
     },
     {
       "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":6.462,"y":-4.029},
-      "rot": 0
-    },
-    {
-      "type": "Noble_Family_Tombstone_004",
       "pos": {"x":3.626,"y":-5.976},
       "rot": 0
     },
@@ -3516,18 +3652,8 @@
       "rot": 0
     },
     {
-      "type": "Forgotten_Headstone_004",
-      "pos": {"x":6.887,"y":5.784},
-      "rot": 0
-    },
-    {
       "type": "Forgotten_Headstone_002",
       "pos": {"x":-6.828,"y":0.274},
-      "rot": 0
-    },
-    {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":9.825,"y":-4.621},
       "rot": 0
     },
     {
@@ -3536,28 +3662,18 @@
       "rot": 0
     },
     {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":-7.378,"y":-6.826},
-      "rot": 0
-    },
-    {
-      "type": "Noble_Family_Tombstone_002",
-      "pos": {"x":-10.124,"y":3.21},
-      "rot": 0
-    },
-    {
       "type": "Noble_Family_Tombstone_004",
       "pos": {"x":-2.13,"y":6.386},
       "rot": 0
     },
     {
-      "type": "Noble_Family_Tombstone_004",
-      "pos": {"x":-9.787,"y":-2.963},
+      "type": "Noble_Family_Tombstone_023",
+      "pos": {"x":7.102,"y":5.554},
       "rot": 0
     },
     {
-      "type": "Forgotten_Headstone_002",
-      "pos": {"x":10.259,"y":2.989},
+      "type": "Noble_Family_Tombstone_001",
+      "pos": {"x":-8.902,"y":-2.073},
       "rot": 0
     }
   ],
@@ -3678,16 +3794,18 @@
       {"name":"Peacock1","filePath":"/assets/audio/peacocks/alex_jauk-nearby-peacock-call-220346.mp3"},
       {"name":"Peacock2","filePath":"/assets/audio/peacocks/tanweraman-peacock-call-sound-effect-238053.mp3"},
       {"name":"Dog1","filePath":"/assets/audio/dogs/dragon-studio-distant-dog-barking-472373.mp3"},
+      {"name":"Rooster1","filePath":"/assets/audio/rooster/dragon-studio-rooster-crowing-364473.mp3"},
       {"name":"Footstep1","filePath":"/assets/audio/footsteps/footstep1.mp3"},
       {"name":"Footstep2","filePath":"/assets/audio/footsteps/footstep2.mp3"},
       {"name":"Footstep3","filePath":"/assets/audio/footsteps/footstep3.mp3"},
       {"name":"Footstep4","filePath":"/assets/audio/footsteps/footstep4.mp3"},
       {"name":"Footstep5","filePath":"/assets/audio/footsteps/footstep5.mp3"},
-      {"name":"Footstep6","filePath":"/assets/audio/footsteps/footstep6.mp3"}
+      {"name":"Footstep6","filePath":"/assets/audio/footsteps/footstep6.mp3"},
+      {"name":"FlameWhoosh","filePath":"/assets/audio/fire/biww-big-fire-blast-whoosh-sound-effect-561961.mp3"}
     ]
   },
   "editor": {
     "activeLayer": 1,
-    "view": {"zoom":0.3092189617731993,"scrollLeft":193.5,"scrollTop":314,"showGrid":false}
+    "view": {"zoom":0.4613004841522509,"scrollLeft":485,"scrollTop":598.5,"showGrid":false}
   }
 }

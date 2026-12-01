@@ -1,0 +1,23 @@
+{
+  "image": "explosion_smoky.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 1133,
+  "frameWidth": 36,
+  "frameHeight": 55,
+  "columns": 6,
+  "rows": 6,
+  "frameCount": 34,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    33,
+    15
+  ],
+  "renderedFrames": 107,
+  "droppedLeading": 39,
+  "droppedTrailing": 1,
+  "step": 2
+}

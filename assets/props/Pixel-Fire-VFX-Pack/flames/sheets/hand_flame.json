@@ -1,0 +1,23 @@
+{
+  "image": "hand_flame.png",
+  "loop": true,
+  "fps": 30,
+  "durationMs": 1000,
+  "frameWidth": 12,
+  "frameHeight": 34,
+  "columns": 6,
+  "rows": 5,
+  "frameCount": 30,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    44,
+    23
+  ],
+  "renderedFrames": 60,
+  "droppedLeading": 0,
+  "droppedTrailing": 0,
+  "step": 2
+}

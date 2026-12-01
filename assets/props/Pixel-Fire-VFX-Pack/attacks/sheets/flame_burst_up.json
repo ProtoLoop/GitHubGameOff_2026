@@ -1,0 +1,23 @@
+{
+  "image": "flame_burst_up.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 567,
+  "frameWidth": 26,
+  "frameHeight": 61,
+  "columns": 5,
+  "rows": 4,
+  "frameCount": 17,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    36,
+    23
+  ],
+  "renderedFrames": 74,
+  "droppedLeading": 39,
+  "droppedTrailing": 1,
+  "step": 2
+}

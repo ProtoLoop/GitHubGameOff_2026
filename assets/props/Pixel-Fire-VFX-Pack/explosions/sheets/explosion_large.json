@@ -1,0 +1,23 @@
+{
+  "image": "explosion_large.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 1133,
+  "frameWidth": 70,
+  "frameHeight": 76,
+  "columns": 6,
+  "rows": 6,
+  "frameCount": 34,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    15,
+    5
+  ],
+  "renderedFrames": 107,
+  "droppedLeading": 39,
+  "droppedTrailing": 1,
+  "step": 2
+}

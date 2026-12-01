@@ -1,0 +1,90 @@
+[
+  {
+    "name": "flame_burst_up",
+    "summary": "Sudden gout of flame from the ground.",
+    "loop": false,
+    "frameWidth": 26,
+    "frameHeight": 61,
+    "frameCount": 17,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "fire_pillar",
+    "summary": "Column erupting and collapsing. Summons and traps.",
+    "loop": false,
+    "frameWidth": 23,
+    "frameHeight": 88,
+    "frameCount": 43,
+    "columns": 7,
+    "rows": 7,
+    "fps": 30
+  },
+  {
+    "name": "eruption_triple",
+    "summary": "Three gouts bursting from the ground together.",
+    "loop": false,
+    "frameWidth": 54,
+    "frameHeight": 56,
+    "frameCount": 15,
+    "columns": 4,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "breath_cone",
+    "summary": "Dragon breath looping to the right.",
+    "loop": true,
+    "frameWidth": 80,
+    "frameHeight": 41,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "flamethrower",
+    "summary": "Narrow pressurised stream to the right.",
+    "loop": true,
+    "frameWidth": 84,
+    "frameHeight": 23,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "hit_spark",
+    "summary": "Quick impact flash on a target.",
+    "loop": false,
+    "frameWidth": 29,
+    "frameHeight": 39,
+    "frameCount": 10,
+    "columns": 4,
+    "rows": 3,
+    "fps": 30
+  },
+  {
+    "name": "nova_ring",
+    "summary": "Ring of fire bursting outward from the caster.",
+    "loop": false,
+    "frameWidth": 46,
+    "frameHeight": 44,
+    "frameCount": 12,
+    "columns": 4,
+    "rows": 3,
+    "fps": 30
+  },
+  {
+    "name": "ignite_flare",
+    "summary": "Target catching fire. Chain into a looping flame.",
+    "loop": false,
+    "frameWidth": 21,
+    "frameHeight": 36,
+    "frameCount": 27,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  }
+]

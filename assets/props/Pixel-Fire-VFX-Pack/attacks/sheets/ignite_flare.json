@@ -1,0 +1,23 @@
+{
+  "image": "ignite_flare.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 900,
+  "frameWidth": 21,
+  "frameHeight": 36,
+  "columns": 6,
+  "rows": 5,
+  "frameCount": 27,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    40,
+    46
+  ],
+  "renderedFrames": 66,
+  "droppedLeading": 0,
+  "droppedTrailing": 12,
+  "step": 2
+}

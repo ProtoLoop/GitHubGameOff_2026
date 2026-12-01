@@ -1,0 +1,23 @@
+{
+  "image": "fire_pillar.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 1433,
+  "frameWidth": 23,
+  "frameHeight": 88,
+  "columns": 7,
+  "rows": 7,
+  "frameCount": 43,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    38,
+    1
+  ],
+  "renderedFrames": 91,
+  "droppedLeading": 0,
+  "droppedTrailing": 5,
+  "step": 2
+}

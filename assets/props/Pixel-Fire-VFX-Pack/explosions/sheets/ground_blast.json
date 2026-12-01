@@ -1,0 +1,23 @@
+{
+  "image": "ground_blast.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 633,
+  "frameWidth": 58,
+  "frameHeight": 48,
+  "columns": 5,
+  "rows": 4,
+  "frameCount": 19,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    19,
+    32
+  ],
+  "renderedFrames": 78,
+  "droppedLeading": 39,
+  "droppedTrailing": 2,
+  "step": 2
+}

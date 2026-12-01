@@ -1,0 +1,57 @@
+[
+  {
+    "name": "orbit_single",
+    "summary": "One flame circling a center.",
+    "loop": true,
+    "frameWidth": 52,
+    "frameHeight": 52,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "orbit_fast",
+    "summary": "Flame racing around a center, two laps per loop.",
+    "loop": true,
+    "frameWidth": 52,
+    "frameHeight": 51,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "flame_ring_circle",
+    "summary": "Full burning circle seen face on.",
+    "loop": true,
+    "frameWidth": 60,
+    "frameHeight": 72,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "body_aura",
+    "summary": "Flames licking up around a standing character.",
+    "loop": true,
+    "frameWidth": 54,
+    "frameHeight": 35,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "burning_status",
+    "summary": "Small flames for a burning status icon over a target.",
+    "loop": true,
+    "frameWidth": 22,
+    "frameHeight": 37,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  }
+]

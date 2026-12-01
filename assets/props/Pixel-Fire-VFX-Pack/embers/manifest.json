@@ -1,0 +1,79 @@
+[
+  {
+    "name": "embers_rising",
+    "summary": "Sparse embers rising. Overlay above any fire.",
+    "loop": true,
+    "frameWidth": 78,
+    "frameHeight": 65,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "embers_dense",
+    "summary": "Heavy shower of rising embers.",
+    "loop": true,
+    "frameWidth": 81,
+    "frameHeight": 65,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "sparks_fountain",
+    "summary": "Sparks spraying upward from one point.",
+    "loop": true,
+    "frameWidth": 42,
+    "frameHeight": 29,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "coals_glow",
+    "summary": "Glowing coal bed with tiny licks of flame.",
+    "loop": true,
+    "frameWidth": 69,
+    "frameHeight": 42,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "smoke_thin",
+    "summary": "Thin column of smoke for chimneys and dead fires.",
+    "loop": true,
+    "frameWidth": 23,
+    "frameHeight": 60,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "smoke_thick",
+    "summary": "Heavy smoke plume above a big fire.",
+    "loop": true,
+    "frameWidth": 43,
+    "frameHeight": 72,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "heat_ash",
+    "summary": "Grey ash flakes drifting in hot air.",
+    "loop": true,
+    "frameWidth": 93,
+    "frameHeight": 61,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  }
+]

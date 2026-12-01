@@ -1,0 +1,23 @@
+{
+  "image": "explosion_shock.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 633,
+  "frameWidth": 41,
+  "frameHeight": 40,
+  "columns": 5,
+  "rows": 4,
+  "frameCount": 19,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    29,
+    22
+  ],
+  "renderedFrames": 76,
+  "droppedLeading": 39,
+  "droppedTrailing": 0,
+  "step": 2
+}

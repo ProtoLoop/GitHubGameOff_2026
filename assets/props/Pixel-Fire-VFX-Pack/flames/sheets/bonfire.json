@@ -1,0 +1,23 @@
+{
+  "image": "bonfire.png",
+  "loop": true,
+  "fps": 30,
+  "durationMs": 1000,
+  "frameWidth": 44,
+  "frameHeight": 69,
+  "columns": 6,
+  "rows": 5,
+  "frameCount": 30,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    28,
+    16
+  ],
+  "renderedFrames": 60,
+  "droppedLeading": 0,
+  "droppedTrailing": 0,
+  "step": 2
+}

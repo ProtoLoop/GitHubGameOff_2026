@@ -1,0 +1,90 @@
+[
+  {
+    "name": "fireball_small",
+    "summary": "Small fireball flying right. Rotate for any angle.",
+    "loop": true,
+    "frameWidth": 29,
+    "frameHeight": 9,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fireball_medium",
+    "summary": "Standard fireball flying right.",
+    "loop": true,
+    "frameWidth": 37,
+    "frameHeight": 13,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fireball_large",
+    "summary": "Heavy fireball with a long tail.",
+    "loop": true,
+    "frameWidth": 53,
+    "frameHeight": 17,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "meteor_falling",
+    "summary": "Meteor diving down to the right.",
+    "loop": true,
+    "frameWidth": 39,
+    "frameHeight": 38,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_bolt",
+    "summary": "Thin fast bolt of flame.",
+    "loop": true,
+    "frameWidth": 56,
+    "frameHeight": 7,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "flame_orb",
+    "summary": "Ball of swirling fire with no tail.",
+    "loop": true,
+    "frameWidth": 28,
+    "frameHeight": 30,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "fire_wisp",
+    "summary": "Small living flame with a rising tip.",
+    "loop": true,
+    "frameWidth": 12,
+    "frameHeight": 26,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "shot_trail",
+    "summary": "Stationary trail to attach behind any moving shot.",
+    "loop": true,
+    "frameWidth": 49,
+    "frameHeight": 7,
+    "frameCount": 30,
+    "columns": 6,
+    "rows": 5,
+    "fps": 30
+  }
+]

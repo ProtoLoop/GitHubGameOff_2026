@@ -1,0 +1,23 @@
+{
+  "image": "smoke_puff.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 733,
+  "frameWidth": 38,
+  "frameHeight": 34,
+  "columns": 5,
+  "rows": 5,
+  "frameCount": 22,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    30,
+    31
+  ],
+  "renderedFrames": 86,
+  "droppedLeading": 39,
+  "droppedTrailing": 3,
+  "step": 2
+}

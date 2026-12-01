@@ -1,0 +1,23 @@
+{
+  "image": "nova_ring.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 400,
+  "frameWidth": 46,
+  "frameHeight": 44,
+  "columns": 4,
+  "rows": 3,
+  "frameCount": 12,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    27,
+    19
+  ],
+  "renderedFrames": 66,
+  "droppedLeading": 39,
+  "droppedTrailing": 3,
+  "step": 2
+}

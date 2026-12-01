@@ -1,0 +1,23 @@
+{
+  "image": "explosion_pop.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 600,
+  "frameWidth": 14,
+  "frameHeight": 15,
+  "columns": 5,
+  "rows": 4,
+  "frameCount": 18,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    43,
+    34
+  ],
+  "renderedFrames": 76,
+  "droppedLeading": 39,
+  "droppedTrailing": 1,
+  "step": 2
+}

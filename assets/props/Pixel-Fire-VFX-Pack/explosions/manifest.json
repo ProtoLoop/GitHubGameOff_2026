@@ -1,0 +1,112 @@
+[
+  {
+    "name": "explosion_pop",
+    "summary": "Tiny pop for bullets and small hits.",
+    "loop": false,
+    "frameWidth": 14,
+    "frameHeight": 15,
+    "frameCount": 18,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "explosion_small",
+    "summary": "Small explosion.",
+    "loop": false,
+    "frameWidth": 28,
+    "frameHeight": 35,
+    "frameCount": 19,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "explosion_medium",
+    "summary": "Standard explosion with sparks.",
+    "loop": false,
+    "frameWidth": 59,
+    "frameHeight": 65,
+    "frameCount": 19,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "explosion_large",
+    "summary": "Large explosion with smoke.",
+    "loop": false,
+    "frameWidth": 70,
+    "frameHeight": 76,
+    "frameCount": 34,
+    "columns": 6,
+    "rows": 6,
+    "fps": 30
+  },
+  {
+    "name": "explosion_smoky",
+    "summary": "Dirty explosion, heavy on smoke.",
+    "loop": false,
+    "frameWidth": 36,
+    "frameHeight": 55,
+    "frameCount": 34,
+    "columns": 6,
+    "rows": 6,
+    "fps": 30
+  },
+  {
+    "name": "explosion_shock",
+    "summary": "Burst with a fast expanding shock ring.",
+    "loop": false,
+    "frameWidth": 41,
+    "frameHeight": 40,
+    "frameCount": 19,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "explosion_triple",
+    "summary": "Three blasts going off together.",
+    "loop": false,
+    "frameWidth": 45,
+    "frameHeight": 39,
+    "frameCount": 14,
+    "columns": 4,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "ground_blast",
+    "summary": "Blast thrown up from the ground.",
+    "loop": false,
+    "frameWidth": 58,
+    "frameHeight": 48,
+    "frameCount": 19,
+    "columns": 5,
+    "rows": 4,
+    "fps": 30
+  },
+  {
+    "name": "ember_burst",
+    "summary": "Burst of embers only. Layers under any impact.",
+    "loop": false,
+    "frameWidth": 94,
+    "frameHeight": 76,
+    "frameCount": 24,
+    "columns": 5,
+    "rows": 5,
+    "fps": 30
+  },
+  {
+    "name": "smoke_puff",
+    "summary": "Grey puff. Extinguished fire or a landing.",
+    "loop": false,
+    "frameWidth": 38,
+    "frameHeight": 34,
+    "frameCount": 22,
+    "columns": 5,
+    "rows": 5,
+    "fps": 30
+  }
+]

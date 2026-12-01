@@ -1,0 +1,23 @@
+{
+  "image": "eruption_triple.png",
+  "loop": false,
+  "fps": 30,
+  "durationMs": 500,
+  "frameWidth": 54,
+  "frameHeight": 56,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 15,
+  "sourceFrameSize": [
+    100,
+    100
+  ],
+  "trimOffset": [
+    23,
+    27
+  ],
+  "renderedFrames": 73,
+  "droppedLeading": 39,
+  "droppedTrailing": 5,
+  "step": 2
+}
