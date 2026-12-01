@@ -1,1 +1,131 @@
-<!doctypehtml><html lang=en><head><meta charset=utf-8><meta content="width=device-width,initial-scale=1"name=viewport><title>GraveyardShift</title><style>:root{color-scheme:dark}body{margin:0;padding:20px;background:#16181d;color:#e8e9ed;font-family:system-ui,sans-serif}canvas{display:block;max-width:100%;height:auto;border:0;padding:0;background:#000}#canvas{touch-action:none}#status{min-height:1.5em;color:#b5b9c5}</style></head><body><main><canvas aria-label="Game view"height=600 id=canvas tabindex=0 width=800></canvas></main><p id=status role=status>Loading…</p><script>const gameCanvas=document.getElementById("canvas"),statusElement=document.getElementById("status");gameCanvas.addEventListener("contextmenu",(t=>t.preventDefault()));var Module={canvas:gameCanvas,print:(...t)=>console.log(...t),printErr:(...t)=>console.error(...t),setStatus:t=>{statusElement.textContent=t},onAbort:t=>{statusElement.textContent=`Application stopped: ${t}. See the browser console.`}}</script><script async src=index.js></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GraveyardShift</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #16181d;
+        color: #e8e9ed;
+        font-family: system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border: 0;
+        padding: 0;
+        background: #000;
+      }
+      #canvas { touch-action: none; }
+      #status { min-height: 1.5em; color: #b5b9c5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas id="canvas" width="800" height="600" tabindex="0"
+              aria-label="Game view"></canvas>
+    </main>
+    <p id="status" role="status">Loading…</p>
+    <!-- Keep Emscripten's generated script inert until the version check finishes. -->
+    <template id="app-script"><script async type="text/javascript" src="index.js"></script></template>
+    <script>
+      const gameCanvas = document.getElementById('canvas');
+      const statusElement = document.getElementById('status');
+
+      gameCanvas.addEventListener('contextmenu', event => event.preventDefault());
+
+      var Module = {
+        canvas: gameCanvas,
+        print: (...args) => console.log(...args),
+        printErr: (...args) => console.error(...args),
+        setStatus: text => { statusElement.textContent = text; },
+        onAbort: reason => {
+          statusElement.textContent = `Application stopped: ${reason}. See the browser console.`;
+        }
+      };
+
+      async function startApplication() {
+        // Fetch the version file to determine the current version of the app.
+        // The contents of version.txt will be added as a query parameter to resource URLs.
+        // This ensures that the browser fetches the latest version of the file rather than using a cached copy.
+        const versionUrl = new URL('version.txt', document.baseURI);
+        // Append a unique query parameter to bypass any cached version of version.txt
+        // that might exist on intermediary caches.
+        versionUrl.searchParams.set('check', crypto.randomUUID());
+        // Additionally bypass the local browser cache by using the 'no-store' cache mode.
+        const response = await fetch(versionUrl, { cache: 'no-store' });
+        let version = '';
+        if (response.status === 404) {
+          if (!window.confirm('version.txt is missing. Cached files may be outdated. OK to continue, Cancel to quit.')) {
+            statusElement.textContent = 'Application not started.';
+            return;
+          }
+          // Continuing without the file deliberately leaves all resource URLs
+          // unchanged. It does not install the request wrapper below.
+        } else {
+          if (!response.ok) {
+            throw new Error(`Could not load version.txt (HTTP ${response.status}).`);
+          }
+          version = (await response.text()).trim();
+
+          // If this page was loaded with an outdated version (or no version),
+          // then reload it with the correct version.
+          const pageUrl = new URL(window.location.href);
+          if (pageUrl.searchParams.get('v') !== version) {
+            pageUrl.searchParams.set('v', version);
+            window.location.replace(pageUrl.href);
+            return;
+          }
+        }
+
+        // Transform URLs to include the version query parameter.
+        function versionedUrl(value) {
+          if (!version) return value;
+          const url = new URL(value, document.baseURI);
+          if ((url.protocol === 'http:' || url.protocol === 'https:') &&
+              url.origin === window.location.origin) {
+            url.searchParams.set('v', version);
+            return url.href;
+          }
+          return value;
+        }
+
+        if (version) {
+          // Emscripten's C++ file fetcher uses XMLHttpRequest. Intercept the
+          // URL passed to open(), preserving the remaining arguments and all
+          // later headers/body/settings.
+          const originalOpen = XMLHttpRequest.prototype.open;
+          XMLHttpRequest.prototype.open = function (method, url, ...args) {
+            return originalOpen.call(this, method, versionedUrl(url), ...args);
+          };
+
+          // Emscripten uses fetch() for WebAssembly, but locateFile supplies its
+          // URL first. Version that URL here instead of wrapping window.fetch.
+          Module.locateFile = (path, prefix) => versionedUrl(prefix + path);
+        }
+
+        // The XHR wrapper does not catch <script src="..."> downloads.
+        // Add the version directly to the script's src before loading it,
+        // preserving the other attributes generated by Emscripten.
+        const source = document.getElementById('app-script').content.querySelector('script');
+        const script = document.createElement('script');
+        for (const attribute of source.attributes) {
+          script.setAttribute(attribute.name, attribute.value);
+        }
+        script.src = versionedUrl(source.getAttribute('src'));
+        script.onerror = () => { statusElement.textContent = 'Could not load the application script.'; };
+        document.body.appendChild(script);
+      }
+
+      startApplication().catch(error => {
+        console.error(error);
+        statusElement.textContent = `Unable to start: ${error.message}`;
+      });
+    </script>
+  </body>
+</html>
