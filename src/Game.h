@@ -93,6 +93,8 @@ public:
 
     Result<> Tick(const float deltaTime);
 
+    float GetMatchTimeRemaining() const;
+
     void ToggleDebugDraw();
 
     bool IsLevelLoaded() const

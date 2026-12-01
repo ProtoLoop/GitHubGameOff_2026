@@ -27,7 +27,6 @@ public:
     EntityId GetEntityId() const { return m_EntityId; }
 
 private:
-
     struct AudioClips
     {
         const AudioClip* Crickets;
@@ -36,9 +35,12 @@ private:
         const AudioClip* Wolf[4];
         const AudioClip* Peacock[2];
         const AudioClip* Dog[1];
+        const AudioClip* Rooster[1];
     };
 
     explicit AmbientAudio(const AudioClips& audioClips);
+
+    Result<> PlayRooster(Game& game);
 
     EntityId m_EntityId{ EntityId::NextId() };
 
@@ -53,4 +55,6 @@ private:
     CountdownTimer m_WolfTimer;
     CountdownTimer m_PeacockTimer;
     CountdownTimer m_DogTimer;
+
+    bool m_PlayedRooster{ false };
 };

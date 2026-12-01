@@ -459,6 +459,17 @@ Game::Tick(const float deltaTime)
     return Result<>::Ok;
 }
 
+float
+Game::GetMatchTimeRemaining() const
+{
+    if(!m_LevelState)
+    {
+        return 0.0f;
+    }
+
+    return m_LevelState->m_MatchTimer.GetRemaining();
+}
+
 void
 Game::ToggleDebugDraw()
 {

@@ -18,6 +18,7 @@ constexpr const std::string_view kAudioClipName_Wolf4{ "Wolf4" };
 constexpr const std::string_view kAudioClipName_Peacock1{ "Peacock1" };
 constexpr const std::string_view kAudioClipName_Peacock2{ "Peacock2" };
 constexpr const std::string_view kAudioClipName_Dog1{ "Dog1" };
+constexpr const std::string_view kAudioClipName_Rooster1{ "Rooster1" };
 
 constexpr float kCrowMinInterval{ 10.0f };
 constexpr float kCrowMaxInterval{ 15.0f };
@@ -29,6 +30,8 @@ constexpr float kPeacockMinInterval{ 20.0f };
 constexpr float kPeacockMaxInterval{ 40.0f };
 constexpr float kDogMinInterval{ 20.0f };
 constexpr float kDogMaxInterval{ 25.0f };
+
+constexpr float kSunriseWarningTime{ 10.0f };
 
 constexpr AudioPlayer::PlayParams kAudioPlayParams //
     {
@@ -62,6 +65,7 @@ AmbientAudio::Create(Game& game)
             kAudioClipName_Peacock1,
             kAudioClipName_Peacock2,
             kAudioClipName_Dog1,
+            kAudioClipName_Rooster1,
         };
 
     const AudioClip* clips[std::size(clipNames)];
@@ -86,6 +90,7 @@ AmbientAudio::Create(Game& game)
             .Wolf = { clips[6], clips[7], clips[8], clips[9] },
             .Peacock = { clips[10], clips[11] },
             .Dog = { clips[12] },
+            .Rooster = { clips[13] },
         };
 
     AmbientAudio ambientAudio{ audioClips };
@@ -119,6 +124,12 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     m_WolfTimer.Tick(deltaTime);
     m_PeacockTimer.Tick(deltaTime);
     m_DogTimer.Tick(deltaTime);
+
+    if(game.GetMatchTimeRemaining() <= kSunriseWarningTime && !m_PlayedRooster)
+    {
+        GG_VERIFYB(PlayRooster(game), "Failed to play rooster audio");
+        m_PlayedRooster = true;
+    }
 
     if(m_CrowTimer.IsExpired())
     {
@@ -202,5 +213,19 @@ Result<>
 AmbientAudio::OnDespawn(Game& game)
 {
     game.GetAudioPlayer().Stop(m_CricketsTrackId);
+    return Result<>::Ok;
+}
+
+// private:
+
+Result<>
+AmbientAudio::PlayRooster(Game& game)
+{
+    const AudioClip* clip = m_AudioClips.Rooster[0];
+
+    GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
+        "Failed to play audio clip: {}",
+        clip->GetName());
+
     return Result<>::Ok;
 }
