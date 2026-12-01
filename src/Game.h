@@ -7,6 +7,7 @@
 #include "AudioPlayer.h"
 #include "EntityComponents.h"
 #include "Level.h"
+#include "LevelLoader.h"
 #include "LevelParser.h"
 #include "Pool.h"
 #include "Prop.h"
@@ -34,27 +35,29 @@ public:
     Game(const Game&) = delete;
     Game& operator=(const Game&) = delete;
     Game(Game&&) noexcept;
-    Game& operator=(Game&&) noexcept;
+    // Move assignment is unsafe due to destruction order members.
+    // Members like m_FileFetcher are destroyed before their dependents
+    // like LevelLoader.
+    Game& operator=(Game&&) = delete;
 
     static Result<Game> Create(Input& input,
         ParsedLevel&& parsedLevel,
-        Level&& level,
-        Renderer&& renderer,
-        AudioPlayer&& audioPlayer);
+        std::unique_ptr<Renderer>&& renderer,
+        std::unique_ptr<AudioPlayer>&& audioPlayer);
 
     Result<> Begin();
 
     Input& GetInput() { return *m_Input; }
     const Input& GetInput() const { return *m_Input; }
 
-    Renderer& GetRenderer() { return m_Renderer; }
-    const Renderer& GetRenderer() const { return m_Renderer; }
+    Renderer& GetRenderer() { return *m_Renderer; }
+    const Renderer& GetRenderer() const { return *m_Renderer; }
 
-    Level& GetLevel() { return m_Level; }
-    const Level& GetLevel() const { return m_Level; }
+    Level& GetLevel() { return *m_Level; }
+    const Level& GetLevel() const { return *m_Level; }
 
-    AudioPlayer& GetAudioPlayer() { return m_AudioPlayer; }
-    const AudioPlayer& GetAudioPlayer() const { return m_AudioPlayer; }
+    AudioPlayer& GetAudioPlayer() { return *m_AudioPlayer; }
+    const AudioPlayer& GetAudioPlayer() const { return *m_AudioPlayer; }
 
     LostSoul* TryGetLostSoul(const EntityId entityId);
 
@@ -83,6 +86,8 @@ public:
 
     void ToggleDebugDraw();
 
+    bool IsLevelLoaded() const { return m_Stage != Stage::LoadingLevel && m_Level; }
+
     bool IsRunning() const { return m_Stage == Stage::Running; }
 
 private:
@@ -97,19 +102,22 @@ private:
     enum class Stage
     {
         None,
+        LoadingLevel,
         TitlePage,
         Running,
+        Stopped
     };
 
     Game(Input& input,
         ParsedLevel&& parsedLevel,
-        Level&& level,
-        Renderer&& renderer,
-        AudioPlayer&& audioPlayer);
+        std::unique_ptr<Renderer>&& renderer,
+        std::unique_ptr<AudioPlayer>&& audioPlayer);
 
+    Result<> EnterLoadingLevel();
     Result<> EnterTitlePage();
     Result<> EnterRunning();
 
+    Result<> TickLoadingLevel();
     Result<> TickTitlePage(float deltaTime);
     Result<> TickRunning(float deltaTime);
 
@@ -144,12 +152,15 @@ private:
 
     Stage m_Stage{ Stage::None };
 
-    Input* m_Input;
-    std::optional<ParsedLevel> m_ParsedLevel;
-    Level m_Level;
-    Renderer m_Renderer;
-    AudioPlayer m_AudioPlayer;
+    std::unique_ptr<FileFetcher> m_FileFetcher;
+    std::unique_ptr<Renderer> m_Renderer;
+    std::unique_ptr<AudioPlayer> m_AudioPlayer;
 
+    Input* m_Input;
+    Result<LevelLoader> m_LevelLoader;
+    std::optional<ParsedLevel> m_ParsedLevel;
+    Result<Level> m_Level;
+    
     std::unique_ptr<AmbientAudio> m_AmbientAudio;
 
     using EntityPtr = std::variant<Caretaker*, Prop*, LostSoul*, Tombstone*, ScorePopup*>;

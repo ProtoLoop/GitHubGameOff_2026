@@ -35,8 +35,7 @@ SpriteSequenceLoader::SpriteSequenceLoader(BoundedVector<TextureLoader>&& textur
 Result<SpriteSequenceLoader>
 SpriteSequenceLoader::Load(const std::span<const SpriteFrameSequenceDef> spriteSeqDefs,
     FileFetcher& fileFetcher,
-    Renderer& renderer,
-    WebGpu& webGpu)
+    Renderer& renderer)
 {
     if(spriteSeqDefs.empty())
     {
@@ -47,6 +46,8 @@ SpriteSequenceLoader::Load(const std::span<const SpriteFrameSequenceDef> spriteS
             BoundedVector<SpriteFrameSequence>(0),
             renderer);
     }
+
+    const WebGpu& webGpu = renderer.GetWebGpu();
 
     const wgpu::Texture defaultTexture = webGpu.GetDefaultTexture();
     GG_TRYB(defaultBindGroup, renderer.CreateSpriteTextureBindGroup(defaultTexture));
@@ -107,13 +108,8 @@ SpriteSequenceLoader::Load(const std::span<const SpriteFrameSequenceDef> spriteS
 
         // If src rect is not specified it will be set to the
         // the size of the texture when the texture is loaded.
-        SpriteFrameSequence spriteSeq(def.Name,
-            defaultBindGroup,
-            size,
-            srcRect,
-            colRects,
-            def.Pivot,
-            def.Tint);
+        SpriteFrameSequence
+            spriteSeq(def.Name, defaultBindGroup, size, srcRect, colRects, def.Pivot, def.Tint);
 
         spriteSequences.push_back(std::move(spriteSeq));
     }
@@ -146,7 +142,7 @@ SpriteSequenceLoader::IsPending() const
     return false;
 }
 
-Result<BoundedVector<SpriteFrameSequence>> 
+Result<BoundedVector<SpriteFrameSequence>>
 SpriteSequenceLoader::Take()
 {
     GG_CHECKB(!IsPending(), "Sprite loader is still pending");
@@ -209,8 +205,10 @@ SpriteSequenceLoader::Take()
             srcRect.w,
             srcRect.h);
 
-        GG_CHECKB(
-            srcRect.w <= texSize.w && srcRect.h <= texSize.h && srcRect.x < texSize.w && srcRect.y < texSize.h,
+        GG_CHECKB(srcRect.w <= texSize.w
+                && srcRect.h <= texSize.h
+                && srcRect.x < texSize.w
+                && srcRect.y < texSize.h,
             "Sprite rect exceeds texture bounds: {} - {}x{}x{}x{} > {}x{}",
             seq.GetName(),
             srcRect.x,

@@ -7,7 +7,6 @@
 #include <span>
 
 class Renderer;
-class WebGpu;
 struct SpriteFrameSequenceDef;
 
 class SpriteSequenceLoader
@@ -20,10 +19,10 @@ public:
     SpriteSequenceLoader(SpriteSequenceLoader&&) = default;
     SpriteSequenceLoader& operator=(SpriteSequenceLoader&&) = default;
 
-    static Result<SpriteSequenceLoader> Load(const std::span<const SpriteFrameSequenceDef> spriteSeqDefs,
+    static Result<SpriteSequenceLoader> Load(
+        const std::span<const SpriteFrameSequenceDef> spriteSeqDefs,
         FileFetcher& fileFetcher,
-        Renderer& renderer,
-        WebGpu& webGpu);
+        Renderer& renderer);
 
     bool IsPending() const;
 

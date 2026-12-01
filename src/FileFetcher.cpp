@@ -128,7 +128,13 @@ FileFetcher::FileFetcher()
 
 FileFetcher::~FileFetcher()
 {
-    GG_ASSERT(!m_PendingList, "There are still pending fetch requests");
+    // If there are pending requests make sure they have been released, i.e.
+    // no one is depending on them.
+
+    for(const FileFetchRequest* request = m_PendingList; request; request = request->m_Next)
+    {
+        GG_ASSERT(request->m_Released, "Pending request has not been released");
+    }
 }
 
 Result<FetchRequestPtr>

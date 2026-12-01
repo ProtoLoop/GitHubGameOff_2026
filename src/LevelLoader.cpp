@@ -224,11 +224,8 @@ LevelLoader::LevelLoader(LevelLoader&&) noexcept = default;
 LevelLoader& LevelLoader::operator=(LevelLoader&&) noexcept = default;
 
 Result<LevelLoader>
-LevelLoader::Load(const LevelDef& levelDef,
-    FileFetcher& fileFetcher,
-    Renderer& renderer,
-    WebGpu& webGpu,
-    AudioPlayer& player)
+LevelLoader::Load(
+    const LevelDef& levelDef, FileFetcher& fileFetcher, Renderer& renderer, AudioPlayer& player)
 {
     // Check for duplicate sprite frame sequence names.
 
@@ -258,12 +255,12 @@ LevelLoader::Load(const LevelDef& levelDef,
     GG_CHECK(prunedSeqDefsResult, "Failed to prune sprite sequences");
 
     auto spriteSeqLoadResult =
-        SpriteSequenceLoader::Load(*prunedSeqDefsResult, fileFetcher, renderer, webGpu);
+        SpriteSequenceLoader::Load(*prunedSeqDefsResult, fileFetcher, renderer);
     GG_CHECK(spriteSeqLoadResult, "Failed to load sprites");
 
     // Load the cell map
 
-    auto cellResult = CellMapLoader::Load(levelDef.CellMapDef, renderer, fileFetcher, webGpu);
+    auto cellResult = CellMapLoader::Load(levelDef.CellMapDef, renderer, fileFetcher);
     GG_CHECK(cellResult, "Failed to load cell map");
 
     // Load the audio clips.

@@ -146,36 +146,29 @@ CalcLabelPos(const Renderer& renderer,
 
 Game::Game(Input& input,
     ParsedLevel&& parsedLevel,
-    Level&& level,
-    Renderer&& renderer,
-    AudioPlayer&& audioPlayer)
-    : m_Input(&input),
-      m_ParsedLevel(std::move(parsedLevel)),
-      m_Level(std::move(level)),
+    std::unique_ptr<Renderer>&& renderer,
+    std::unique_ptr<AudioPlayer>&& audioPlayer)
+    : m_FileFetcher(std::make_unique<FileFetcher>()),
       m_Renderer(std::move(renderer)),
-      m_AudioPlayer(std::move(audioPlayer))
+      m_AudioPlayer(std::move(audioPlayer)),
+      m_Input(&input),
+      m_ParsedLevel(std::move(parsedLevel))
 {
 }
 
 // These are defined in the .cpp so the .h doesn't need to have
-// a concrete definition of types like AmbientAudio, which is forward
+// a concrete definition of types like AmbientAudio, which is forward3
 // declared in the header.
 Game::~Game() = default;
 Game::Game(Game&&) noexcept = default;
-Game& Game::operator=(Game&&) noexcept = default;
 
 Result<Game>
 Game::Create(Input& input,
     ParsedLevel&& parsedLevel,
-    Level&& level,
-    Renderer&& renderer,
-    AudioPlayer&& audioPlayer)
+    std::unique_ptr<Renderer>&& renderer,
+    std::unique_ptr<AudioPlayer>&& audioPlayer)
 {
-    return Game(input,
-        std::move(parsedLevel),
-        std::move(level),
-        std::move(renderer),
-        std::move(audioPlayer));
+    return Game(input, std::move(parsedLevel), std::move(renderer), std::move(audioPlayer));
 }
 
 Result<>
@@ -183,7 +176,7 @@ Game::Begin()
 {
     GG_CHECKB(m_Stage == Stage::None, "Game has already begun");
 
-    GG_CHECKB(EnterTitlePage(), "Failed to enter title page");
+    GG_CHECKB(EnterLoadingLevel(), "Failed to enter loading level");
 
     return Result<>::Ok;
 }
@@ -215,7 +208,7 @@ Game::AddOneToScore()
 {
     GG_ASSERT(m_Score < m_TotalScore, "Score exceeds total score: {}/{}", m_Score, m_TotalScore);
     ++m_Score;
-    m_ScoreLabel = CreateScoreLabel(m_Level, m_Renderer, m_Score, m_TotalScore);
+    m_ScoreLabel = CreateScoreLabel(*m_Level, *m_Renderer, m_Score, m_TotalScore);
 }
 
 Result<EntityId>
@@ -238,7 +231,7 @@ Game::QueueSpawnProp(const std::string_view spriteName, const Transform2D& trans
 {
     GG_CHECKB(m_PropPool.size() < m_PropPool.capacity(), "Maximum number of props reached");
 
-    auto spriteResult = m_Level.GetSprite(spriteName);
+    auto spriteResult = m_Level->GetSprite(spriteName);
     GG_CHECKB(spriteResult, "Failed to get sprite: {}", spriteName);
 
     auto spriteInstanceResult = spriteResult->CreateInstance();
@@ -330,22 +323,41 @@ Game::QueueDespawn(const EntityId entityId)
 Result<>
 Game::Tick(const float deltaTime)
 {
+    // On error the stage is set to Stopped to prevent further processing.
+    auto stopOnError = GG_DEFER
+    {
+        m_Stage = Stage::Stopped;
+    };
+
     switch(m_Stage)
     {
         case Stage::None:
             GG_CHECKB(false, "Game is not in a valid stage");
             break;
+
+        case Stage::LoadingLevel:
+            GG_CHECK(TickLoadingLevel());            
+            break;
+
         case Stage::TitlePage:
             GG_CHECK(TickTitlePage(deltaTime));
             break;
+
         case Stage::Running:
             GG_CHECK(TickRunning(deltaTime));
+            break;
+
+        case Stage::Stopped:
+            GG_ERROR("Game is stopped");
+            return Result<>::Error;
             break;
     }
 
     GG_CHECK(Render());
 
-    GG_CHECK(m_AudioPlayer.Tick(deltaTime));
+    GG_CHECK(m_AudioPlayer->Tick(deltaTime));
+
+    stopOnError.cancel();
 
     return Result<>::Ok;
 }
@@ -359,6 +371,21 @@ Game::ToggleDebugDraw()
 // private:
 
 Result<>
+Game::EnterLoadingLevel()
+{
+    m_LevelLoader = LevelLoader::Load(m_ParsedLevel->GetLevelDef(),
+        *m_FileFetcher,
+        *m_Renderer,
+        *m_AudioPlayer);
+
+    GG_CHECKB(m_LevelLoader, "Failed to create level loader");
+
+    m_Stage = Stage::LoadingLevel;
+
+    return Result<>::Ok;
+}
+
+Result<>
 Game::EnterTitlePage()
 {
     auto amientAudioResult = AmbientAudio::Create(*this);
@@ -367,11 +394,11 @@ Game::EnterTitlePage()
 
     GG_CHECKB(AddTickable(Tickable(*m_AmbientAudio)), "Failed to add ambient audio as tickable");
 
-    auto titleSpriteResult = CreateTitleLabel(m_Level, m_Renderer);
+    auto titleSpriteResult = CreateTitleLabel(*m_Level, *m_Renderer);
     GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
     m_TitleLabel = std::move(*titleSpriteResult);
 
-    auto pressAnySpriteResult = CreatePressAnyLabel(m_Level, m_Renderer);
+    auto pressAnySpriteResult = CreatePressAnyLabel(*m_Level, *m_Renderer);
     GG_CHECKB(pressAnySpriteResult, "Failed to create press any sprite");
     m_PressAnyLabel = std::move(*pressAnySpriteResult);
 
@@ -438,16 +465,35 @@ Game::EnterRunning()
         }
     }
 
-    m_ScoreLabel = CreateScoreLabel(m_Level, m_Renderer, m_Score, m_TotalScore);
+    m_ScoreLabel = CreateScoreLabel(*m_Level, *m_Renderer, m_Score, m_TotalScore);
     GG_CHECKB(m_ScoreLabel, "Failed to create score label");
 
-    m_ScorePopupLabel = CreateScorePopupLabel(m_Level, m_Renderer);
+    m_ScorePopupLabel = CreateScorePopupLabel(*m_Level, *m_Renderer);
     GG_CHECKB(m_ScorePopupLabel, "Failed to create score popup label");
 
     m_Stage = Stage::Running;
 
     // Release the parsed level as it is no longer needed.
     m_ParsedLevel.reset();
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickLoadingLevel()
+{
+    GG_CHECKB(m_LevelLoader, "Level loader not initialized");
+    GG_CHECKB(m_LevelLoader->Update(), "Failed to update level loader");
+
+    if(!m_LevelLoader->IsPending())
+    {
+        m_Level = m_LevelLoader->Take();
+        GG_CHECKB(m_Level, "Failed to take level from loader");
+
+        GG_CHECKB(EnterTitlePage(), "Failed to enter title page");
+
+        m_LevelLoader.Reset();
+    }
 
     return Result<>::Ok;
 }
@@ -503,7 +549,7 @@ Game::TickRunning(float deltaTime)
 
     const Caretaker& caretaker = GetCaretaker();
 
-    m_Renderer.SetView(caretaker.GetPos().x, caretaker.GetPos().y);
+    m_Renderer->SetView(caretaker.GetPos().x, caretaker.GetPos().y);
 
     GG_CHECK(RenderScore());
 
@@ -596,7 +642,7 @@ Game::RenderTitlePage()
     const SpriteFrame titleFrame = m_TitleLabel->GetFrame(0.0f, Angle{});
     const SpriteFrame pressAnyFrame = m_PressAnyLabel->GetFrame(0.0f, Angle{});
 
-    const glm::vec2 logicalDisplaySize = m_Renderer.GetLogicalDisplaySize();
+    const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
 
     // Center horizontally, 2/5 down from the top
     constexpr glm::vec2 titleNormPos{ 0.5f, 2.0f / 5.0f };
@@ -607,24 +653,24 @@ Game::RenderTitlePage()
 
     const Transform2D titleTransform //
         {
-            .Pos = CalcLabelPos(m_Renderer, glm::vec2{ 0, 0 }, titleNormPos, titleFrame),
+            .Pos = CalcLabelPos(*m_Renderer, glm::vec2{ 0, 0 }, titleNormPos, titleFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
 
     const Transform2D pressAnyTransform //
         {
-            .Pos = CalcLabelPos(m_Renderer, glm::vec2{ 0, 0 }, pressAnyNormPos, pressAnyFrame),
+            .Pos = CalcLabelPos(*m_Renderer, glm::vec2{ 0, 0 }, pressAnyNormPos, pressAnyFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_TitleLabel->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer->QueueSprite(m_TitleLabel->GetFrame(0.0f, Angle{}),
                   titleTransform,
                   kTextSpritePriority),
         "Failed to queue title sprite");
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_PressAnyLabel->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer->QueueSprite(m_PressAnyLabel->GetFrame(0.0f, Angle{}),
                   pressAnyTransform,
                   kTextSpritePriority),
         "Failed to queue press any sprite");
@@ -642,11 +688,11 @@ Game::RenderScore()
 
     // Position in the upper left corner.
     glm::vec2 normScorePos =
-        glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer.GetLogicalDisplaySize() };
+        glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer->GetLogicalDisplaySize() };
 
     // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
     normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.25f };
-    const glm::vec2 scorePos = CalcLabelPos(m_Renderer, camPos, normScorePos, spriteFrame);
+    const glm::vec2 scorePos = CalcLabelPos(*m_Renderer, camPos, normScorePos, spriteFrame);
 
     const Transform2D scoreTransform //
         {
@@ -655,7 +701,7 @@ Game::RenderScore()
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer.QueueSprite(m_ScoreLabel->GetFrame(0.0f, Angle{}),
+    GG_CHECKB(m_Renderer->QueueSprite(m_ScoreLabel->GetFrame(0.0f, Angle{}),
                   scoreTransform,
                   kTextSpritePriority),
         "Failed to queue score sprite");
@@ -668,7 +714,7 @@ Game::Render()
 {
     for(Renderable& renderable : m_Renderables)
     {
-        GG_CHECK(renderable.Render(m_Renderer));
+        GG_CHECK(renderable.Render(*m_Renderer));
 
         if(m_DebugDraw)
         {
@@ -690,7 +736,7 @@ Game::QueueFrameRect(const SpriteFrame& spriteFrame, const Transform2D& transfor
     const Rectf drawRect =
         (Rectf{ spriteFrame.GetSize() } - spriteFrame.GetPivot()) * transform.Scale;
 
-    if(!m_Renderer.QueueRectangle(drawRect, transform, kYellow))
+    if(!m_Renderer->QueueRectangle(drawRect, transform, kYellow))
     {
         GG_ERROR("Failed to queue rectangle for prop");
     }
@@ -705,7 +751,7 @@ Game::QueueCollisionRects(const SpriteFrame& spriteFrame, const Transform2D& tra
     {
         const Rectf drawRect = colRect * transform.Scale;
 
-        if(!m_Renderer.QueueRectangle(drawRect, transform, kMagenta))
+        if(!m_Renderer->QueueRectangle(drawRect, transform, kMagenta))
         {
             GG_ERROR("Failed to queue rectangle for prop collision rect");
             break;
@@ -733,13 +779,13 @@ ProjectRect(const Rectf& rect,
 void
 Game::CheckCollisions()
 {
-    const float cellPixPerSide = static_cast<float>(m_Renderer.GetCellPixelsPerSide());
+    const float cellPixPerSide = static_cast<float>(m_Renderer->GetCellPixelsPerSide());
 
     // Y flip the projected map coords to convert from map space +Y up/North to screen space +Y
     // down.
     const glm::vec2 pixelScale = glm::vec2(1, -1) * cellPixPerSide;
 
-    const glm::mat2x2& proj = m_Renderer.GetProjectionMatrix();
+    const glm::mat2x2& proj = m_Renderer->GetProjectionMatrix();
 
     Caretaker& caretaker = GetCaretaker();
 

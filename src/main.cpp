@@ -4,7 +4,6 @@
 #include "Defer.h"
 #include "Game.h"
 #include "Input.h"
-#include "LevelLoader.h"
 #include "LevelParser.h"
 #include "Renderer.h"
 #include "WebGpu.h"
@@ -78,12 +77,10 @@ struct App
     struct LoadingState
     {
         LoadingState(const FilePath& levelPath,
-            Renderer&& renderer,
-            AudioPlayer&& audioPlayer,
-            class WebGpu& webGpu)
+            std::unique_ptr<Renderer>&& renderer,
+            std::unique_ptr<AudioPlayer>&& audioPlayer)
             : Renderer(std::move(renderer)),
               AudioPlayer(std::move(audioPlayer)),
-              WebGpu(&webGpu),
               LevelParser(LevelParser::Fetch(levelPath, FileFetcher))
         {
             GG_ASSERT(LevelParser, "Failed to initialize level parser");
@@ -92,18 +89,15 @@ struct App
         enum class Stage
         {
             FetchingLevel,
-            LoadingLevel,
             Succeeded,
             Failed
         };
 
         FileFetcher FileFetcher;
-        Renderer Renderer;
-        AudioPlayer AudioPlayer;
-        class WebGpu* WebGpu;
+        std::unique_ptr<Renderer> Renderer;
+        std::unique_ptr<AudioPlayer> AudioPlayer;
         Result<LevelParser> LevelParser;
         Result<ParsedLevel> ParsedLevel;
-        Result<LevelLoader> LevelLoader;
 
         Stage m_Stage{ Stage::FetchingLevel };
 
@@ -128,29 +122,9 @@ struct App
                         ParsedLevel = LevelParser->Take();
                         GG_CHECK(ParsedLevel, "Failed to take parsed level");
 
-                        LevelLoader = LevelLoader::Load(ParsedLevel->GetLevelDef(),
-                            FileFetcher,
-                            Renderer,
-                            *WebGpu,
-                            AudioPlayer);
-
-                        GG_CHECK(LevelLoader, "Failed to create level loader");
-
                         // Release the level fetcher once it's no longer needed.
                         LevelParser.Reset();
 
-                        m_Stage = Stage::LoadingLevel;
-                    }
-                    break;
-                case Stage::LoadingLevel:
-                    m_Stage = Stage::Failed;
-                    GG_CHECK(LevelLoader->Update(), "Failed to update level loader");
-                    if(LevelLoader->IsPending())
-                    {
-                        m_Stage = Stage::LoadingLevel;
-                    }
-                    else
-                    {
                         m_Stage = Stage::Succeeded;
                     }
                     break;
@@ -165,7 +139,7 @@ struct App
 
         bool IsPending() const
         {
-            return Stage::FetchingLevel == m_Stage || Stage::LoadingLevel == m_Stage;
+            return Stage::FetchingLevel == m_Stage;
         }
     };
 
@@ -238,9 +212,8 @@ App::Update()
                 kLevelFilePath);
 
             m_State.emplace<LoadingState>(levelPath,
-                std::move(*rendererResult),
-                std::move(*audioPlayerResult),
-                WebGpu);
+                std::make_unique<Renderer>(std::move(*rendererResult)),
+                std::make_unique<AudioPlayer>(std::move(*audioPlayerResult)));
 
             m_Stage = Stage::Loading;
         }
@@ -261,17 +234,13 @@ App::Update()
         {
             auto& oldState = std::get<LoadingState>(m_State);
 
-            auto levelResult = oldState.LevelLoader->Take();
-            GG_CHECKB(levelResult, "Failed to load level");
-
             // Save the references to systems prior to destroying the old state
-            Renderer renderer = std::move(oldState.Renderer);
-            AudioPlayer audioPlayer = std::move(oldState.AudioPlayer);
+            std::unique_ptr<Renderer> renderer = std::move(oldState.Renderer);
+            std::unique_ptr<AudioPlayer> audioPlayer = std::move(oldState.AudioPlayer);
             ParsedLevel parsedLevel = std::move(*oldState.ParsedLevel);
 
             auto gameResult = Game::Create(Input,
                 std::move(parsedLevel),
-                std::move(*levelResult),
                 std::move(renderer),
                 std::move(audioPlayer));
             GG_CHECKB(gameResult, "Failed to create game");
@@ -312,7 +281,10 @@ App::Run()
 
     GG_CHECKB(game.Tick(deltaSec), "Failed to tick game");
 
-    GG_CHECKB(game.GetRenderer().Render(game.GetLevel()), "Failed to render level");
+    if(game.IsLevelLoaded())
+    {
+        GG_CHECKB(game.GetRenderer().Render(game.GetLevel()), "Failed to render level");
+    }
 
     GG_CHECKB(WebGpu.Present(), "Failed to present");
 

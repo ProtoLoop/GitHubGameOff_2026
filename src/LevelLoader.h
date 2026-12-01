@@ -27,7 +27,6 @@ public:
     static Result<LevelLoader> Load(const LevelDef& levelDef,
         FileFetcher& fileFetcher,
         Renderer& renderer,
-        WebGpu& webGpu,
         AudioPlayer& player);
 
     bool IsPending() const;

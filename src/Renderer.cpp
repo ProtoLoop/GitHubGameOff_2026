@@ -564,6 +564,12 @@ Renderer::Renderer(const Params& params, const WebGpu& webGpu)
 {
 }
 
+const WebGpu&
+Renderer::GetWebGpu() const
+{
+    return *m_WebGpu;
+}
+
 glm::uvec2
 Renderer::GetLogicalDisplaySize() const
 {

@@ -44,6 +44,8 @@ public:
     Renderer(Renderer&&) = default;
     Renderer& operator=(Renderer&&) = default;
 
+    const WebGpu& GetWebGpu() const;
+
     /// Returns the logical display size in pixels.
     glm::uvec2 GetLogicalDisplaySize() const;
 

@@ -16,7 +16,7 @@ public:
     /// Loads a cell map.
     /// Each path in tileset paths corresponds to the texture used for a layer of the map.
     static Result<CellMapLoader> Load(
-        const CellMapDef& cellMapDef, Renderer& renderer, FileFetcher& fileFetcher, WebGpu& webGpu);
+        const CellMapDef& cellMapDef, Renderer& renderer, FileFetcher& fileFetcher);
 
     bool IsPending() const;
 
@@ -36,7 +36,6 @@ private:
 class CellMap
 {
 public:
-
     /// Returns the bind group for the map's tile set texture.
     wgpu::BindGroup GetTileSetBindGroup() const;
 

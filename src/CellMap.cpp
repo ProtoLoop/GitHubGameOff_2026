@@ -29,15 +29,15 @@ PruneTileSheets(const std::span<const FilePath> paths,
 /// CellMapLoader
 
 Result<CellMapLoader>
-CellMapLoader::Load(
-    const CellMapDef& cellMapDef, Renderer& renderer, FileFetcher& fileFetcher, WebGpu& webGpu)
+CellMapLoader::Load(const CellMapDef& cellMapDef, Renderer& renderer, FileFetcher& fileFetcher)
 {
     auto prunedTileSheetsResult = PruneTileSheets(cellMapDef.TileSheets, cellMapDef.Layers);
     GG_CHECKB(prunedTileSheetsResult, "Failed to prune tile sheets");
 
     // FIXME(KB) - deal with duplicate texture paths in the tile sheets.
 
-    auto loaderResult = TextureLoader::Load(*prunedTileSheetsResult, fileFetcher, webGpu, "Test");
+    auto loaderResult =
+        TextureLoader::Load(*prunedTileSheetsResult, fileFetcher, renderer.GetWebGpu(), "Test");
     GG_CHECKB(loaderResult, "Failed to start texture load");
 
     return CellMapLoader(std::move(*loaderResult), renderer, cellMapDef.CellsPerSide);
