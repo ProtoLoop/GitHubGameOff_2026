@@ -99,7 +99,7 @@ orientation.
 Terrain sampling repeats each whole texture without procedural selection or
 transformations. Source coordinates are world pixel coordinates modulo the
 texture dimension, independent of occupancy or layer identity. See the
-[terrain rendering contract](../Mosaic/docs/FILE_FORMATS.md#terrain-dimensions-and-selection).
+[terrain rendering contract](../Mosaic/docs/RENDERING.md#terrain-dimensions-and-selection).
 
 Only painted cells and rendering settings are saved. Mask patterns, mask-sheet
 choices, and orientations are derived by both editor and runtime.
@@ -107,7 +107,7 @@ Painting or erasing changes the four affected junction patterns. Undo and redo
 restore occupancy and settings, which reproduce the rendering choices.
 
 Mask orientation uses source-axis flips followed by clockwise rotation. See
-[File formats](../Mosaic/docs/FILE_FORMATS.md) for exact selection, sampling,
+[Rendering](../Mosaic/docs/RENDERING.md) for exact selection, sampling,
 and transform conventions.
 
 ## Mask artwork requirements

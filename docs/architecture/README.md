@@ -14,6 +14,15 @@ Each file has a different job:
 | [Architecture Backlog](backlog.md) | Architectural questions that still need a decision |
 | [Development guide](../development.md) | Build structure, dependencies, runtime boundaries, and configure/build/run instructions |
 
+Mosaic system references:
+
+| Document | What it contains |
+| --- | --- |
+| [File formats](../../Mosaic/docs/FILE_FORMATS.md) | Saved level JSON and validation |
+| [Rendering](../../Mosaic/docs/RENDERING.md) | Versioned sampling, masks, and transforms |
+| [Editor behavior](../../Mosaic/docs/EDITOR_BEHAVIOR.md) | Tools, selection, resizing, and history |
+| [Project I/O](../../Mosaic/docs/PROJECT_IO.md) | Discovery, level selection, HTTP, and saves |
+
 The categories are related but should stay separate. Principles guide our
 judgment. Patterns show how we put those principles into practice. Conventions
 record concrete expectations for project code. Decisions record why we chose

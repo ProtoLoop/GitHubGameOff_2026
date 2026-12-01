@@ -101,29 +101,29 @@ export async function loadProject(folder: string, filename: string, allowMissing
                 decoded.push(await decodeAsset(await response.blob(), filename, subfolder + filename, kind));
             }
         }
-        const propFolder = "assets/props/";
-        const propRoot = new URL(propFolder, folder).href;
-        for(const url of await listPropDirectory(propRoot))
-        {
-            const filename = relativeAssetPath(propRoot, url);
-            const response = await fetch(url, { cache: "no-store" });
-            if(!response.ok) { throw new Error(`Could not load ${filename} (HTTP ${response.status})`); }
-            decoded.push(await decodeSequence(await response.blob(), filename, propFolder + filename));
-        }
         const response = await fetch(new URL(filename, folder), { cache: "no-store" });
         if(!response.ok && !(allowMissing && response.status === 404)) { throw new Error(`Could not load ${filename} (HTTP ${response.status})`); }
         const levelBlob = response.status === 404 ? null : await response.blob();
-        if(levelBlob !== null)
+        if(levelBlob === null)
         {
-            const known = new Set(decoded.filter((asset) => asset.kind === "prop").map((asset) => asset.id));
+            const propFolder = "assets/props/";
+            const propRoot = new URL(propFolder, folder).href;
+            for(const url of await listPropDirectory(propRoot))
+            {
+                const filename = relativeAssetPath(propRoot, url);
+                const response = await fetch(url, { cache: "no-store" });
+                if(!response.ok) { throw new Error(`Could not load ${filename} (HTTP ${response.status})`); }
+                decoded.push(await decodeSequence(await response.blob(), filename, propFolder + filename));
+            }
+        }
+        else
+        {
             for(const id of await projectTexturePaths(levelBlob))
             {
-                if(known.has(id)) { continue; }
                 const url = new URL(id.split("/").map(encodeURIComponent).join("/"), folder);
                 const imageResponse = await fetch(url, { cache: "no-store" });
                 if(!imageResponse.ok) { throw new Error(`Could not load ${id} (HTTP ${imageResponse.status})`); }
                 decoded.push(await decodeSequence(await imageResponse.blob(), id, id));
-                known.add(id);
             }
         }
         const tiles = decoded.filter((asset): asset is ImageAsset => asset.kind === "tile");

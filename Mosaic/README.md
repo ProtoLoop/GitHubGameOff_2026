@@ -8,7 +8,7 @@ GraveyardShift/
   assets/
     tiles/       # equally sized square seamless terrain textures
     masks/       # 256×256 alpha-mask sheets
-    props/       # optional discovered sprite images, including transparency
+    props/       # optional sprite images, including transparency
   level.json     # created when you save
 ```
 
@@ -95,8 +95,8 @@ The app starts in **Select** mode. Later level switches and reloads retain the c
   at the type scale, with its pivot under the cursor. Left-click places one copy and stays in Place for repeated
   stamping. Escape or right-click returns to Select, keeping the last copy selected.
   Choose a prop or actor swatch again to resume placement. Previewing does not save or create
-  undo actions. Add PNG, JPEG, or WebP images anywhere under `assets/props/` and
-  reload to add sprite resources. Add definitions in JSON to make them placeable. Rectangular images support 1–4096 pixels per axis.
+  undo actions. Add PNG, JPEG, or WebP images under `assets/`, add their sequence,
+  sprite, and type definitions in JSON, and reload to make them placeable. Rectangular images support 1–4096 pixels per axis.
 - `sequences` is a catalog of named image sequences. Each entry stores `name`,
   `texPath`, `srcRect`, `pivot`, `tint`, and `collisionRects`, with optional
   `size: { w, h }` specifying one frame's pixel dimensions. Omit `size` to use the
@@ -108,8 +108,8 @@ The app starts in **Select** mode. Later level switches and reloads retain the c
   `tint: { r, g, b, a }` multiplies each color and alpha channel, with components
   that are finite and non-negative, with no upper limit. Omission means white. Edit metadata in JSON and reload.
   Referenced textures may be anywhere under the project's `assets/` directory.
-  Automatic discovery still appends only images under `assets/props/` that are
-  not already referenced by the catalog.
+  Existing levels load only referenced sequence textures and preserve their saved
+  catalogs. New levels without a JSON file discover images under `assets/props/`.
   The optional `srcRect: { x, y, w, h }` selects a rectangle in texture pixels
   from the upper-left corner. Omission or `{}` selects the full texture. Components must
   be integers, dimensions positive, and the rectangle entirely inside the texture.
@@ -123,8 +123,8 @@ The app starts in **Select** mode. Later level switches and reloads retain the c
   that image. Size, pivot, tint, and collision rectangles stay on sequences.
   Prop and actor instances can override scale with an absolute positive `scale` value.
   Reordering either top-level catalog does not change references. Edit sprite
-  groups in JSON and reload. Newly discovered images each get one sequence and
-  one same-named sprite. Name conflicts fail loading.
+  groups in JSON and reload. Images discovered when creating a new level each get
+  one sequence and one same-named sprite. Name conflicts fail loading.
 - **Props** lists `propTypes` entries with `name`, `sprite`, and required `scale`. **Actors** lists
   `actorTypes` entries with `name`, `class`, `sprite`, and required `scale`. The sprite reference
   selects the appearance. Each type scale must be finite and greater than zero. The actor class identifies runtime behavior, which Mosaic
@@ -195,7 +195,10 @@ error instead of starting a new level. Successful switches clear undo history.
 Use one editor per project because concurrent saves overwrite each other.
 
 Run checks with `cmake --build Mosaic/build --target check`.
-See [FILE_FORMATS.md](docs/FILE_FORMATS.md) for the JSON and HTTP contract.
+See [File formats](docs/FILE_FORMATS.md) for JSON,
+[Rendering](docs/RENDERING.md) for drawing rules,
+[Editor behavior](docs/EDITOR_BEHAVIOR.md) for editing rules, and
+[Project I/O](docs/PROJECT_IO.md) for discovery and HTTP persistence.
 
 Mosaic reads and writes version 30 only, without migration support. The game loads
 prop and actor placements from their type catalogs. Actors currently support the

@@ -274,7 +274,7 @@ mutating the document. This follows
 [clear responsibility](principles.md#make-it-clear-who-is-responsible).
 
 The authoritative algorithms and reference values are in
-[File formats](../../Mosaic/docs/FILE_FORMATS.md#terrain-dimensions-and-selection).
+[Rendering](../../Mosaic/docs/RENDERING.md#terrain-dimensions-and-selection).
 See [Coverage masks](../COVERAGE_MASKS.md) for the relationship between the grids.
 
 ## Game entities and level-owned node storage
@@ -398,7 +398,7 @@ Mosaic sample adopts the new format. The existing game atlas shader remains
 separate runtime work and does not yet implement this contract.
 
 This supersedes [Mosaic terrain tiles and cell coverage](#mosaic-terrain-tiles-and-cell-coverage).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#terrain-dimensions-and-selection)
+See [Rendering](../../Mosaic/docs/RENDERING.md#terrain-dimensions-and-selection)
 and [Coverage masks](../COVERAGE_MASKS.md).
 
 
@@ -432,7 +432,7 @@ preserving its terrain sampling contract. The game does not yet load these props
 Game resource identities and Y-up transforms require a separate integration design.
 
 This follows [clear responsibility](principles.md#make-it-clear-who-is-responsible).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props) and the
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences) and the
 [user guide](../../Mosaic/README.md).
 
 
@@ -485,7 +485,7 @@ Existing project files are not rewritten as part of this change.
 
 This supersedes version 9 support in
 [nested tile and prop assets](#mosaic-nested-tile-and-prop-assets).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic configurable square map size
@@ -578,7 +578,7 @@ preserved. Game-side resources are outside this editor change.
 
 This supersedes the version support and pixel-valued prop coordinates in
 [configurable square map size](#mosaic-configurable-square-map-size).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic centered coordinates and resizing
@@ -613,7 +613,7 @@ updated once using `x = oldX - gridSize / 2` and `y = gridSize / 2 - oldY`, keep
 all other content intact. This supersedes the origin in
 [prop cell coordinates](#mosaic-prop-cell-coordinates) and the resize anchoring
 and size constraints in [configurable square map size](#mosaic-configurable-square-map-size).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic prop asset pivots and scale
@@ -647,7 +647,7 @@ placements. This supersedes the version support and center-only anchoring in
 Map coordinates, terrain rendering, and instance rotation fields remain unchanged.
 The C++ loader is outside this change and still expects the previous string catalog.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic project-root asset paths
@@ -709,7 +709,7 @@ pivot aliases. Project2 is converted while preserving pivots and placements and
 adding empty bounds. This supersedes version support in
 [project-root asset paths](#mosaic-project-root-asset-paths) and the serialized
 pivot structure in [prop asset pivots and scale](#mosaic-prop-asset-pivots-and-scale).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic prop position objects
@@ -730,7 +730,7 @@ or unrelated data. Game loader compatibility is separate work.
 
 This supersedes version support in
 [prop collision bounds](#mosaic-prop-collision-bounds).
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic prop source rectangles
@@ -764,7 +764,7 @@ geometry in [prop asset pivots and scale](#mosaic-prop-asset-pivots-and-scale) a
 [prop collision bounds](#mosaic-prop-collision-bounds). C++ loader integration is
 separate work. There are no dependency or build requirement changes.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic full-texture source rectangle shorthand
@@ -791,7 +791,7 @@ This supersedes version support and full-texture serialization in
 [prop source rectangles](#mosaic-prop-source-rectangles). C++ integration remains
 separate work. No dependencies or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic prop collider naming
@@ -816,7 +816,7 @@ and the field name in [prop collision bounds](#mosaic-prop-collision-bounds).
 C++ loader integration remains separate work. No dependencies or build
 requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic collision rectangle naming
@@ -840,7 +840,7 @@ field aliases. Project2's keys and version are updated while preserving values.
 This supersedes [prop collider naming](#mosaic-prop-collider-naming). C++ loader
 integration remains separate work. No dependencies or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic opaque project extensions
@@ -884,7 +884,7 @@ and version support in [collision rectangle naming](#mosaic-collision-rectangle-
 The C++ loader is unchanged and currently rejects empty source-rectangle objects.
 Game-loader integration remains separate work. No dependencies or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic named sprite sequences
@@ -926,7 +926,7 @@ the game still derives names from filenames, defaults omitted `dim` to texture
 size, and does not load this tint field. Game integration remains separate work.
 No third-party dependencies or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic sprite sequence size
@@ -949,7 +949,7 @@ This supersedes version support and frame-dimension naming in
 C++ files are unchanged. The game's `Dim` member and JSON `dim` field remain
 separate integration work. No dependencies, licenses, or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic sprites and facing sequences
@@ -992,7 +992,7 @@ references in [named sprite sequences](#mosaic-named-sprite-sequences).
 The C++ loader and runtime are unchanged. No dependencies, licenses, or build
 requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Level-owned audio resources and game-owned playback
@@ -1109,7 +1109,7 @@ C++ files are unchanged. The current runtime loader expects the old prop layout
 and does not consume actor placements, so runtime integration remains necessary.
 No dependencies, licenses, toolchains, or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-and-placements)
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#placements)
 and the [Mosaic guide](../../Mosaic/README.md).
 
 
@@ -1130,7 +1130,7 @@ preserving their other data. This supersedes version support and field names in
 [explicit prop and actor catalogs](#mosaic-explicit-prop-and-actor-catalogs).
 C++ integration remains separate. No dependencies or build requirements change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-and-placements).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#placements).
 
 
 ## Mosaic non-negative tint multipliers
@@ -1156,7 +1156,7 @@ version support in [placement types and actor classes](#mosaic-placement-types-a
 and the upper tint bound introduced with [named sprite sequences](#mosaic-named-sprite-sequences).
 C++ files, dependencies, and build requirements are unchanged.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#decorative-props).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences).
 
 
 ## Mosaic instance scale overrides
@@ -1188,7 +1188,7 @@ and extends the placement contract in [placement types and actor classes](#mosai
 C++ integration remains separate and instance scale overrides are not consumed by
 the runtime. Dependencies, licenses, and build requirements do not change.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-and-placements)
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#placements)
 and the [Mosaic guide](../../Mosaic/README.md).
 
 
@@ -1216,7 +1216,7 @@ The C++ runtime already uses type defaults and absolute instance overrides, and
 requires no changes for this Mosaic update. Dependencies and build requirements
 are unchanged.
 
-See [File formats](../../Mosaic/docs/FILE_FORMATS.md#prop-and-actor-definitions-and-placements).
+See [File formats](../../Mosaic/docs/FILE_FORMATS.md#placements).
 
 ## Deferred entity changes and borrowed registries
 
@@ -1362,7 +1362,7 @@ choices without a project manifest or a new JSON format version.
 
 This supersedes the single-file restriction in
 [Mosaic project folders and HTTP persistence](#mosaic-project-folders-and-http-persistence).
-See [level file selection](../../Mosaic/docs/FILE_FORMATS.md#level-file-selection).
+See [level file selection](../../Mosaic/docs/PROJECT_IO.md#level-file-selection).
 
 
 ## Mosaic single project
@@ -1378,7 +1378,7 @@ share one asset root. It supersedes the multi-project discovery and routing in
 The level format and save lifecycle are unchanged.
 
 See the [Mosaic guide](../../Mosaic/README.md) and
-[HTTP contract](../../Mosaic/docs/FILE_FORMATS.md#http-contract).
+[HTTP contract](../../Mosaic/docs/PROJECT_IO.md#http-contract).
 
 ## Parsed level ownership through initial population
 
@@ -1416,3 +1416,21 @@ for progression, failures, and readiness.
 This supersedes [Game-owned level loading](#game-owned-level-loading) and follows
 the [cooperative task pattern](patterns.md#cooperative-tasks). See the
 [runtime boundary](../development.md#runtime-boundary).
+
+
+## Explicit sprite catalogs for existing Mosaic levels
+
+Date: 2026-12-01. Status: Accepted.
+
+Existing levels load only textures referenced by their saved sequences and preserve
+saved sequence and sprite catalogs without appending unreferenced images. This
+supersedes automatic sprite discovery on existing-level loads so unused assets
+cannot cause name conflicts, exceed catalog limits, or enter later saves. Each
+unique referenced texture is fetched and decoded once. Missing referenced assets
+and invalid catalogs still fail loading. New levels without JSON retain recursive
+prop discovery, and terrain and mask discovery remains unchanged.
+
+This changes the editor's asset discovery policy, not the serialized layout or
+interpretation of saved entries. The format remains version 30. See
+[Project I/O](../../Mosaic/docs/PROJECT_IO.md#asset-discovery) for loading behavior
+and [File formats](../../Mosaic/docs/FILE_FORMATS.md#sequences) for sequence fields.

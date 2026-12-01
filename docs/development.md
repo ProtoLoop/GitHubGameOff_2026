@@ -149,7 +149,8 @@ does not copy assets or embed them in WebAssembly. Keep `level1.json`, `level2.j
 `assets/` beside `index.html` when hosting, including in a subdirectory.
 
 Use the [file format reference](../Mosaic/docs/FILE_FORMATS.md) for level JSON,
-sprite definitions, and HTTP persistence rules.
+sprite definitions, and [Project I/O](../Mosaic/docs/PROJECT_IO.md) for HTTP
+persistence rules.
 
 ## Stage a GitHub Pages deployment
 

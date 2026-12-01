@@ -265,7 +265,7 @@ Deno.test("props round-trip with catalog order, transforms and placement order i
         { type: sequenceName(asset), pos: { x: 1, y: 2 }, rot: 270 }
     ]);
     const loaded = await readProject(blob, [tile, mask, extra, asset]);
-    assert.deepEqual(loaded.sequences, [{ ...asset, name: sequenceName(asset), size: undefined, tint: sequenceTint(asset) }, extra]);
+    assert.deepEqual(loaded.sequences, [{ ...asset, name: sequenceName(asset), size: undefined, tint: sequenceTint(asset) }]);
     assert.deepEqual(loaded.placements.map(({ x, y, rotation }) => ({ x, y, rotation })),
         project.placements.map(({ x, y, rotation }) => ({ x, y, rotation })));
     assert.equal(loaded.nextPlacementId, 2);
@@ -315,14 +315,13 @@ Deno.test("prop metadata defaults independently and round-trips without mutating
         const loaded = await readProject(new Blob([JSON.stringify(data)]), [tile, mask, extra, asset]);
         const expected = { pivotX: 0.5, pivotY: 0.5, ...fields, collisionRects: [] };
         assert.deepEqual(loaded.sequences[0], { ...asset, name: sequenceName(asset), size: undefined, tint: sequenceTint(asset), ...expected });
-        assert.equal(loaded.sequences[1], extra);
+        assert.equal(loaded.sequences.length, 1);
         assert.equal(loaded.placements[0].definition.sprite.sequences[0], loaded.sequences[0]);
         assert.equal(loaded.placements[0].definition.sprite.sequences[0].image, asset.image);
         assert.deepEqual([asset.pivotX, asset.pivotY], [0.5, 0.5]);
         const saved = await writeProject(loaded);
         assert.deepEqual(JSON.parse(await saved.text()).sequences, [
-            { name: sequenceName(asset), tint: sequenceTint(asset), texPath: "/" + asset.id, pivot: { x: expected.pivotX, y: expected.pivotY }, srcRect: {}, collisionRects: [] },
-            { name: sequenceName(extra), tint: sequenceTint(extra), texPath: "/" + extra.id, pivot: { x: 0.5, y: 0.5 }, srcRect: {}, collisionRects: [] }
+            { name: sequenceName(asset), tint: sequenceTint(asset), texPath: "/" + asset.id, pivot: { x: expected.pivotX, y: expected.pivotY }, srcRect: {}, collisionRects: [] }
         ]);
         const again = await readProject(saved, [tile, mask, extra, asset]);
         assert.deepEqual(JSON.parse(await (await writeProject(again)).text()), JSON.parse(await saved.text()));
@@ -340,7 +339,7 @@ Deno.test("prop metadata defaults independently and round-trips without mutating
     await assert.rejects(() => readProject(new Blob([JSON.stringify(data).replace('"overflow"', "1e400")]), [tile, mask, asset]));
 });
 
-Deno.test("nested paths round-trip and newly discovered catalogs append without changing references", async () => {
+Deno.test("nested paths round-trip and only terrain discovery appends without changing references", async () => {
     const first = image("tile", "woods/ground.png");
     const second = image("tile", "fields/ground.png");
     const extra = image("tile", "a/ground.png");
@@ -358,13 +357,13 @@ Deno.test("nested paths round-trip and newly discovered catalogs append without 
     const blob = await writeProject(project);
     const loaded = await readProject(blob, [extra, second, first, mask, newProp, prop]);
     assert.deepEqual(loaded.tileSheets, [first, second, extra]);
-    assert.deepEqual(loaded.sequences, [{ ...prop, name: sequenceName(prop), size: undefined, tint: sequenceTint(prop) }, newProp]);
+    assert.deepEqual(loaded.sequences, [{ ...prop, name: sequenceName(prop), size: undefined, tint: sequenceTint(prop) }]);
     assert.equal(loaded.layers[1].sheet, second);
     assert.equal(loaded.placements[0].definition.sprite.sequences[0], loaded.sequences[0]);
     assert.equal(loaded.placements[0].definition.sprite.sequences[0].image, prop.image);
     const saved = JSON.parse(await (await writeProject(loaded)).text());
     assert.deepEqual(saved.tileSheets, [first, second, extra].map((asset) => "/" + asset.id));
-    assert.deepEqual(saved.sequences, [prop, newProp].map((asset) => ({
+    assert.deepEqual(saved.sequences, [prop].map((asset) => ({
         name: sequenceName(asset), tint: sequenceTint(asset), texPath: "/" + asset.id, pivot: { x: 0.5, y: 0.5 }, srcRect: {}, collisionRects: []
     })));
     const again = await readProject(await writeProject(loaded), [extra, second, first, mask, newProp, prop]);
@@ -619,7 +618,7 @@ Deno.test("sequence metadata rejects invalid names, frame dimensions and tints",
     await assert.rejects(() => readProject(new Blob([JSON.stringify(data)]), [tile, mask, asset]));
 });
 
-Deno.test("sprite names resolve independently of catalog order and discovery preserves explicit groups", async () => {
+Deno.test("sprite names resolve independently of catalog order and unused images preserve explicit groups", async () => {
     const north: SpriteSequence = { kind: "prop", id: "assets/props/actor.png", label: "actor", name: "North",
         blob: new Blob(), url: "blob:actor", image: {} as CanvasImageSource, width: 64, height: 32,
         srcRect: { x: 0, y: 0, w: 64, h: 16 }, size: { w: 16, h: 16 },
@@ -640,19 +639,19 @@ Deno.test("sprite names resolve independently of catalog order and discovery pre
     assert.deepEqual(loaded.placements[0].definition.sprite.sequences.map(sequenceName), ["South", "North"]);
     assert.equal(loaded.placements[0].definition.sprite.sequences[0], loaded.sequences[0]);
     assert.equal(loaded.sprites[0].sequences[0], loaded.placements[0].definition.sprite.sequences[1]);
-    assert.deepEqual(loaded.sprites.map((sprite) => sprite.name), ["Portrait", "Actor", "Tree"]);
-    assert.equal(loaded.sprites[2].sequences[0], extra);
+    assert.deepEqual(loaded.sprites.map((sprite) => sprite.name), ["Portrait", "Actor"]);
     const saved = await writeProject(loaded);
     const output = JSON.parse(await saved.text());
-    assert.deepEqual(output.sprites, [...data.sprites, { name: "Tree", sequences: ["Tree"] }]);
+    assert.deepEqual(output.sprites, data.sprites);
     assert.deepEqual(output.props, data.props);
     assert(!Object.hasOwn(output, "propAssets"));
     assert(!Object.hasOwn(output.props[0], "index"));
     const again = await readProject(saved, [tile, mask, north, extra]);
     assert.deepEqual(JSON.parse(await (await writeProject(again)).text()), output);
-    // A newly discovered sequence must not silently join or rename an existing sprite.
-    const conflicting = { ...extra, name: "Actor" };
-    await assert.rejects(() => readProject(new Blob([JSON.stringify(data)]), [tile, mask, north, conflicting]), /duplicate sprite name/);
+    // Unreferenced textures cannot introduce name conflicts or exceed catalog limits.
+    const unused = Array.from({ length: 257 }, (_, index) => ({ ...extra, name: "Actor", id: `assets/props/${index}.png` }));
+    const isolated = await readProject(new Blob([JSON.stringify(data)]), [tile, mask, north, ...unused]);
+    assert.deepEqual(JSON.parse(await (await writeProject(isolated)).text()), output);
 });
 
 Deno.test("sprite catalogs reject malformed names, empty groups, missing references and old versions", async () => {
@@ -721,7 +720,7 @@ Deno.test("explicit object catalogs round-trip by name without promoting discove
     const loaded = await readProject(new Blob([JSON.stringify(data)]), [tile, mask, image, extra]);
     assert.equal(loaded.placements[1].definition, loaded.actorTypes[1]);
     assert.equal(loaded.placements[2].definition, loaded.actorTypes[0]);
-    assert.equal(loaded.sprites.length, 2);
+    assert.equal(loaded.sprites.length, 1);
     assert.equal(loaded.propTypes.length, 1);
     assert.equal(loaded.actorTypes.length, 2);
     const saved = JSON.parse(await (await writeProject(loaded)).text());

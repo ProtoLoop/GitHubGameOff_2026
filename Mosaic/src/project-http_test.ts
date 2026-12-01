@@ -128,21 +128,22 @@ Deno.test("project loading retains nested identities and labels, decoding filena
 
 Deno.test("explicit sequence textures load once within the project root and failures release candidates", async () => {
     const folder = "http://localhost/project/";
-    const texture = folder + "assets/anims/actor%20%23.png";
+    const texture = folder + "assets/props/actor%20%23.png";
     const data = {
         format: "mosaic", version: 30, gridSize: 2,
         tileSheets: ["/assets/tiles/tile.png"], maskSheets: ["/assets/masks/mask.png"], maskMode: "random",
         layers: [{ sheet: 0, cells: [] }], props: [], actors: [], propTypes: [], actorTypes: [],
         sprites: [{ name: "Actor", sequences: ["Walk", "Idle"] }],
         sequences: [
-            { name: "Walk", texPath: "/assets/anims/actor #.png", size: { w: 16, h: 16 } },
-            { name: "Idle", texPath: "/assets/anims/actor #.png", size: { w: 32, h: 32 } }
+            { name: "Walk", texPath: "/assets/props/actor #.png", size: { w: 16, h: 16 } },
+            { name: "Idle", texPath: "/assets/props/actor #.png", size: { w: 32, h: 32 } }
         ],
         editor: { activeLayer: 0, view: { zoom: 1, scrollLeft: 0, scrollTop: 0, showGrid: true } }
     };
     const server = directoryServer({
         [folder + "assets/tiles/"]: ["tile.png"], [folder + "assets/masks/"]: ["mask.png"],
-        [folder + "assets/tiles/tile.png"]: 200, [folder + "assets/masks/mask.png"]: 200, [texture]: 200
+        [folder + "assets/tiles/tile.png"]: 200, [folder + "assets/masks/mask.png"]: 200, [texture]: 200,
+        [folder + "assets/props/"]: Array.from({ length: 257 }, (_, index) => `unused${index}/`)
     });
     const directoryFetch = globalThis.fetch;
     const originalBitmap = globalThis.createImageBitmap;
@@ -171,6 +172,8 @@ Deno.test("explicit sequence textures load once within the project root and fail
         assert.equal(project.sprites[0].name, "Actor");
         assert.deepEqual(project.sprites[0].sequences, project.sequences);
         assert.equal(server.requests.filter((url) => url === texture).length, 1);
+        assert(!server.requests.includes(folder + "assets/props/"));
+        assert(!server.requests.some((url) => url.includes("unused")));
         for(const url of new Set(documentAssets(project).map((asset) => asset.url))) { URL.revokeObjectURL(url); }
         revoked.length = 0;
         missing = true;

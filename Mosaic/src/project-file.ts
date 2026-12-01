@@ -1,5 +1,5 @@
 import { kMinGridSize, kMaxGridSize, validGridSize } from "./grid.ts";
-import { validateDocument, appendDiscoveredSequences, sequenceName, sequenceTint, type ImageAsset, type SpriteSequence, type ProjectDocument, type JsonValue, type ObjectDefinition, type Placement } from "./document.ts";
+import { validateDocument, sequenceName, sequenceTint, type ImageAsset, type SpriteSequence, type ProjectDocument, type JsonValue, type ObjectDefinition, type Placement } from "./document.ts";
 
 /// Format plain JSON data, keeping small scalar-only objects on one line.
 function formatJson(value: unknown, depth: number, column: number): string
@@ -279,7 +279,6 @@ export async function readProject(blob: Blob, available: readonly (ImageAsset | 
         asset.kind === "tile" && !tileSheets.includes(asset))];
     project.masks = [...masks, ...available.filter((asset): asset is ImageAsset =>
         asset.kind === "mask" && !masks.includes(asset))];
-    appendDiscoveredSequences(project, available.filter((asset): asset is SpriteSequence => asset.kind === "prop"));
     validateDocument(project);
     // Validate the original coordinates before rounding so invalid bounds still fail.
     for(const prop of project.placements)
