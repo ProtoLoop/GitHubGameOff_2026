@@ -7,22 +7,42 @@
     <style>
       :root { color-scheme: dark; }
       body {
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100dvh;
         margin: 0;
         padding: 20px;
+        display: grid;
+        grid-template-rows: 1fr auto 1fr;
         background: #16181d;
         color: #e8e9ed;
         font-family: system-ui, sans-serif;
       }
+      main {
+        grid-row: 2;
+        justify-self: center;
+        max-width: 100%;
+        min-width: 0;
+      }
       canvas {
         display: block;
         max-width: 100%;
+        max-height: calc(100vh - 80px);
+        max-height: calc(100dvh - 80px);
         height: auto;
         border: 0;
         padding: 0;
         background: #000;
       }
       #canvas { touch-action: none; }
-      #status { min-height: 1.5em; color: #b5b9c5; }
+      #status {
+        grid-row: 3;
+        align-self: start;
+        margin: 12px 0 0;
+        min-height: 1.5em;
+        color: #b5b9c5;
+        text-align: center;
+      }
     </style>
   </head>
   <body>
