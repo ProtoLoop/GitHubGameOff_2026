@@ -1,5 +1,7 @@
 #include "Timer.h"
 
+#include <algorithm>
+
 /// CountdownTimer
 
 void
@@ -34,5 +36,14 @@ CountdownTimer::Tick(float deltaTime)
     {
         return;
     }
+
+    if(deltaTime >= GetRemaining())
+    {
+        m_Elapsed = m_Duration;
+        return;
+    }
+
     m_Elapsed += deltaTime;
+
+    m_Elapsed = std::min(m_Elapsed, m_Duration);
 }

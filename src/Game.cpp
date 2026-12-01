@@ -11,6 +11,7 @@
 #include "Sprite.h"
 
 #include <algorithm>
+#include <cmath>
 #include <format>
 #include <glm/ext/vector_float2.hpp>
 #include <string_view>
@@ -94,13 +95,30 @@ Result<Sprite>
 CreatePreMatchLabel(const Level& level, Renderer& renderer, const uint32_t levelNumber)
 {
     char buffer[64]; // NOLINT
-    auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "Level {}", levelNumber);
+    auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "Night {}", levelNumber);
 
     const std::string_view text(&buffer[0], static_cast<size_t>(len));
 
     return CreateTextSprite(level,
         renderer,
         kFontName_MainFont,
+        text,
+        kMediumFontSize,
+        kTextColor,
+        kMediumOutlineThickness);
+}
+
+Result<Sprite>
+CreateMatchTimerLabel(const Level& level, Renderer& renderer, const uint32_t time)
+{
+    char buffer[64]; // NOLINT
+    auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "{}", time);
+
+    const std::string_view text(&buffer[0], static_cast<size_t>(len));
+
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_ScoreFont,
         text,
         kMediumFontSize,
         kTextColor,
@@ -624,6 +642,14 @@ Game::EnterRunning()
 
     m_LevelState->m_ScorePopupLabel = std::move(*scorePopupResult);
 
+    m_LevelState->m_MatchTimerValue = static_cast<uint32_t>(kMatchDurations[m_CurrentLevel]);
+    m_LevelState->m_MatchTimer.Start(kMatchDurations[m_CurrentLevel]);
+    auto timerLabelResult =
+        CreateMatchTimerLabel(*m_LevelState->m_Level, *m_Renderer, m_LevelState->m_MatchTimerValue);
+    GG_CHECKB(timerLabelResult, "Failed to create timer label");
+
+    m_LevelState->m_MatchTimerLabel = std::move(*timerLabelResult);
+
     // Release the parsed level as it is no longer needed.
     m_ParsedLevel.reset();
 
@@ -792,7 +818,15 @@ Game::TickRunning(float deltaTime)
 
     m_Renderer->SetCameraPos(caretaker.GetPos());
 
+    GG_CHECK(TickMatchTimer(deltaTime));
+
     GG_CHECK(RenderScore());
+    GG_CHECK(RenderMatchTimer());
+
+    if(m_LevelState->m_MatchTimer.IsExpired())
+    {
+        GG_CHECKB(EnterPostMatchScreen(), "Failed to enter post match screen");
+    }
 
     return Result<>::Ok;
 }
@@ -810,6 +844,32 @@ Game::TickPostMatchScreen(float /*deltaTime*/)
     {
         GG_CHECK(RenderPostMatch());
         GG_CHECK(RenderPressAny());
+    }
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickMatchTimer(float deltaTime)
+{
+    m_LevelState->m_MatchTimer.Tick(deltaTime);
+
+    const uint32_t timeRemaining =
+        static_cast<uint32_t>(std::ceil(m_LevelState->m_MatchTimer.GetRemaining()));
+
+    if(timeRemaining < m_LevelState->m_MatchTimerValue)
+    {
+        while(timeRemaining < m_LevelState->m_MatchTimerValue)
+        {
+            m_LevelState->m_MatchTimerValue--;
+        }
+
+        auto timerLabelResult = CreateMatchTimerLabel(*m_LevelState->m_Level,
+            *m_Renderer,
+            m_LevelState->m_MatchTimerValue);
+        GG_CHECKB(timerLabelResult, "Failed to create timer label");
+
+        m_LevelState->m_MatchTimerLabel = std::move(*timerLabelResult);
     }
 
     return Result<>::Ok;
@@ -973,17 +1033,17 @@ Game::RenderScore()
     const SpriteFrame spriteFrame = m_LevelState->m_ScoreLabel->GetFrame(0.0f, Angle{});
 
     // Position in the upper left corner.
-    glm::vec2 normScorePos =
+    glm::vec2 normPos =
         glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer->GetLogicalDisplaySize() };
 
     // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
-    normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.25f };
+    normPos -= normPos * glm::vec2{ 0.25f, 0.25f };
 
     const glm::vec2& camPos = m_Renderer->GetCameraPos();
 
     const Transform2D scoreTransform //
         {
-            .Pos = CalcLabelPos(*m_Renderer, camPos, normScorePos, spriteFrame),
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
@@ -1052,6 +1112,36 @@ Game::RenderPostMatch()
 
     GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
         "Failed to queue post match sprite");
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::RenderMatchTimer()
+{
+    GG_CHECKB(m_LevelState->m_MatchTimerLabel, "Timer label not available");
+    const SpriteFrame spriteFrame = m_LevelState->m_MatchTimerLabel->GetFrame(0.0f, Angle{});
+
+    // Position in the upper left corner.
+    glm::vec2 normPos =
+        glm::vec2{ spriteFrame.GetSize() } / glm::vec2{ m_Renderer->GetLogicalDisplaySize() };
+
+    // Shift to the right side of the screen.
+    normPos += glm::vec2{ 0.85f, 0 };//NOLINT
+    // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
+    normPos -= normPos * glm::vec2{ 0, 0.25f };//NOLINT
+
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
+
+    const Transform2D scoreTransform //
+        {
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, scoreTransform, kTextSpritePriority),
+        "Failed to queue score sprite");
 
     return Result<>::Ok;
 }

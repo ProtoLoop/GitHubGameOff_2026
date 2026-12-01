@@ -29,6 +29,17 @@ public:
     /// The maximum allowed delta time for a single tick to prevent large time steps.
     static constexpr float kMaxDeltaTime = 0.25f;
 
+    static constexpr uint32_t kNumLevels = 5;
+
+    static constexpr std::array<float, kNumLevels> kMatchDurations //
+        {
+            60.0f,
+            60.0f,
+            60.0f,
+            60.0f,
+            60.0f,
+        };
+
     Game() = delete;
     ~Game();
     Game(const Game&) = delete;
@@ -92,8 +103,6 @@ public:
     bool IsRunning() const { return m_Stage == Stage::Running; }
 
 private:
-    static constexpr uint32_t kNumLevels = 5;
-
     static constexpr size_t kMaxAmbientAudio = 1;
     static constexpr size_t kMaxCareTakers = 1;
     static constexpr size_t kMaxLostSouls = 16;
@@ -139,6 +148,7 @@ private:
     Result<> TickPreMatchScreen(float deltaTime);
     Result<> TickRunning(float deltaTime);
     Result<> TickPostMatchScreen(float deltaTime);
+    Result<> TickMatchTimer(float deltaTime);
 
     Result<> TickEntities(float deltaTime);
 
@@ -170,6 +180,7 @@ private:
     Result<> RenderScore();
     Result<> RenderPreMatch();
     Result<> RenderPostMatch();
+    Result<> RenderMatchTimer();
 
     Result<> Render();
 
@@ -238,9 +249,12 @@ private:
         std::optional<Sprite> m_ScoreLabel;
         std::optional<Sprite> m_ScorePopupLabel;
         std::optional<Sprite> m_PostMatchLabel;
+        std::optional<Sprite> m_MatchTimerLabel;
 
         uint32_t m_Score{ 0 };
         uint32_t m_TotalScore{ 0 };
+        uint32_t m_MatchTimerValue{ 0 };
+        CountdownTimer m_MatchTimer;
     };
 
     std::unique_ptr<LevelState> m_LevelState;
