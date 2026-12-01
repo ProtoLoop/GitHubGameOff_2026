@@ -7,6 +7,71 @@
 class Renderer;
 class Game;
 
+/// Type-erased wrapper for spawnable objects that provides a uniform interface for (de)spawning.
+class Spawnable
+{
+public:
+    template<typename T>
+    explicit Spawnable(T& object)
+        : m_Object(&object),
+          m_OnSpawnFunc(OnSpawnImpl<T>),
+          m_OnDespawnFunc(OnDespawnImpl<T>),
+          m_GetEntityIdFunc(GetEntityIdImpl<T>)
+    {
+    }
+
+    Result<> OnSpawn(Game& game)
+    {
+        return m_OnSpawnFunc(m_Object, game);
+    }
+
+    Result<> OnDespawn(Game& game)
+    {
+        return m_OnDespawnFunc(m_Object, game);
+    }
+
+    EntityId GetEntityId() const { return m_GetEntityIdFunc(m_Object); }
+
+private:
+    void* m_Object{ nullptr };
+
+    template<typename T>
+    static Result<> OnSpawnImpl(void* obj, Game& game)
+    {
+        if constexpr(requires(T& object) { object.OnSpawn(game); })
+        {
+            return static_cast<T*>(obj)->OnSpawn(game);
+        }
+        else
+        {
+            return Result<>::Ok;
+        }
+    }
+
+    template<typename T>
+    static Result<> OnDespawnImpl(void* obj, Game& game)
+    {
+        if constexpr(requires(T& object) { object.OnDespawn(game); })
+        {
+            return static_cast<T*>(obj)->OnDespawn(game);
+        }
+        else
+        {
+            return Result<>::Ok;
+        }
+    }
+
+    template<typename T>
+    static EntityId GetEntityIdImpl(const void* obj)
+    {
+        return static_cast<const T*>(obj)->GetEntityId();
+    }
+
+    Result<> (*m_OnSpawnFunc)(void* object, Game& game);
+    Result<> (*m_OnDespawnFunc)(void* object, Game& game);
+    EntityId (*m_GetEntityIdFunc)(const void* object);
+};
+
 /// Type-erased wrapper for renderable objects that provides a uniform interface for rendering,
 /// allowing objects with a Render method to be managed polymorphically.
 class Renderable

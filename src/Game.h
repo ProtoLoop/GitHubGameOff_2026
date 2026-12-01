@@ -4,7 +4,6 @@
 #include "Actors/LostSoul.h"
 #include "Actors/ScorePopup.h"
 #include "Actors/Tombstone.h"
-#include "AudioPlayer.h"
 #include "EntityComponents.h"
 #include "Level.h"
 #include "LevelLoader.h"
@@ -12,7 +11,6 @@
 #include "Pool.h"
 #include "Prop.h"
 #include "Random.h"
-#include "Renderer.h"
 
 #include <memory>
 #include <optional>
@@ -93,13 +91,14 @@ public:
     bool IsRunning() const { return m_Stage == Stage::Running; }
 
 private:
+    static constexpr size_t kMaxAmbientAudio = 1;
     static constexpr size_t kMaxCareTakers = 1;
     static constexpr size_t kMaxLostSouls = 16;
     static constexpr size_t kMaxTombstones = kMaxLostSouls;
     static constexpr size_t kMaxProps = 128;
     static constexpr size_t kMaxScorePopups = 16;
     static constexpr size_t kMaxEntities =
-        kMaxCareTakers + kMaxLostSouls + kMaxTombstones + kMaxProps + kMaxScorePopups;
+        kMaxAmbientAudio + kMaxCareTakers + kMaxLostSouls + kMaxTombstones + kMaxProps + kMaxScorePopups;
 
     enum class Stage
     {
@@ -114,6 +113,10 @@ private:
     Game(Input& input,
         std::unique_ptr<Renderer>&& renderer,
         std::unique_ptr<AudioPlayer>&& audioPlayer);
+
+    Result<> NextLevel();
+
+    Result<EntityId> QueueSpawnAmbientAudio();
 
     Result<> EnterParsingLevel();
     Result<> EnterLoadingLevel();
@@ -132,6 +135,9 @@ private:
     {
         return *m_LevelState->m_CaretakerPool.GetLiveList()[0];
     }
+
+    Result<> AddSpawnable(Spawnable spawnable);
+    void RemoveSpawnable(EntityId entityId);
 
     Result<> AddRenderable(const Renderable& renderable);
     void RemoveRenderable(const EntityId entityId);
@@ -155,7 +161,7 @@ private:
 
     Result<> CommitSpawnQueue();
 
-    void CommitDespawnQueues();
+    void CommitDespawnQueue();
 
     Stage m_Stage{ Stage::None };
 
@@ -168,7 +174,7 @@ private:
     std::optional<ParsedLevel> m_ParsedLevel;
     Result<LevelLoader> m_LevelLoader;
     
-    using EntityPtr = std::variant<Caretaker*, Prop*, LostSoul*, Tombstone*, ScorePopup*>;
+    using EntityPtr = std::variant<AmbientAudio*, Caretaker*, Prop*, LostSoul*, Tombstone*, ScorePopup*>;
     struct LiveEntity
     {
         template<typename T>
@@ -187,13 +193,12 @@ private:
     struct LevelState
     {
         Result<Level> m_Level;
-        
-        std::unique_ptr<AmbientAudio> m_AmbientAudio;
 
         BoundedVector<EntityPtr> m_SpawnQueue{ kMaxEntities };
 
         BoundedVector<EntityId> m_DespawnQueue{ kMaxEntities };
 
+        Pool<AmbientAudio> m_AmbientAudioPool{ kMaxAmbientAudio };
         Pool<Caretaker> m_CaretakerPool{ kMaxCareTakers };
         Pool<Prop> m_PropPool{ kMaxProps };
         Pool<LostSoul> m_LostSoulPool{ kMaxLostSouls };
@@ -202,6 +207,7 @@ private:
 
         BoundedVector<LiveEntity> m_LiveEntities{ kMaxEntities };
 
+        BoundedVector<Spawnable> m_Spawnables{ kMaxEntities };
         BoundedVector<Renderable> m_Renderables{ kMaxEntities };
         BoundedVector<Tickable> m_Tickables{ kMaxEntities };
         BoundedVector<Collidable> m_Collidables{ kMaxEntities };

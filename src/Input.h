@@ -18,6 +18,7 @@ public:
         RotateRight,
 
         DebugDraw,
+        DebugNextLevel,
 
         NumStates
     };

@@ -58,12 +58,20 @@ constexpr Input::KeyMapping const KeyMappings[] //
             .Trigger = Input::Trigger::Held,
             .Value = 1,
         },
+#ifndef NDEBUG
         {
             .Key = SDL_SCANCODE_F1,
             .Action = Input::ActionId::DebugDraw,
             .Trigger = Input::Trigger::Pressed,
             .Value = 1,
         },
+        {
+            .Key = SDL_SCANCODE_F2,
+            .Action = Input::ActionId::DebugNextLevel,
+            .Trigger = Input::Trigger::Pressed,
+            .Value = 1,
+        },
+#endif // NDEBUG
     };
 
 constexpr Input::MouseButtonMapping const MouseButtonMappings[] //

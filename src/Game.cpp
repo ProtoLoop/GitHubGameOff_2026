@@ -18,6 +18,8 @@
 namespace
 {
 
+constexpr uint32_t kNumLevels = 2;
+
 constexpr const std::string_view kFontName_MainFont{ "Eater" };
 constexpr const std::string_view kFontName_ScoreFont{ "Henny_Penny" };
 // constexpr const std::string_view kFontName_MainFont{ "Rubik_Distressed" };
@@ -179,7 +181,9 @@ Game::Begin()
 LostSoul*
 Game::TryGetLostSoul(const EntityId entityId)
 {
-    auto it = std::ranges::find(m_LevelState->m_LostSoulPool.GetLiveList(), entityId, &LostSoul::GetEntityId);
+    auto it = std::ranges::find(m_LevelState->m_LostSoulPool.GetLiveList(),
+        entityId,
+        &LostSoul::GetEntityId);
     if(it != m_LevelState->m_LostSoulPool.GetLiveList().end())
     {
         return *it;
@@ -190,7 +194,9 @@ Game::TryGetLostSoul(const EntityId entityId)
 Tombstone*
 Game::TryGetTombstone(const EntityId entityId)
 {
-    auto it = std::ranges::find(m_LevelState->m_TombstonePool.GetLiveList(), entityId, &Tombstone::GetEntityId);
+    auto it = std::ranges::find(m_LevelState->m_TombstonePool.GetLiveList(),
+        entityId,
+        &Tombstone::GetEntityId);
     if(it != m_LevelState->m_TombstonePool.GetLiveList().end())
     {
         return *it;
@@ -201,9 +207,30 @@ Game::TryGetTombstone(const EntityId entityId)
 void
 Game::AddOneToScore()
 {
-    GG_ASSERT(m_LevelState->m_Score < m_LevelState->m_TotalScore, "Score exceeds total score: {}/{}", m_LevelState->m_Score, m_LevelState->m_TotalScore);
+    GG_ASSERT(m_LevelState->m_Score < m_LevelState->m_TotalScore,
+        "Score exceeds total score: {}/{}",
+        m_LevelState->m_Score,
+        m_LevelState->m_TotalScore);
     ++m_LevelState->m_Score;
-    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level, *m_Renderer, m_LevelState->m_Score, m_LevelState->m_TotalScore);
+    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level,
+        *m_Renderer,
+        m_LevelState->m_Score,
+        m_LevelState->m_TotalScore);
+}
+
+Result<EntityId>
+Game::QueueSpawnAmbientAudio()
+{
+    GG_CHECKB(m_LevelState->m_AmbientAudioPool.size() < m_LevelState->m_AmbientAudioPool.capacity(),
+        "Maximum number of ambient audio reached");
+
+    GG_TRYB(ambientAudio,
+        m_LevelState->m_AmbientAudioPool.Create(*this),
+        "Failed to create ambient audio");
+
+    m_LevelState->m_SpawnQueue.emplace_back(ambientAudio);
+
+    return ambientAudio->GetEntityId();
 }
 
 Result<EntityId>
@@ -224,7 +251,8 @@ Game::QueueSpawnCaretaker(const Transform2D& transform)
 Result<EntityId>
 Game::QueueSpawnProp(const std::string_view spriteName, const Transform2D& transform)
 {
-    GG_CHECKB(m_LevelState->m_PropPool.size() < m_LevelState->m_PropPool.capacity(), "Maximum number of props reached");
+    GG_CHECKB(m_LevelState->m_PropPool.size() < m_LevelState->m_PropPool.capacity(),
+        "Maximum number of props reached");
 
     auto spriteResult = m_LevelState->m_Level->GetSprite(spriteName);
     GG_CHECKB(spriteResult, "Failed to get sprite: {}", spriteName);
@@ -301,15 +329,6 @@ Game::QueueDespawn(const EntityId entityId)
         return Result<>::Ok;
     }
 
-    // Not in the queue - make sure it's "despawnable"" before adding to the despawn queue
-
-    const bool isScorePopup =
-        std::ranges::contains(m_LevelState->m_ScorePopupPool.GetLiveList(), entityId, &ScorePopup::GetEntityId);
-    const bool isLostSoul =
-        std::ranges::contains(m_LevelState->m_LostSoulPool.GetLiveList(), entityId, &LostSoul::GetEntityId);
-
-    GG_CHECKB(isScorePopup || isLostSoul, "Unsupported despawn type");
-
     m_LevelState->m_DespawnQueue.push_back(entityId);
 
     return Result<>::Ok;
@@ -335,7 +354,7 @@ Game::Tick(const float deltaTime)
             break;
 
         case Stage::LoadingLevel:
-            GG_CHECK(TickLoadingLevel());            
+            GG_CHECK(TickLoadingLevel());
             break;
 
         case Stage::TitlePage:
@@ -357,11 +376,6 @@ Game::Tick(const float deltaTime)
         GG_CHECK(Render());
 
         GG_CHECK(m_AudioPlayer->Tick(deltaTime));
-
-        if(m_LevelState->m_AmbientAudio)
-        {
-            GG_CHECK(m_LevelState->m_AmbientAudio->Tick(deltaTime, *this));
-        }
     }
 
     stopOnError.cancel();
@@ -378,23 +392,46 @@ Game::ToggleDebugDraw()
 // private:
 
 Result<>
+Game::NextLevel()
+{
+    if(GG_VERIFYB(Stage::Running == m_Stage, "NextLevel called when game is not running"))
+    {
+        m_CurrentLevel = m_CurrentLevel + 1;
+        if(m_CurrentLevel >= kNumLevels)
+        {
+            m_CurrentLevel = 0;
+        }
+
+        GG_CHECK(EnterParsingLevel());
+    }
+
+    return Result<>::Ok;
+}
+
+Result<>
 Game::EnterParsingLevel()
 {
+    // Despawn all entities before resetting the level state.
+    if(m_LevelState)
+    {
+        for(const auto& liveEntity : m_LevelState->m_LiveEntities)
+        {
+            GG_VERIFYB(QueueDespawn(liveEntity.id),
+                "Failed to queue despawn for entity: {}",
+                liveEntity.id);
+        }
+        CommitDespawnQueue();
+    }
+
     m_LevelState.reset();
 
     constexpr size_t kLevelNameBufSize = 256;
     char levelPathBuf[kLevelNameBufSize];
-    std::string_view levelPath;
-    if(m_CurrentLevel > 0)
-    {
-        auto result = std::format_to_n(&levelPathBuf[0], kLevelNameBufSize, "/level_{}.json", m_CurrentLevel);
-        levelPath = std::string_view{&levelPathBuf[0], static_cast<size_t>(result.size)};
-    }
-    else
-    {
-        auto result = std::format_to_n(&levelPathBuf[0], kLevelNameBufSize, "/level.json");
-        levelPath = std::string_view{&levelPathBuf[0], static_cast<size_t>(result.size)};
-    }
+
+    auto result =
+        std::format_to_n(&levelPathBuf[0], kLevelNameBufSize, "/level{}.json", m_CurrentLevel + 1);
+
+    const std::string_view levelPath{ &levelPathBuf[0], static_cast<size_t>(result.size) };
 
     m_LevelParser = LevelParser::Fetch(levelPath, *m_FileFetcher);
     GG_CHECKB(m_LevelParser, "Failed to create level parser");
@@ -422,9 +459,7 @@ Game::EnterLoadingLevel()
 Result<>
 Game::EnterTitlePage()
 {
-    auto amientAudioResult = AmbientAudio::Create(*this);
-    GG_CHECK(amientAudioResult, "Failed to create ambient audio");
-    m_LevelState->m_AmbientAudio = std::make_unique<AmbientAudio>(std::move(*amientAudioResult));
+    GG_CHECK(QueueSpawnAmbientAudio(), "Failed to spawn ambient audio");
 
     auto titleSpriteResult = CreateTitleLabel(*m_LevelState->m_Level, *m_Renderer);
     GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
@@ -497,7 +532,10 @@ Game::EnterRunning()
         }
     }
 
-    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level, *m_Renderer, m_LevelState->m_Score, m_LevelState->m_TotalScore);
+    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level,
+        *m_Renderer,
+        m_LevelState->m_Score,
+        m_LevelState->m_TotalScore);
     GG_CHECKB(m_LevelState->m_ScoreLabel, "Failed to create score label");
 
     m_LevelState->m_ScorePopupLabel = CreateScorePopupLabel(*m_LevelState->m_Level, *m_Renderer);
@@ -521,7 +559,7 @@ Game::TickParsingLevel()
     {
         auto parsedResult = m_LevelParser->Take();
         GG_CHECKB(parsedResult, "Failed to take parsed level from parser");
-    
+
         m_ParsedLevel = std::move(*parsedResult);
 
         GG_CHECKB(EnterLoadingLevel(), "Failed to enter loading level");
@@ -576,7 +614,7 @@ Result<>
 Game::TickRunning(float deltaTime)
 {
     GG_CHECK(CommitSpawnQueue());
-    CommitDespawnQueues();
+    CommitDespawnQueue();
 
     if(deltaTime > kMaxDeltaTime)
     {
@@ -587,19 +625,35 @@ Game::TickRunning(float deltaTime)
         m_TimeAccum += deltaTime;
     }
 
+    bool debugGoToNextLevel{ false };
+
     while(m_TimeAccum >= kFrameDuration)
     {
         m_Input->Update();
         m_TimeAccum -= kFrameDuration;
         GG_CHECK(TickEntities(kFrameDuration));
 
-        float value{};
-        if(m_Input->IsTriggered(Input::ActionId::DebugDraw, value))
+        if(float value{}; m_Input->IsTriggered(Input::ActionId::DebugDraw, value))
         {
             ToggleDebugDraw();
         }
 
+        if(float value{}; m_Input->IsTriggered(Input::ActionId::DebugNextLevel, value))
+        {
+            // Defer going to next level until finished ticking.
+            debugGoToNextLevel = true;
+        }
+
         m_Input->Reset();
+    }
+
+    if(debugGoToNextLevel)
+    {
+        GG_VERIFYB(NextLevel(), "Failed to go to next level");
+
+        // Skip the rest of the tick and go to the next level immediately.
+
+        return Result<>::Ok;
     }
 
     CheckCollisions();
@@ -625,9 +679,36 @@ Game::TickEntities(float deltaTime)
 }
 
 Result<>
+Game::AddSpawnable(Spawnable spawnable)
+{
+    GG_CHECKB(m_LevelState->m_Spawnables.size() < m_LevelState->m_Spawnables.capacity(),
+        "Max spawnables reached");
+
+    GG_CHECK(spawnable.OnSpawn(*this));
+
+    m_LevelState->m_Spawnables.push_back(spawnable);
+
+    return Result<>::Ok;
+}
+
+void
+Game::RemoveSpawnable(EntityId entityId)
+{
+    auto it = std::ranges::find(m_LevelState->m_Spawnables, entityId, &Spawnable::GetEntityId);
+    if(it != m_LevelState->m_Spawnables.end())
+    {
+        GG_VERIFYB(it->OnDespawn(*this), "Failed to despawn spawnable");
+
+        *it = m_LevelState->m_Spawnables.back();
+        m_LevelState->m_Spawnables.pop_back();
+    }
+}
+
+Result<>
 Game::AddRenderable(const Renderable& renderable)
 {
-    GG_CHECKB(m_LevelState->m_Renderables.size() < m_LevelState->m_Renderables.capacity(), "Max renderables reached");
+    GG_CHECKB(m_LevelState->m_Renderables.size() < m_LevelState->m_Renderables.capacity(),
+        "Max renderables reached");
     m_LevelState->m_Renderables.push_back(renderable);
     return Result<>::Ok;
 }
@@ -635,21 +716,19 @@ Game::AddRenderable(const Renderable& renderable)
 void
 Game::RemoveRenderable(const EntityId entityId)
 {
-    for(Renderable& renderable : m_LevelState->m_Renderables)
+    auto it = std::ranges::find(m_LevelState->m_Renderables, entityId, &Renderable::GetEntityId);
+    if(it != m_LevelState->m_Renderables.end())
     {
-        if(renderable.GetEntityId() == entityId)
-        {
-            renderable = m_LevelState->m_Renderables.back();
-            m_LevelState->m_Renderables.pop_back();
-            return;
-        }
+        *it = m_LevelState->m_Renderables.back();
+        m_LevelState->m_Renderables.pop_back();
     }
 }
 
 Result<>
 Game::AddTickable(const Tickable& tickable)
 {
-    GG_CHECKB(m_LevelState->m_Tickables.size() < m_LevelState->m_Tickables.capacity(), "Max tickables reached");
+    GG_CHECKB(m_LevelState->m_Tickables.size() < m_LevelState->m_Tickables.capacity(),
+        "Max tickables reached");
     m_LevelState->m_Tickables.push_back(tickable);
     return Result<>::Ok;
 }
@@ -657,21 +736,19 @@ Game::AddTickable(const Tickable& tickable)
 void
 Game::RemoveTickable(const EntityId entityId)
 {
-    for(Tickable& tickable : m_LevelState->m_Tickables)
+    auto it = std::ranges::find(m_LevelState->m_Tickables, entityId, &Tickable::GetEntityId);
+    if(it != m_LevelState->m_Tickables.end())
     {
-        if(tickable.GetEntityId() == entityId)
-        {
-            tickable = m_LevelState->m_Tickables.back();
-            m_LevelState->m_Tickables.pop_back();
-            return;
-        }
+        *it = m_LevelState->m_Tickables.back();
+        m_LevelState->m_Tickables.pop_back();
     }
 }
 
 Result<>
 Game::AddCollidable(const Collidable& collidable)
 {
-    GG_CHECKB(m_LevelState->m_Collidables.size() < m_LevelState->m_Collidables.capacity(), "Max collidables reached");
+    GG_CHECKB(m_LevelState->m_Collidables.size() < m_LevelState->m_Collidables.capacity(),
+        "Max collidables reached");
     m_LevelState->m_Collidables.push_back(collidable);
     return Result<>::Ok;
 }
@@ -679,14 +756,11 @@ Game::AddCollidable(const Collidable& collidable)
 void
 Game::RemoveCollidable(const EntityId entityId)
 {
-    for(Collidable& collidable : m_LevelState->m_Collidables)
+    auto it = std::ranges::find(m_LevelState->m_Collidables, entityId, &Collidable::GetEntityId);
+    if(it != m_LevelState->m_Collidables.end())
     {
-        if(collidable.GetEntityId() == entityId)
-        {
-            collidable = m_LevelState->m_Collidables.back();
-            m_LevelState->m_Collidables.pop_back();
-            return;
-        }
+        *it = m_LevelState->m_Collidables.back();
+        m_LevelState->m_Collidables.pop_back();
     }
 }
 
@@ -740,7 +814,8 @@ Game::RenderScore()
 {
     GG_CHECKB(m_LevelState->m_ScoreLabel, "Score sprite not available");
 
-    const glm::vec2& camPos = m_LevelState->m_CaretakerPool.GetLiveList().back()->GetTransform().Pos;
+    const glm::vec2& camPos =
+        m_LevelState->m_CaretakerPool.GetLiveList().back()->GetTransform().Pos;
     const SpriteFrame spriteFrame = m_LevelState->m_ScoreLabel->GetFrame(0.0f, Angle{});
 
     // Position in the upper left corner.
@@ -946,13 +1021,35 @@ Game::CommitSpawnQueue()
         auto result = std::visit(
             [this](auto& entity) -> Result<EntityId>
             {
-                if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Caretaker*>)
+                if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, AmbientAudio*>)
+                {
+                    auto fail = GG_DEFER
+                    {
+                        m_LevelState->m_AmbientAudioPool.Deallocate(entity);
+                    };
+
+                    //FIXME(KB) - Entities should add/remove their own components.
+
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add ambient audio to spawnables");
+                    GG_CHECKB(AddTickable(Tickable(*entity)),
+                        "Failed to add ambient audio to tickables");
+
+                    m_LevelState->m_LiveEntities.emplace_back(entity);
+
+                    fail.cancel();
+
+                    return entity->GetEntityId();
+                }
+                else if constexpr(std::is_same_v<std::decay_t<decltype(entity)>, Caretaker*>)
                 {
                     auto fail = GG_DEFER
                     {
                         m_LevelState->m_CaretakerPool.Deallocate(entity);
                     };
 
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add caretaker to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add caretaker to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)),
@@ -973,6 +1070,8 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_PropPool.Deallocate(entity);
                     };
 
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add prop to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add prop to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)), "Failed to add prop to tickables");
@@ -992,6 +1091,8 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_LostSoulPool.Deallocate(entity);
                     };
 
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add lost soul to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add lost soul to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)),
@@ -1012,6 +1113,8 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_TombstonePool.Deallocate(entity);
                     };
 
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add tombstone to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add tombstone to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)),
@@ -1032,6 +1135,8 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_ScorePopupPool.Deallocate(entity);
                     };
 
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
+                        "Failed to add score popup to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add score popup to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)),
@@ -1057,7 +1162,7 @@ Game::CommitSpawnQueue()
 }
 
 void
-Game::CommitDespawnQueues()
+Game::CommitDespawnQueue()
 {
     for(const EntityId idToDespawn : m_LevelState->m_DespawnQueue)
     {
@@ -1069,6 +1174,10 @@ Game::CommitDespawnQueues()
 
         LiveEntity& liveEntity = *it;
 
+        // Call this first so despawning entities still have all
+        // their components registered.
+        RemoveSpawnable(liveEntity.id);
+
         RemoveRenderable(liveEntity.id);
         RemoveTickable(liveEntity.id);
         RemoveCollidable(liveEntity.id);
@@ -1077,7 +1186,11 @@ Game::CommitDespawnQueues()
             [this](auto& entity)
             {
                 using T = std::decay_t<decltype(entity)>;
-                if constexpr(std::is_same_v<T, Caretaker*>)
+                if constexpr(std::is_same_v<T, AmbientAudio*>)
+                {
+                    m_LevelState->m_AmbientAudioPool.Deallocate(entity);
+                }
+                else if constexpr(std::is_same_v<T, Caretaker*>)
                 {
                     m_LevelState->m_CaretakerPool.Deallocate(entity);
                 }

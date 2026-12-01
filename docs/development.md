@@ -137,14 +137,15 @@ directory, so switching configurations needs no clean rebuild.
 
 ### Asset locations
 
-The game uses `projects/GraveyardShift/level.json` and that project's `assets/`.
+The game loads `level1.json` and `level2.json` from `projects/GraveyardShift`,
+sharing that project's `assets/` directory.
 Native runs resolve paths from their working directory. The game server serves
 that project at `/`, independently of the directory from which it was started.
 
 Mosaic serves one configured project under `/project/`. The server defaults to
 `projects/GraveyardShift`. Use **Open Level** to select a level file and **Reload Level** to pick
 up external level or asset changes. Asset edits need no build. The game build
-does not copy assets or embed them in WebAssembly. Keep `level.json` and
+does not copy assets or embed them in WebAssembly. Keep `level1.json`, `level2.json`, and
 `assets/` beside `index.html` when hosting, including in a subdirectory.
 
 Use the [file format reference](../Mosaic/docs/FILE_FORMATS.md) for level JSON,
@@ -327,7 +328,7 @@ and [audio ownership](architecture/decisions.md#level-owned-audio-resources-and-
 
 ### Fonts and text
 
-Declare font resources in `level.json` under `extensions.fonts`:
+Declare font resources in each level JSON file under `extensions.fonts`:
 
 ```json
 {

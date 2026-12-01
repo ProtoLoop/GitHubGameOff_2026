@@ -78,10 +78,6 @@ AmbientAudio::Create(Game& game)
         "Failed to load audio clip: {}",
         kAudioClipName_Crickets);
 
-    GG_VERIFYB(game.GetAudioPlayer().Loop(clipCrickets),
-        "Failed to play audio clip: {}",
-        clipCrickets.GetName());
-
     const AudioClips audioClips //
         {
             .Crickets = clips[0],
@@ -105,6 +101,12 @@ AmbientAudio::Create(Game& game)
     ambientAudio.m_WolfTimer.Start(wolfInterval);
     ambientAudio.m_PeacockTimer.Start(peacockInterval);
     ambientAudio.m_DogTimer.Start(dogInterval);
+
+    auto cricketsResult = game.GetAudioPlayer().Loop(clipCrickets);
+    if(GG_VERIFYB(cricketsResult, "Failed to play audio clip: {}", clipCrickets.GetName()))
+    {
+        ambientAudio.m_CricketsTrackId = *cricketsResult;
+    }
 
     return ambientAudio;
 }
@@ -193,5 +195,12 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
         m_DogTimer.Start(interval);
     }
 
+    return Result<>::Ok;
+}
+
+Result<>
+AmbientAudio::OnDespawn(Game& game)
+{
+    game.GetAudioPlayer().Stop(m_CricketsTrackId);
     return Result<>::Ok;
 }
