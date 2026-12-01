@@ -877,10 +877,15 @@ Renderer::CreateTileSetTextureBindGroup(const wgpu::Texture& texture)
 }
 
 void
-Renderer::SetView(const float viewX, const float viewY)
+Renderer::SetCameraPos(const glm::vec2& pos)
 {
-    m_CellMapParams.viewXY.x = viewX;
-    m_CellMapParams.viewXY.y = viewY;
+    m_CellMapParams.viewXY = pos;
+}
+
+const glm::vec2&
+Renderer::GetCameraPos() const
+{
+    return m_CellMapParams.viewXY;
 }
 
 Result<>

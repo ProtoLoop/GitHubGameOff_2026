@@ -302,21 +302,28 @@ entities, and simulation.
 The browser is single-threaded.
 
 `Game::Begin` starts fetching the level definition. Subsequent ticks advance
-parsing and resource loading, then enter the title screen after successful
-completion, clearing input accumulated during loading. `App` renders the level
-only once it is loaded.
+parsing and resource loading. After each level loads, Game creates the input
+prompt and queues ambient audio. `App` renders the level only once it is loaded.
 A tick failure stops the game and propagates to `App`, which exits.
 
-A key or mouse button press on the title screen starts gameplay. Game retains
-the parsed level until initial entities are successfully queued and gameplay
-labels are created, then releases it. Simulation advances in fixed 1/60-second
-steps.
+The title screen appears only for the first loaded level and clears input
+accumulated during loading. A key or mouse button press advances to the pre-match
+screen. Subsequent levels enter the pre-match screen directly. It displays the
+level number for two seconds, fading during the final second, then starts
+gameplay. Game retains the parsed level until initial entities are successfully
+queued and gameplay labels are created, then releases it. Simulation advances
+in fixed 1/60-second steps.
 
 Entering gameplay queues the caretaker and initial level placements. The next
 running tick commits those spawns before advancing simulation. Placements select
 entries in `propTypes` and `actorTypes`. Actor placements currently support the
 `Tombstone` class. Unsupported classes are logged and skipped. Missing definitions
 or failures to create supported entities stop the application when gameplay starts.
+
+In debug builds, F2 ends gameplay and opens the post-match screen. A key or mouse
+button press there loads the next level, wrapping to the first after the last
+level. The transition despawns the previous level's entities before releasing
+its resources.
 
 For ownership and lifecycle details, see the decisions on
 [level loading](architecture/decisions.md#game-owned-level-fetching-parsing-and-loading),

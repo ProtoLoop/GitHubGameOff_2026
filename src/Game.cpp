@@ -22,21 +22,23 @@ constexpr uint32_t kNumLevels = 2;
 
 constexpr const std::string_view kFontName_MainFont{ "Eater" };
 constexpr const std::string_view kFontName_ScoreFont{ "Henny_Penny" };
-// constexpr const std::string_view kFontName_MainFont{ "Rubik_Distressed" };
-constexpr float kTitleFontSize{ 128 };
-constexpr float kTitleOutlineThickness{ 10.0f };
+
+constexpr float kLargeFontSize{ 128 };
+constexpr float kLargeOutlineThickness{ 10.0f };
+
+constexpr float kMediumFontSize{ 64 };
+constexpr float kMediumOutlineThickness{ 5.0f };
+
+constexpr glm::vec4 kTextColor{ Colors::kPaleLavender };
+
 constexpr const std::string_view kTitleText{ "Graveyard Shift" };
-
-constexpr float kPressAnyFontSize{ 64 };
 constexpr const std::string_view kPressAnyText{ "Click or press any key" };
-
-constexpr float kScoreFontSize{ 64 };
-constexpr float kScoreOutlineThickness{ 5.0f };
-
-constexpr float kScorePopupFontSize{ 64 };
 constexpr const std::string_view kScorePopupText{ "+1" };
 
 constexpr uint32_t kTextSpritePriority{ 100 };
+
+constexpr float kPreMatchDuration{ 2.0f };
+constexpr float kPreMatchFadeDuration = kPreMatchDuration / 2;
 
 Result<Sprite>
 CreateTextSprite(const Level& level,
@@ -73,9 +75,9 @@ CreateTitleLabel(const Level& level, Renderer& renderer)
         renderer,
         kFontName_MainFont,
         kTitleText,
-        kTitleFontSize,
-        Colors::kPaleLavender,
-        kTitleOutlineThickness);
+        kLargeFontSize,
+        kTextColor,
+        kLargeOutlineThickness);
 }
 
 Result<Sprite>
@@ -85,9 +87,26 @@ CreatePressAnyLabel(const Level& level, Renderer& renderer)
         renderer,
         kFontName_MainFont,
         kPressAnyText,
-        kPressAnyFontSize,
-        Colors::kPaleLavender,
-        kTitleOutlineThickness);
+        kMediumFontSize,
+        kTextColor,
+        kMediumOutlineThickness);
+}
+
+Result<Sprite>
+CreatePreMatchLabel(const Level& level, Renderer& renderer, const uint32_t levelNumber)
+{
+    char buffer[64]; // NOLINT
+    auto [end, len] = std::format_to_n(&buffer[0], sizeof(buffer), "Level {}", levelNumber);
+
+    const std::string_view text(&buffer[0], static_cast<size_t>(len));
+
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_MainFont,
+        text,
+        kMediumFontSize,
+        kTextColor,
+        kMediumOutlineThickness);  
 }
 
 Result<Sprite>
@@ -102,9 +121,21 @@ CreateScoreLabel(const Level& level, Renderer& renderer, const uint32_t score, c
         renderer,
         kFontName_ScoreFont,
         scoreText,
-        kScoreFontSize,
-        Colors::kPaleLavender,
-        kScoreOutlineThickness);
+        kMediumFontSize,
+        kTextColor,
+        kMediumOutlineThickness);
+}
+
+Result<Sprite>
+CreatePostMatchLabel(const Level& level, Renderer& renderer, const std::string_view text)
+{
+    return CreateTextSprite(level,
+        renderer,
+        kFontName_MainFont,
+        text,
+        kLargeFontSize,
+        kTextColor,
+        kLargeOutlineThickness);
 }
 
 Result<Sprite>
@@ -114,9 +145,9 @@ CreateScorePopupLabel(const Level& level, Renderer& renderer)
         renderer,
         kFontName_ScoreFont,
         kScorePopupText,
-        kScorePopupFontSize,
-        Colors::kPaleLavender,
-        kScoreOutlineThickness);
+        kMediumFontSize,
+        kTextColor,
+        kMediumOutlineThickness);
 }
 
 /// Calculates the position of a label in cell coordinates based on its normalized position and
@@ -145,6 +176,7 @@ CalcLabelPos(const Renderer& renderer,
     return camPos + (invProj * pixelPos / static_cast<float>(renderer.GetCellPixelsPerSide()));
 }
 } // namespace
+
 
 Game::Game(
     Input& input, std::unique_ptr<Renderer>&& renderer, std::unique_ptr<AudioPlayer>&& audioPlayer)
@@ -211,11 +243,18 @@ Game::AddOneToScore()
         "Score exceeds total score: {}/{}",
         m_LevelState->m_Score,
         m_LevelState->m_TotalScore);
+
     ++m_LevelState->m_Score;
-    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level,
+
+    auto scoreLabelResult = CreateScoreLabel(*m_LevelState->m_Level,
         *m_Renderer,
         m_LevelState->m_Score,
         m_LevelState->m_TotalScore);
+
+    if(GG_VERIFYB(scoreLabelResult, "Failed to create score label"))
+    {
+        m_LevelState->m_ScoreLabel = std::move(*scoreLabelResult);
+    }
 }
 
 Result<EntityId>
@@ -350,19 +389,31 @@ Game::Tick(const float deltaTime)
             break;
 
         case Stage::ParsingLevel:
-            GG_CHECK(TickParsingLevel());
+            GG_CHECK(TickParsingLevel(deltaTime));
             break;
 
         case Stage::LoadingLevel:
-            GG_CHECK(TickLoadingLevel());
+            GG_CHECK(TickLoadingLevel(deltaTime));
             break;
 
-        case Stage::TitlePage:
-            GG_CHECK(TickTitlePage(deltaTime));
+        case Stage::PreGame:
+            GG_CHECK(TickPreGame(deltaTime));
+            break;
+
+        case Stage::TitleScreen:
+            GG_CHECK(TickTitleScreen(deltaTime));
+            break;
+
+        case Stage::PreMatchScreen:
+            GG_CHECK(TickPreMatchScreen(deltaTime));
             break;
 
         case Stage::Running:
             GG_CHECK(TickRunning(deltaTime));
+            break;
+
+        case Stage::PostMatchScreen:
+            GG_CHECK(TickPostMatchScreen(deltaTime));
             break;
 
         case Stage::Stopped:
@@ -394,7 +445,8 @@ Game::ToggleDebugDraw()
 Result<>
 Game::NextLevel()
 {
-    if(GG_VERIFYB(Stage::Running == m_Stage, "NextLevel called when game is not running"))
+    if(GG_VERIFYB(Stage::PostMatchScreen == m_Stage,
+           "NextLevel called when not in post match screen"))
     {
         m_CurrentLevel = m_CurrentLevel + 1;
         if(m_CurrentLevel >= kNumLevels)
@@ -457,22 +509,52 @@ Game::EnterLoadingLevel()
 }
 
 Result<>
-Game::EnterTitlePage()
+Game::EnterPreGame()
 {
+    auto pressAnyLabelResult = CreatePressAnyLabel(*m_LevelState->m_Level, *m_Renderer);
+    GG_CHECKB(pressAnyLabelResult, "Failed to create press any label");
+    m_LevelState->m_PressAnyLabel = std::move(*pressAnyLabelResult);
+
     GG_CHECK(QueueSpawnAmbientAudio(), "Failed to spawn ambient audio");
 
-    auto titleSpriteResult = CreateTitleLabel(*m_LevelState->m_Level, *m_Renderer);
-    GG_CHECKB(titleSpriteResult, "Failed to create title sprite");
-    m_LevelState->m_TitleLabel = std::move(*titleSpriteResult);
+    if(!m_ShowedTitleScreen)
+    {
+        m_ShowedTitleScreen = true;
+        GG_CHECKB(EnterTitleScreen(), "Failed to enter title screen");
+    }
+    else
+    {
+        GG_CHECKB(EnterPreMatchScreen(), "Failed to enter pre match screen");
+    }
 
-    auto pressAnySpriteResult = CreatePressAnyLabel(*m_LevelState->m_Level, *m_Renderer);
-    GG_CHECKB(pressAnySpriteResult, "Failed to create press any sprite");
-    m_LevelState->m_PressAnyLabel = std::move(*pressAnySpriteResult);
+    return Result<>::Ok;
+}
+
+Result<>
+Game::EnterTitleScreen()
+{
+    auto titleLabelResult = CreateTitleLabel(*m_LevelState->m_Level, *m_Renderer);
+    GG_CHECKB(titleLabelResult, "Failed to create title label");
+    m_LevelState->m_TitleLabel = std::move(*titleLabelResult);
 
     // Clear input that might have accumulated during loading.
     m_Input->Reset();
 
-    m_Stage = Stage::TitlePage;
+    m_Stage = Stage::TitleScreen;
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::EnterPreMatchScreen()
+{
+    auto labelResult = CreatePreMatchLabel(*m_LevelState->m_Level, *m_Renderer, m_CurrentLevel + 1);
+    GG_CHECKB(labelResult, "Failed to create pre match label");
+    m_LevelState->m_PreMatchLabel = std::move(*labelResult);
+
+    m_PreMatchTimer.Start(kPreMatchDuration);
+
+    m_Stage = Stage::PreMatchScreen;
 
     return Result<>::Ok;
 }
@@ -532,25 +614,41 @@ Game::EnterRunning()
         }
     }
 
-    m_LevelState->m_ScoreLabel = CreateScoreLabel(*m_LevelState->m_Level,
+    auto scoreLabelResult = CreateScoreLabel(*m_LevelState->m_Level,
         *m_Renderer,
         m_LevelState->m_Score,
         m_LevelState->m_TotalScore);
-    GG_CHECKB(m_LevelState->m_ScoreLabel, "Failed to create score label");
+    GG_CHECKB(scoreLabelResult, "Failed to create score label");
 
-    m_LevelState->m_ScorePopupLabel = CreateScorePopupLabel(*m_LevelState->m_Level, *m_Renderer);
-    GG_CHECKB(m_LevelState->m_ScorePopupLabel, "Failed to create score popup label");
+    m_LevelState->m_ScoreLabel = std::move(*scoreLabelResult);
 
-    m_Stage = Stage::Running;
+    auto scorePopupResult = CreateScorePopupLabel(*m_LevelState->m_Level, *m_Renderer);
+    GG_CHECKB(scorePopupResult, "Failed to create score popup label");
+
+    m_LevelState->m_ScorePopupLabel = std::move(*scorePopupResult);
 
     // Release the parsed level as it is no longer needed.
     m_ParsedLevel.reset();
+
+    m_Stage = Stage::Running;
 
     return Result<>::Ok;
 }
 
 Result<>
-Game::TickParsingLevel()
+Game::EnterPostMatchScreen()
+{
+    auto labelResult = CreatePostMatchLabel(*m_LevelState->m_Level, *m_Renderer, "Game Over");
+    GG_CHECKB(labelResult, "Failed to create post match label");
+    m_LevelState->m_PostMatchLabel = std::move(*labelResult);
+
+    m_Stage = Stage::PostMatchScreen;
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickParsingLevel(float /*deltaTime*/)
 {
     GG_CHECKB(m_LevelParser, "Level parser not initialized");
     GG_CHECKB(m_LevelParser->Update(), "Failed to update level parser");
@@ -572,19 +670,19 @@ Game::TickParsingLevel()
 }
 
 Result<>
-Game::TickLoadingLevel()
+Game::TickLoadingLevel(float /*deltaTime*/)
 {
     GG_CHECKB(m_LevelLoader, "Level loader not initialized");
     GG_CHECKB(m_LevelLoader->Update(), "Failed to update level loader");
 
     if(!m_LevelLoader->IsPending())
     {
-        m_LevelState.emplace();
+        m_LevelState = std::make_unique<LevelState>();
 
         m_LevelState->m_Level = m_LevelLoader->Take();
         GG_CHECKB(m_LevelState->m_Level, "Failed to take level from loader");
 
-        GG_CHECKB(EnterTitlePage(), "Failed to enter title page");
+        GG_CHECKB(EnterPreGame(), "Failed to enter pre game");
 
         // Free resources.
         m_LevelLoader.Reset();
@@ -594,17 +692,42 @@ Game::TickLoadingLevel()
 }
 
 Result<>
-Game::TickTitlePage(float /*deltaTime*/)
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+Game::TickPreGame(float /*deltaTime*/)
+{
+    GG_ASSERT(false, "Pre-game logic not implemented");
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickTitleScreen(float /*deltaTime*/)
 {
     // Any key or mouse button press will start the game.
 
     if(m_Input->WasAnyPressed())
     {
-        GG_CHECKB(EnterRunning(), "Failed to enter running stage");
+        GG_CHECKB(EnterPreMatchScreen(), "Failed to enter pre match screen");
     }
     else
     {
-        GG_CHECK(RenderTitlePage());
+        GG_CHECK(RenderTitle());
+        GG_CHECK(RenderPressAny());
+    }
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickPreMatchScreen(float deltaTime)
+{
+    GG_CHECK(RenderPreMatch());
+
+    m_PreMatchTimer.Tick(deltaTime);
+
+    if(m_PreMatchTimer.IsExpired())
+    {
+        GG_CHECKB(EnterRunning(), "Failed to enter running stage");
     }
 
     return Result<>::Ok;
@@ -625,7 +748,7 @@ Game::TickRunning(float deltaTime)
         m_TimeAccum += deltaTime;
     }
 
-    bool debugGoToNextLevel{ false };
+    bool debugEndLevel{ false };
 
     while(m_TimeAccum >= kFrameDuration)
     {
@@ -638,18 +761,19 @@ Game::TickRunning(float deltaTime)
             ToggleDebugDraw();
         }
 
-        if(float value{}; m_Input->IsTriggered(Input::ActionId::DebugNextLevel, value))
+        if(float value{}; m_Input->IsTriggered(Input::ActionId::DebugEndLevel, value))
         {
-            // Defer going to next level until finished ticking.
-            debugGoToNextLevel = true;
+            // Defer ending the level until finished ticking.
+            debugEndLevel = true;
         }
 
         m_Input->Reset();
     }
 
-    if(debugGoToNextLevel)
+    if(debugEndLevel)
     {
-        GG_VERIFYB(NextLevel(), "Failed to go to next level");
+        //GG_VERIFYB(NextLevel(), "Failed to go to next level");
+        GG_VERIFYB(EnterPostMatchScreen(), "Failed to end level");
 
         // Skip the rest of the tick and go to the next level immediately.
 
@@ -660,9 +784,27 @@ Game::TickRunning(float deltaTime)
 
     const Caretaker& caretaker = GetCaretaker();
 
-    m_Renderer->SetView(caretaker.GetPos().x, caretaker.GetPos().y);
+    m_Renderer->SetCameraPos(caretaker.GetPos());
 
     GG_CHECK(RenderScore());
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::TickPostMatchScreen(float /*deltaTime*/)
+{
+    // Any key or mouse button press will go to the next level.
+
+    if(m_Input->WasAnyPressed())
+    {
+        GG_CHECKB(NextLevel(), "Failed to go to next level");
+    }
+    else
+    {
+        GG_CHECK(RenderPostMatch());
+        GG_CHECK(RenderPressAny());
+    }
 
     return Result<>::Ok;
 }
@@ -765,46 +907,55 @@ Game::RemoveCollidable(const EntityId entityId)
 }
 
 Result<>
-Game::RenderTitlePage()
+Game::RenderTitle()
 {
-    GG_CHECKB(m_LevelState->m_TitleLabel, "Title sprite not available");
-    GG_CHECKB(m_LevelState->m_PressAnyLabel, "Press any sprite not available");
+    GG_CHECKB(m_LevelState->m_TitleLabel, "Title label not available");
 
-    const SpriteFrame titleFrame = m_LevelState->m_TitleLabel->GetFrame(0.0f, Angle{});
-    const SpriteFrame pressAnyFrame = m_LevelState->m_PressAnyLabel->GetFrame(0.0f, Angle{});
+    const SpriteFrame spriteFrame = m_LevelState->m_TitleLabel->GetFrame(0.0f, Angle{});
 
     const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
 
     // Center horizontally, 2/5 down from the top
-    constexpr glm::vec2 titleNormPos{ 0.5f, 2.0f / 5.0f };
+    constexpr glm::vec2 normPos{ 0.5f, 2.0f / 5.0f };
 
-    // Center horizontally, one title height below the title.
-    const float normTitleHeight = static_cast<float>(titleFrame.GetSize().y) / logicalDisplaySize.y;
-    const glm::vec2 pressAnyNormPos{ 0.5f, titleNormPos.y + normTitleHeight };
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
 
-    const Transform2D titleTransform //
+    const Transform2D transform //
         {
-            .Pos = CalcLabelPos(*m_Renderer, glm::vec2{ 0, 0 }, titleNormPos, titleFrame),
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
 
-    const Transform2D pressAnyTransform //
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
+        "Failed to queue title label");
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::RenderPressAny()
+{
+    GG_CHECKB(m_LevelState->m_PressAnyLabel, "Press any label not available");
+
+    const SpriteFrame spriteFrame = m_LevelState->m_PressAnyLabel->GetFrame(0.0f, Angle{});
+
+    const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
+
+    // Center horizontally, 3/5 down from the top
+    const glm::vec2 normPos{ 0.5f, 3.0f / 5.0f };
+
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
+
+    const Transform2D transform //
         {
-            .Pos = CalcLabelPos(*m_Renderer, glm::vec2{ 0, 0 }, pressAnyNormPos, pressAnyFrame),
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer->QueueSprite(m_LevelState->m_TitleLabel->GetFrame(0.0f, Angle{}),
-                  titleTransform,
-                  kTextSpritePriority),
-        "Failed to queue title sprite");
-
-    GG_CHECKB(m_Renderer->QueueSprite(m_LevelState->m_PressAnyLabel->GetFrame(0.0f, Angle{}),
-                  pressAnyTransform,
-                  kTextSpritePriority),
-        "Failed to queue press any sprite");
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
+        "Failed to queue press any label");
 
     return Result<>::Ok;
 }
@@ -812,10 +963,7 @@ Game::RenderTitlePage()
 Result<>
 Game::RenderScore()
 {
-    GG_CHECKB(m_LevelState->m_ScoreLabel, "Score sprite not available");
-
-    const glm::vec2& camPos =
-        m_LevelState->m_CaretakerPool.GetLiveList().back()->GetTransform().Pos;
+    GG_CHECKB(m_LevelState->m_ScoreLabel, "Score label not available");
     const SpriteFrame spriteFrame = m_LevelState->m_ScoreLabel->GetFrame(0.0f, Angle{});
 
     // Position in the upper left corner.
@@ -824,19 +972,80 @@ Game::RenderScore()
 
     // Offset a bit because the font renderer leaves alot of empty space around the glyphs.
     normScorePos -= normScorePos * glm::vec2{ 0.25f, 0.25f };
-    const glm::vec2 scorePos = CalcLabelPos(*m_Renderer, camPos, normScorePos, spriteFrame);
+
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
 
     const Transform2D scoreTransform //
         {
-            .Pos = scorePos,
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normScorePos, spriteFrame),
             .Rot = Angle{},
             .Scale = 1.0f,
         };
 
-    GG_CHECKB(m_Renderer->QueueSprite(m_LevelState->m_ScoreLabel->GetFrame(0.0f, Angle{}),
-                  scoreTransform,
-                  kTextSpritePriority),
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, scoreTransform, kTextSpritePriority),
         "Failed to queue score sprite");
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::RenderPreMatch()
+{
+    GG_CHECKB(m_LevelState->m_PreMatchLabel, "Pre match label not available");
+
+    SpriteFrame spriteFrame = m_LevelState->m_PreMatchLabel->GetFrame(0.0f, Angle{});
+
+    const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
+
+    // Center horizontally/vertically
+    constexpr glm::vec2 normPos{ 0.5f, 0.5f };
+
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
+
+    const Transform2D transform //
+        {
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    if(m_PreMatchTimer.GetRemaining() < kPreMatchFadeDuration)
+    {
+        // Fade out
+        const float alpha = m_PreMatchTimer.GetRemaining() / kPreMatchFadeDuration;
+        const glm::vec4 tint = spriteFrame.GetTint();
+        spriteFrame.SetTint(glm::vec4{ tint.r, tint.g, tint.b, alpha });
+    }
+
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
+        "Failed to queue pre match sprite");
+
+    return Result<>::Ok;
+}
+
+Result<>
+Game::RenderPostMatch()
+{
+    GG_CHECKB(m_LevelState->m_PostMatchLabel, "Post match label not available");
+
+    const SpriteFrame spriteFrame = m_LevelState->m_PostMatchLabel->GetFrame(0.0f, Angle{});
+
+    const glm::vec2 logicalDisplaySize = m_Renderer->GetLogicalDisplaySize();
+
+    // Center horizontally, 2/5 down from the top
+    constexpr glm::vec2 normPos{ 0.5f, 2.0f / 5.0f };
+
+    const glm::vec2& camPos = m_Renderer->GetCameraPos();
+
+    const Transform2D transform //
+        {
+            .Pos = CalcLabelPos(*m_Renderer, camPos, normPos, spriteFrame),
+            .Rot = Angle{},
+            .Scale = 1.0f,
+        };
+
+    GG_CHECKB(m_Renderer->QueueSprite(spriteFrame, transform, kTextSpritePriority),
+        "Failed to queue post match sprite");
 
     return Result<>::Ok;
 }

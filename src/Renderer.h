@@ -100,7 +100,9 @@ public:
 
     Result<wgpu::BindGroup> CreateTileSetTextureBindGroup(const wgpu::Texture& texture);
 
-    void SetView(const float viewX, const float viewY);
+    void SetCameraPos(const glm::vec2& pos);
+
+    const glm::vec2& GetCameraPos() const;
 
     /// Draws the level and queued sprites.
     /// Clears queued sprites on return, including on failure.

@@ -11,6 +11,7 @@
 #include "Pool.h"
 #include "Prop.h"
 #include "Random.h"
+#include "Timer.h"
 
 #include <memory>
 #include <optional>
@@ -105,8 +106,11 @@ private:
         None,
         ParsingLevel,
         LoadingLevel,
-        TitlePage,
+        PreGame,
+        TitleScreen,
+        PreMatchScreen,
         Running,
+        PostMatchScreen,
         Stopped
     };
 
@@ -120,19 +124,30 @@ private:
 
     Result<> EnterParsingLevel();
     Result<> EnterLoadingLevel();
-    Result<> EnterTitlePage();
+    Result<> EnterPreGame();
+    Result<> EnterTitleScreen();
+    Result<> EnterPreMatchScreen();
     Result<> EnterRunning();
+    Result<> EnterPostMatchScreen();
 
-    Result<> TickParsingLevel();
-    Result<> TickLoadingLevel();
-    Result<> TickTitlePage(float deltaTime);
+    Result<> TickParsingLevel(float deltaTime);
+    Result<> TickLoadingLevel(float deltaTime);
+    Result<> TickPreGame(float deltaTime);
+    Result<> TickTitleScreen(float deltaTime);
+    Result<> TickPreMatchScreen(float deltaTime);
     Result<> TickRunning(float deltaTime);
+    Result<> TickPostMatchScreen(float deltaTime);
 
     Result<> TickEntities(float deltaTime);
 
-    Caretaker& GetCaretaker() { return *m_LevelState->m_CaretakerPool.GetLiveList()[0]; }
+    Caretaker& GetCaretaker()
+    {
+        GG_ASSERT(!m_LevelState->m_CaretakerPool.GetLiveList().empty(), "No caretaker available");
+        return *m_LevelState->m_CaretakerPool.GetLiveList()[0];
+    }
     const Caretaker& GetCaretaker() const
     {
+        GG_ASSERT(!m_LevelState->m_CaretakerPool.GetLiveList().empty(), "No caretaker available");
         return *m_LevelState->m_CaretakerPool.GetLiveList()[0];
     }
 
@@ -148,8 +163,11 @@ private:
     Result<> AddCollidable(const Collidable& collidable);
     void RemoveCollidable(const EntityId entityId);
 
-    Result<> RenderTitlePage();
+    Result<> RenderTitle();
+    Result<> RenderPressAny();
     Result<> RenderScore();
+    Result<> RenderPreMatch();
+    Result<> RenderPostMatch();
 
     Result<> Render();
 
@@ -212,24 +230,30 @@ private:
         BoundedVector<Tickable> m_Tickables{ kMaxEntities };
         BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
-        Result<Sprite> m_TitleLabel;
-        Result<Sprite> m_PressAnyLabel;
-        Result<Sprite> m_ScoreLabel;
-        Result<Sprite> m_ScorePopupLabel;
+        std::optional<Sprite> m_TitleLabel;
+        std::optional<Sprite> m_PressAnyLabel;
+        std::optional<Sprite> m_PreMatchLabel;
+        std::optional<Sprite> m_ScoreLabel;
+        std::optional<Sprite> m_ScorePopupLabel;
+        std::optional<Sprite> m_PostMatchLabel;
 
         uint32_t m_Score{ 0 };
         uint32_t m_TotalScore{ 0 };
     };
 
-    std::optional<LevelState> m_LevelState;
+    std::unique_ptr<LevelState> m_LevelState;
 
     uint32_t m_CurrentLevel{ 0 };
+
+    CountdownTimer m_PreMatchTimer;
 
     float m_TimeAccum{ 0.0f };
 
     static constexpr uint64_t EntityRngSeed = 42;
     static constexpr uint64_t EntityRngStream = 54;
     Random m_EntityRng{ EntityRngSeed, EntityRngStream };
+
+    bool m_ShowedTitleScreen{ false };
 
     bool m_DebugDraw{ false };
 };

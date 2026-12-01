@@ -67,7 +67,7 @@ constexpr Input::KeyMapping const KeyMappings[] //
         },
         {
             .Key = SDL_SCANCODE_F2,
-            .Action = Input::ActionId::DebugNextLevel,
+            .Action = Input::ActionId::DebugEndLevel,
             .Trigger = Input::Trigger::Pressed,
             .Value = 1,
         },
