@@ -1392,7 +1392,8 @@ See the [runtime boundary](../development.md#runtime-boundary).
 
 ## Game-owned level loading
 
-Date: 2026-12-01. Status: Accepted.
+Date: 2026-12-01. Status: Superseded by
+[Game-owned level fetching, parsing, and loading](#game-owned-level-fetching-parsing-and-loading).
 
 `App` handles platform setup and fetching and parsing the level definition.
 `Game` owns resource loading and the transition into the title screen. Keeping
@@ -1401,4 +1402,17 @@ for deciding when its resources are ready for use.
 
 This follows [clear responsibility](principles.md#make-it-clear-who-is-responsible)
 and the [cooperative task pattern](patterns.md#cooperative-tasks). See the
+[runtime boundary](../development.md#runtime-boundary).
+
+## Game-owned level fetching, parsing, and loading
+
+Date: 2026-12-01. Status: Accepted.
+
+`Game` owns level fetching, parsing, resource loading, and the transition into
+the title screen. `App` owns platform setup and advances the game. Keeping the
+complete level preparation sequence in `Game` gives one owner responsibility
+for progression, failures, and readiness.
+
+This supersedes [Game-owned level loading](#game-owned-level-loading) and follows
+the [cooperative task pattern](patterns.md#cooperative-tasks). See the
 [runtime boundary](../development.md#runtime-boundary).

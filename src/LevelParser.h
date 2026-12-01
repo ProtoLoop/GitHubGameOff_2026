@@ -3,6 +3,7 @@
 #include "BoundedVector.h"
 #include "FileFetcher.h"
 #include "ResourceDefs.h"
+#include <string_view>
 
 class Level;
 class Renderer;
@@ -83,7 +84,7 @@ private:
 class LevelParser
 {
 public:
-    static Result<LevelParser> Fetch(const FilePath& path, FileFetcher& fetcher);
+    static Result<LevelParser> Fetch(const std::string_view levelPath, FileFetcher& fetcher);
 
     Result<> Update();
 

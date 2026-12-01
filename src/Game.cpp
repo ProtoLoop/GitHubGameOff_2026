@@ -18,6 +18,8 @@
 
 namespace
 {
+constexpr const char* kLevelFilePath = "/level.json";
+
 constexpr const std::string_view kFontName_MainFont{ "Eater" };
 constexpr const std::string_view kFontName_ScoreFont{ "Henny_Penny" };
 // constexpr const std::string_view kFontName_MainFont{ "Rubik_Distressed" };
@@ -144,15 +146,12 @@ CalcLabelPos(const Renderer& renderer,
 }
 } // namespace
 
-Game::Game(Input& input,
-    ParsedLevel&& parsedLevel,
-    std::unique_ptr<Renderer>&& renderer,
-    std::unique_ptr<AudioPlayer>&& audioPlayer)
+Game::Game(
+    Input& input, std::unique_ptr<Renderer>&& renderer, std::unique_ptr<AudioPlayer>&& audioPlayer)
     : m_FileFetcher(std::make_unique<FileFetcher>()),
       m_Renderer(std::move(renderer)),
       m_AudioPlayer(std::move(audioPlayer)),
-      m_Input(&input),
-      m_ParsedLevel(std::move(parsedLevel))
+      m_Input(&input)
 {
 }
 
@@ -163,12 +162,10 @@ Game::~Game() = default;
 Game::Game(Game&&) noexcept = default;
 
 Result<Game>
-Game::Create(Input& input,
-    ParsedLevel&& parsedLevel,
-    std::unique_ptr<Renderer>&& renderer,
-    std::unique_ptr<AudioPlayer>&& audioPlayer)
+Game::Create(
+    Input& input, std::unique_ptr<Renderer>&& renderer, std::unique_ptr<AudioPlayer>&& audioPlayer)
 {
-    return Game(input, std::move(parsedLevel), std::move(renderer), std::move(audioPlayer));
+    return Game(input, std::move(renderer), std::move(audioPlayer));
 }
 
 Result<>
@@ -176,7 +173,7 @@ Game::Begin()
 {
     GG_CHECKB(m_Stage == Stage::None, "Game has already begun");
 
-    GG_CHECKB(EnterLoadingLevel(), "Failed to enter loading level");
+    GG_CHECKB(EnterParsingLevel(), "Failed to enter parsing level");
 
     return Result<>::Ok;
 }
@@ -335,6 +332,10 @@ Game::Tick(const float deltaTime)
             GG_CHECKB(false, "Game is not in a valid stage");
             break;
 
+        case Stage::ParsingLevel:
+            GG_CHECK(TickParsingLevel());
+            break;
+
         case Stage::LoadingLevel:
             GG_CHECK(TickLoadingLevel());            
             break;
@@ -369,6 +370,17 @@ Game::ToggleDebugDraw()
 }
 
 // private:
+
+Result<>
+Game::EnterParsingLevel()
+{
+    m_LevelParser = LevelParser::Fetch(kLevelFilePath, *m_FileFetcher);
+    GG_CHECKB(m_LevelParser, "Failed to create level parser");
+
+    m_Stage = Stage::ParsingLevel;
+
+    return Result<>::Ok;
+}
 
 Result<>
 Game::EnterLoadingLevel()
@@ -480,6 +492,28 @@ Game::EnterRunning()
 }
 
 Result<>
+Game::TickParsingLevel()
+{
+    GG_CHECKB(m_LevelParser, "Level parser not initialized");
+    GG_CHECKB(m_LevelParser->Update(), "Failed to update level parser");
+
+    if(!m_LevelParser->IsPending())
+    {
+        auto parsedResult = m_LevelParser->Take();
+        GG_CHECKB(parsedResult, "Failed to take parsed level from parser");
+    
+        m_ParsedLevel = std::move(*parsedResult);
+
+        GG_CHECKB(EnterLoadingLevel(), "Failed to enter loading level");
+
+        // Free resources.
+        m_LevelParser.Reset();
+    }
+
+    return Result<>::Ok;
+}
+
+Result<>
 Game::TickLoadingLevel()
 {
     GG_CHECKB(m_LevelLoader, "Level loader not initialized");
@@ -492,6 +526,7 @@ Game::TickLoadingLevel()
 
         GG_CHECKB(EnterTitlePage(), "Failed to enter title page");
 
+        // Free resources.
         m_LevelLoader.Reset();
     }
 

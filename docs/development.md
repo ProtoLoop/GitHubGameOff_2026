@@ -294,14 +294,16 @@ Include [ThirdPartyLicenses.txt](../ThirdPartyLicenses.txt) in distributions.
 ### Runtime boundary
 
 SDL handles windows, input, and application callbacks. WebGPU renders, and
-SDL_mixer plays audio. [`App`](../src/main.cpp) fetches and parses the level
-definition, creates the renderer and audio player, and transfers ownership to
-[`Game`](../src/Game.cpp). Game owns level loading, entities, and simulation.
+SDL_mixer plays audio. [`App`](../src/main.cpp) initializes platform services,
+creates the renderer and audio player, and transfers their ownership to
+[`Game`](../src/Game.cpp). Game owns level fetching, parsing, resource loading,
+entities, and simulation.
 The browser is single-threaded.
 
-`Game::Begin` starts loading level resources. Subsequent ticks advance loading
-and enter the title screen after successful completion, clearing input
-accumulated during loading. `App` renders the level only once it is loaded.
+`Game::Begin` starts fetching the level definition. Subsequent ticks advance
+parsing and resource loading, then enter the title screen after successful
+completion, clearing input accumulated during loading. `App` renders the level
+only once it is loaded.
 A tick failure stops the game and propagates to `App`, which exits.
 
 A key or mouse button press on the title screen starts gameplay. Game retains
@@ -316,7 +318,7 @@ entries in `propTypes` and `actorTypes`. Actor placements currently support the
 or failures to create supported entities stop the application when gameplay starts.
 
 For ownership and lifecycle details, see the decisions on
-[level loading](architecture/decisions.md#game-owned-level-loading),
+[level loading](architecture/decisions.md#game-owned-level-fetching-parsing-and-loading),
 [entity state](architecture/decisions.md#entity-owned-state-and-sprite-submission),
 [initial population](architecture/decisions.md#game-owned-props-and-initial-population),
 [deferred entity changes](architecture/decisions.md#deferred-entity-changes-and-borrowed-registries),

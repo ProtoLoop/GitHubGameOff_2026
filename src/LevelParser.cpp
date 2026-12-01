@@ -704,10 +704,12 @@ LevelParser::LevelParser(FetchRequestPtr&& fetchRequest)
 }
 
 Result<LevelParser>
-LevelParser::Fetch(const FilePath& path, FileFetcher& fetcher)
+LevelParser::Fetch(const std::string_view levelPath, FileFetcher& fetcher)
 {
-    auto fetchResult = fetcher.Fetch(path);
-    GG_CHECKB(fetchResult, "Failed to fetch file: {}", path.c_str());
+    GG_TRYB(filePath, FilePath::Create(levelPath), "Failed to create file path from {}", levelPath);
+    
+    auto fetchResult = fetcher.Fetch(filePath);
+    GG_CHECKB(fetchResult, "Failed to fetch file: {}", levelPath);
 
     return LevelParser(std::move(*fetchResult));
 }

@@ -41,7 +41,6 @@ public:
     Game& operator=(Game&&) = delete;
 
     static Result<Game> Create(Input& input,
-        ParsedLevel&& parsedLevel,
         std::unique_ptr<Renderer>&& renderer,
         std::unique_ptr<AudioPlayer>&& audioPlayer);
 
@@ -102,6 +101,7 @@ private:
     enum class Stage
     {
         None,
+        ParsingLevel,
         LoadingLevel,
         TitlePage,
         Running,
@@ -109,14 +109,15 @@ private:
     };
 
     Game(Input& input,
-        ParsedLevel&& parsedLevel,
         std::unique_ptr<Renderer>&& renderer,
         std::unique_ptr<AudioPlayer>&& audioPlayer);
 
+    Result<> EnterParsingLevel();
     Result<> EnterLoadingLevel();
     Result<> EnterTitlePage();
     Result<> EnterRunning();
 
+    Result<> TickParsingLevel();
     Result<> TickLoadingLevel();
     Result<> TickTitlePage(float deltaTime);
     Result<> TickRunning(float deltaTime);
@@ -157,8 +158,9 @@ private:
     std::unique_ptr<AudioPlayer> m_AudioPlayer;
 
     Input* m_Input;
-    Result<LevelLoader> m_LevelLoader;
+    Result<LevelParser> m_LevelParser;
     std::optional<ParsedLevel> m_ParsedLevel;
+    Result<LevelLoader> m_LevelLoader;
     Result<Level> m_Level;
     
     std::unique_ptr<AmbientAudio> m_AmbientAudio;
