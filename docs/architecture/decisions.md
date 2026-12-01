@@ -1389,3 +1389,16 @@ initial population. This keeps the borrowed `LevelDef` views valid until spawnin
 finishes.
 
 See the [runtime boundary](../development.md#runtime-boundary).
+
+## Game-owned level loading
+
+Date: 2026-12-01. Status: Accepted.
+
+`App` handles platform setup and fetching and parsing the level definition.
+`Game` owns resource loading and the transition into the title screen. Keeping
+loading progression and gameplay stages under one owner makes `Game` responsible
+for deciding when its resources are ready for use.
+
+This follows [clear responsibility](principles.md#make-it-clear-who-is-responsible)
+and the [cooperative task pattern](patterns.md#cooperative-tasks). See the
+[runtime boundary](../development.md#runtime-boundary).

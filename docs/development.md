@@ -294,14 +294,20 @@ Include [ThirdPartyLicenses.txt](../ThirdPartyLicenses.txt) in distributions.
 ### Runtime boundary
 
 SDL handles windows, input, and application callbacks. WebGPU renders, and
-SDL_mixer plays audio. [`App`](../src/main.cpp) loads the level and transfers it,
-the renderer, and audio player to [`Game`](../src/Game.cpp). Game owns entities
-and advances simulation in fixed 1/60-second steps. The browser is single-threaded.
+SDL_mixer plays audio. [`App`](../src/main.cpp) fetches and parses the level
+definition, creates the renderer and audio player, and transfers ownership to
+[`Game`](../src/Game.cpp). Game owns level loading, entities, and simulation.
+The browser is single-threaded.
 
-`Game::Create` takes ownership of the parsed level and retains it through the
-title screen. `Begin` opens the title screen and clears input accumulated during
-loading. A key or mouse button press starts gameplay. After successfully queuing
-initial entities and creating gameplay labels, `Game` releases the parsed level.
+`Game::Begin` starts loading level resources. Subsequent ticks advance loading
+and enter the title screen after successful completion, clearing input
+accumulated during loading. `App` renders the level only once it is loaded.
+A tick failure stops the game and propagates to `App`, which exits.
+
+A key or mouse button press on the title screen starts gameplay. Game retains
+the parsed level until initial entities are successfully queued and gameplay
+labels are created, then releases it. Simulation advances in fixed 1/60-second
+steps.
 
 Entering gameplay queues the caretaker and initial level placements. The next
 running tick commits those spawns before advancing simulation. Placements select
@@ -310,6 +316,7 @@ entries in `propTypes` and `actorTypes`. Actor placements currently support the
 or failures to create supported entities stop the application when gameplay starts.
 
 For ownership and lifecycle details, see the decisions on
+[level loading](architecture/decisions.md#game-owned-level-loading),
 [entity state](architecture/decisions.md#entity-owned-state-and-sprite-submission),
 [initial population](architecture/decisions.md#game-owned-props-and-initial-population),
 [deferred entity changes](architecture/decisions.md#deferred-entity-changes-and-borrowed-registries),
