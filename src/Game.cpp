@@ -106,7 +106,7 @@ CreatePreMatchLabel(const Level& level, Renderer& renderer, const uint32_t level
         text,
         kMediumFontSize,
         kTextColor,
-        kMediumOutlineThickness);  
+        kMediumOutlineThickness);
 }
 
 Result<Sprite>
@@ -176,7 +176,6 @@ CalcLabelPos(const Renderer& renderer,
     return camPos + (invProj * pixelPos / static_cast<float>(renderer.GetCellPixelsPerSide()));
 }
 } // namespace
-
 
 Game::Game(
     Input& input, std::unique_ptr<Renderer>&& renderer, std::unique_ptr<AudioPlayer>&& audioPlayer)
@@ -638,7 +637,16 @@ Game::EnterRunning()
 Result<>
 Game::EnterPostMatchScreen()
 {
-    auto labelResult = CreatePostMatchLabel(*m_LevelState->m_Level, *m_Renderer, "Game Over");
+    char buffer[256]; // NOLINT
+    auto [end, len] = std::format_to_n(&buffer[0],
+        sizeof(buffer),
+        "{}/{} Souls Saved",
+        m_LevelState->m_Score,
+        m_LevelState->m_TotalScore);
+
+    const std::string_view text(&buffer[0], static_cast<size_t>(len));
+
+    auto labelResult = CreatePostMatchLabel(*m_LevelState->m_Level, *m_Renderer, text);
     GG_CHECKB(labelResult, "Failed to create post match label");
     m_LevelState->m_PostMatchLabel = std::move(*labelResult);
 
@@ -772,7 +780,7 @@ Game::TickRunning(float deltaTime)
 
     if(debugEndLevel)
     {
-        //GG_VERIFYB(NextLevel(), "Failed to go to next level");
+        // GG_VERIFYB(NextLevel(), "Failed to go to next level");
         GG_VERIFYB(EnterPostMatchScreen(), "Failed to end level");
 
         // Skip the rest of the tick and go to the next level immediately.
@@ -1237,7 +1245,7 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_AmbientAudioPool.Deallocate(entity);
                     };
 
-                    //FIXME(KB) - Entities should add/remove their own components.
+                    // FIXME(KB) - Entities should add/remove their own components.
 
                     GG_CHECKB(AddSpawnable(Spawnable(*entity)),
                         "Failed to add ambient audio to spawnables");
@@ -1279,8 +1287,7 @@ Game::CommitSpawnQueue()
                         m_LevelState->m_PropPool.Deallocate(entity);
                     };
 
-                    GG_CHECKB(AddSpawnable(Spawnable(*entity)),
-                        "Failed to add prop to spawnables");
+                    GG_CHECKB(AddSpawnable(Spawnable(*entity)), "Failed to add prop to spawnables");
                     GG_CHECKB(AddRenderable(Renderable(*entity)),
                         "Failed to add prop to renderables");
                     GG_CHECKB(AddTickable(Tickable(*entity)), "Failed to add prop to tickables");

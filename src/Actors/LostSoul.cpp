@@ -1,6 +1,5 @@
 #include "LostSoul.h"
 
-#include "Colors.h"
 #include "Game.h"
 #include "Renderer.h"
 
@@ -183,23 +182,27 @@ LostSoul::EnterTurning(Game& game)
 }
 
 void
-LostSoul::TickFlashSpawn(const float /*deltaTime*/, Game& game)
+LostSoul::TickFlashSpawn(const float deltaTime, Game& game)
 {
     if(m_Timer.IsExpired())
     {
         EnterFadingIn(game);
         return;
     }
+
+    MoveBy(GetForward() * kMoveSpeed * deltaTime);
 }
 
 void
-LostSoul::TickFadingIn(const float /*deltaTime*/, Game& game)
+LostSoul::TickFadingIn(const float deltaTime, Game& game)
 {
     if(m_Timer.IsExpired())
     {
         EnterMoving(game);
         return;
     }
+
+    MoveBy(GetForward() * kMoveSpeed * deltaTime);
 }
 
 void
