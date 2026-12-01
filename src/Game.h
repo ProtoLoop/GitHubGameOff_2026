@@ -52,8 +52,8 @@ public:
     Renderer& GetRenderer() { return *m_Renderer; }
     const Renderer& GetRenderer() const { return *m_Renderer; }
 
-    Level& GetLevel() { return *m_Level; }
-    const Level& GetLevel() const { return *m_Level; }
+    Level& GetLevel() { return *m_LevelState->m_Level; }
+    const Level& GetLevel() const { return *m_LevelState->m_Level; }
 
     AudioPlayer& GetAudioPlayer() { return *m_AudioPlayer; }
     const AudioPlayer& GetAudioPlayer() const { return *m_AudioPlayer; }
@@ -85,7 +85,10 @@ public:
 
     void ToggleDebugDraw();
 
-    bool IsLevelLoaded() const { return m_Stage != Stage::LoadingLevel && m_Level; }
+    bool IsLevelLoaded() const
+    {
+        return m_Stage != Stage::LoadingLevel && m_LevelState && m_LevelState->m_Level;
+    }
 
     bool IsRunning() const { return m_Stage == Stage::Running; }
 
@@ -124,8 +127,11 @@ private:
 
     Result<> TickEntities(float deltaTime);
 
-    Caretaker& GetCaretaker() { return *m_CaretakerPool.GetLiveList()[0]; }
-    const Caretaker& GetCaretaker() const { return *m_CaretakerPool.GetLiveList()[0]; }
+    Caretaker& GetCaretaker() { return *m_LevelState->m_CaretakerPool.GetLiveList()[0]; }
+    const Caretaker& GetCaretaker() const
+    {
+        return *m_LevelState->m_CaretakerPool.GetLiveList()[0];
+    }
 
     Result<> AddRenderable(const Renderable& renderable);
     void RemoveRenderable(const EntityId entityId);
@@ -161,10 +167,7 @@ private:
     Result<LevelParser> m_LevelParser;
     std::optional<ParsedLevel> m_ParsedLevel;
     Result<LevelLoader> m_LevelLoader;
-    Result<Level> m_Level;
     
-    std::unique_ptr<AmbientAudio> m_AmbientAudio;
-
     using EntityPtr = std::variant<Caretaker*, Prop*, LostSoul*, Tombstone*, ScorePopup*>;
     struct LiveEntity
     {
@@ -178,29 +181,43 @@ private:
         EntityPtr entity;
     };
 
-    BoundedVector<EntityPtr> m_SpawnQueue{ kMaxEntities };
+    // State of the current level.
+    // FIXME(KB) - Propose LevelState be moved into Level, and the stuff in Level should
+    // be in some sort of resource manager.
+    struct LevelState
+    {
+        Result<Level> m_Level;
+        
+        std::unique_ptr<AmbientAudio> m_AmbientAudio;
 
-    BoundedVector<EntityId> m_DespawnQueue{ kMaxEntities };
+        BoundedVector<EntityPtr> m_SpawnQueue{ kMaxEntities };
 
-    Pool<Caretaker> m_CaretakerPool{ kMaxCareTakers };
-    Pool<Prop> m_PropPool{ kMaxProps };
-    Pool<LostSoul> m_LostSoulPool{ kMaxLostSouls };
-    Pool<Tombstone> m_TombstonePool{ kMaxTombstones };
-    Pool<ScorePopup> m_ScorePopupPool{ kMaxScorePopups };
+        BoundedVector<EntityId> m_DespawnQueue{ kMaxEntities };
 
-    BoundedVector<LiveEntity> m_LiveEntities{ kMaxEntities };
+        Pool<Caretaker> m_CaretakerPool{ kMaxCareTakers };
+        Pool<Prop> m_PropPool{ kMaxProps };
+        Pool<LostSoul> m_LostSoulPool{ kMaxLostSouls };
+        Pool<Tombstone> m_TombstonePool{ kMaxTombstones };
+        Pool<ScorePopup> m_ScorePopupPool{ kMaxScorePopups };
 
-    BoundedVector<Renderable> m_Renderables{ kMaxEntities };
-    BoundedVector<Tickable> m_Tickables{ kMaxEntities };
-    BoundedVector<Collidable> m_Collidables{ kMaxEntities };
+        BoundedVector<LiveEntity> m_LiveEntities{ kMaxEntities };
 
-    Result<Sprite> m_TitleLabel;
-    Result<Sprite> m_PressAnyLabel;
-    Result<Sprite> m_ScoreLabel;
-    Result<Sprite> m_ScorePopupLabel;
+        BoundedVector<Renderable> m_Renderables{ kMaxEntities };
+        BoundedVector<Tickable> m_Tickables{ kMaxEntities };
+        BoundedVector<Collidable> m_Collidables{ kMaxEntities };
 
-    uint32_t m_Score{ 0 };
-    uint32_t m_TotalScore{ 0 };
+        Result<Sprite> m_TitleLabel;
+        Result<Sprite> m_PressAnyLabel;
+        Result<Sprite> m_ScoreLabel;
+        Result<Sprite> m_ScorePopupLabel;
+
+        uint32_t m_Score{ 0 };
+        uint32_t m_TotalScore{ 0 };
+    };
+
+    std::optional<LevelState> m_LevelState;
+
+    uint32_t m_CurrentLevel{ 0 };
 
     float m_TimeAccum{ 0.0f };
 
