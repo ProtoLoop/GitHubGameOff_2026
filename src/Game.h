@@ -33,11 +33,11 @@ public:
 
     static constexpr std::array<float, kNumLevels> kMatchDurations //
         {
-            60.0f,
-            80.0f,
-            120.0f,
-            150.0f,
-            180.0f,
+            15.0f,
+            15.0f,
+            15.0f,
+            15.0f,
+            15.0f,
         };
 
     Game() = delete;
@@ -74,7 +74,7 @@ public:
 
     void AddOneToScore();
 
-    Random& GetEntityRng() { return m_EntityRng; }
+    Random& GetRng() { return m_Rng; }
 
     Result<EntityId> QueueSpawnCaretaker(const Transform2D& transform);
 
@@ -259,7 +259,7 @@ private:
         CountdownTimer m_MatchTimer;
         CountdownTimer m_EndOfMatchDelayTimer;
 
-        bool m_TargetScoreReached{ false };
+        bool m_MatchEnded{ false };
     };
 
     std::unique_ptr<LevelState> m_LevelState;
@@ -270,9 +270,9 @@ private:
 
     float m_TimeAccum{ 0.0f };
 
-    static constexpr uint64_t EntityRngSeed = 42;
-    static constexpr uint64_t EntityRngStream = 54;
-    Random m_EntityRng{ EntityRngSeed, EntityRngStream };
+    static constexpr uint64_t RngSeed = 42;
+    static constexpr uint64_t RngStream = 54;
+    Random m_Rng{ RngSeed, RngStream };
 
     bool m_ShowedTitleScreen{ false };
 

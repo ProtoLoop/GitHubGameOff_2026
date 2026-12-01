@@ -8,6 +8,7 @@
 
 class Game;
 class Renderer;
+class AudioClip;
 
 class LostSoul : public Transform2DLike<LostSoul>
 {
@@ -56,6 +57,10 @@ private:
         Idle,
         Moving,
         Turning,
+        // Random delay before flaming
+        // so all lost souls don't flame simultaneously.
+        AboutToFlame,
+        Flaming
     };
 
     void EnterFlashSpawn(Game& game);
@@ -63,19 +68,29 @@ private:
     void EnterIdle(Game& game);
     void EnterMoving(Game& game);
     void EnterTurning(Game& game);
+    void EnterAboutToFlame(Game& game);
+    void EnterFlaming(Game& game);
 
     void TickFlashSpawn(const float deltaTime, Game& game);
     void TickFadingIn(const float deltaTime, Game& game);
     void TickIdle(const float deltaTime, Game& game);
     void TickMoving(const float deltaTime, Game& game);
     void TickTurning(const float deltaTime, Game& game);
+    void TickAboutToFlame(const float deltaTime, Game& game);
+    void TickFlaming(const float deltaTime, Game& game);
 
     struct Sprites
     {
         Sprite::Instance Hover;
+        Sprite::Instance FirePillar;
     };
 
-    LostSoul(const Sprites& sprites, const EntityId tombstoneEntityId);
+    struct AudioClips
+    {
+        const AudioClip* FlameWhoosh{};
+    };
+
+    LostSoul(const Sprites& sprites, const AudioClips& audioClips, const EntityId tombstoneEntityId);
 
     EntityId m_EntityId{ EntityId::NextId() };
 
@@ -89,6 +104,7 @@ private:
     float m_TurnDir{ 1.0f };
 
     Sprites m_Sprites;
+    AudioClips m_AudioClips;
     Sprite::Instance m_CurSprite;
     State m_State{ State::Init };
 };

@@ -60,7 +60,7 @@ private:
 
     struct AudioClips
     {
-        const AudioClip* LostSoulSpawn;
+        const AudioClip* LostSoulSpawn{};
     };
 
     explicit Tombstone(const Sprite::Instance& curSprite, const AudioClips& audioClips);

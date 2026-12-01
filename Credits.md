@@ -17,13 +17,13 @@
 - [PoorArtistt](https://pixabay.com/users/poorartistt-45918667/)
 - [TanwerAman](https://pixabay.com/users/tanweraman-29554143/)
 - [Alex_Jauk](https://pixabay.com/users/alex_jauk-16800354/)
+- [biww](https://pixabay.com/users/biww-56492488/)
 
 ## Fonts
 - [Typemondo](https://fonts.google.com/?query=Typomondo)
 - [Brownfox](https://fonts.google.com/?query=Brownfox)
 
-## Animations
+## Sprites/Animations
 - [antahonist](https://antahonist.itch.io/)
-
-## Sprites
 - [peanutstudio](https://peanutstudio.itch.io/)
+- [HorneOnne](https://horneonne.itch.io/)

@@ -204,6 +204,13 @@ private:
 class Sprite::Instance
 {
 public:
+
+    enum class WrapMode
+    {
+        Loop,
+        Once
+    };
+
     Instance() = delete;
 
     const ResourceName& GetName() const;
@@ -217,6 +224,14 @@ public:
 
     /// Returns the period/duration of one animation cycle.
     float GetPeriod() const;
+
+    /// Sets the wrap mode for the animation cycle.
+    /// wrapMode specifies how the animation should behave when it reaches the end of a cycle.
+    /// Default is Loop.
+    void SetWrapMode(const WrapMode wrapMode);
+
+    /// Returns the current wrap mode for the animation cycle.
+    WrapMode GetWrapMode() const;
 
     /// Sets the current animation phase within a cycle.
     /// phase is a value between 0 and 1.
@@ -250,4 +265,5 @@ private:
     float m_Period{ 1.0f }; // Duration of one animation cycle.
     float m_Phase{ 0.0f };
     Angle m_Angle;
+    WrapMode m_WrapMode{ WrapMode::Loop };
 };

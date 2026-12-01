@@ -3,7 +3,6 @@
 #include "Game.h"
 #include "Renderer.h"
 
-#include <glm/ext/vector_float4.hpp>
 #include <string_view>
 
 namespace
@@ -23,19 +22,28 @@ constexpr float kMaxMoveTime = 3.0f;
 constexpr float kMinTurnTime = 0.1f;
 constexpr float kMaxTurnTime = 0.3f;
 
+constexpr float kAboutToFlameMinTime = 0.1f;
+constexpr float kAboutToFlameMaxTime = 1.0f;
+constexpr float kFlamingTime = 2.0f;
+
 // Make lost souls translucent
-constexpr float tintAlpha = 0.4f;
+constexpr float kTranslucentTintAlpha = 0.4f;
 
 // Offset to align the sprite with the isometric view.
 const Angle kIsoAngleOffset(0.125f);
 
 constexpr const std::string_view kSpriteName_hover{ "LostSoul_Hover" };
+constexpr const std::string_view kSpriteName_fire_pillar{ "fire_pillar" };
+
+constexpr const std::string_view kAudioClipName_FlameWhoosh{ "FlameWhoosh" };
 
 } // namespace
 
-LostSoul::LostSoul(const Sprites& sprites, const EntityId tombstoneEntityId)
+LostSoul::LostSoul(
+    const Sprites& sprites, const AudioClips& audioClips, const EntityId tombstoneEntityId)
     : m_TombstoneId(tombstoneEntityId),
       m_Sprites(sprites),
+      m_AudioClips(audioClips),
       m_CurSprite(m_Sprites.Hover)
 {
 }
@@ -50,7 +58,20 @@ LostSoul::Create(Game& game, const EntityId tombstoneEntityId)
         "Failed to create sprite instance for {}",
         kSpriteName_hover);
 
-    return LostSoul(Sprites{ .Hover = hoverSprite }, tombstoneEntityId);
+    GG_TRY(firePillarSprite,
+        level.CreateSpriteInstance(kSpriteName_fire_pillar),
+        "Failed to create sprite instance for {}",
+        kSpriteName_fire_pillar);
+
+    GG_TRY(clipFlameWhoosh,
+        level.GetAudioClip(kAudioClipName_FlameWhoosh),
+        "Failed to load audio clip: {}",
+        kAudioClipName_FlameWhoosh);
+
+    const Sprites sprites{ .Hover = hoverSprite, .FirePillar = firePillarSprite };
+    const AudioClips audioClips{ .FlameWhoosh = &clipFlameWhoosh };
+
+    return LostSoul(sprites, audioClips, tombstoneEntityId);
 }
 
 Result<>
@@ -60,8 +81,8 @@ LostSoul::Tick(const float deltaTime, Game& game)
     {
         case State::Init:
             EnterFlashSpawn(game);
-            m_CurSprite.SetPhase(game.GetEntityRng().NextFloat());
-            RotateTo(Angle(game.GetEntityRng().NextFloat()));
+            m_CurSprite.SetPhase(game.GetRng().NextFloat());
+            RotateTo(Angle(game.GetRng().NextFloat()));
             break;
         case State::FlashSpawn:
             TickFlashSpawn(deltaTime, game);
@@ -78,12 +99,24 @@ LostSoul::Tick(const float deltaTime, Game& game)
         case State::Turning:
             TickTurning(deltaTime, game);
             break;
+        case State::AboutToFlame:
+            TickAboutToFlame(deltaTime, game);
+            break;
+        case State::Flaming:
+            TickFlaming(deltaTime, game);
+            break;
     }
 
-    m_CurSprite.SetPeriod(kAnimPeriod);
     m_CurSprite.SetAngle(GetRot());
     m_CurSprite.Tick(deltaTime);
     m_Timer.Tick(deltaTime);
+
+    if(game.GetMatchTimeRemaining() <= 0.0f
+        && State::AboutToFlame != m_State
+        && State::Flaming != m_State)
+    {
+        EnterAboutToFlame(game);
+    }
 
     return Result<>::Ok;
 }
@@ -101,25 +134,35 @@ LostSoul::Render(Renderer& renderer) const
 
     const glm::vec4 baseTint = spriteFrame.GetTint();
 
-    // Saturate the base tint color to make it glow.
-    const glm::vec4 glowColor =
-        glm::vec4{ glm::vec3{ baseTint } + glm::vec3{ kColorTint }, tintAlpha };
+    glm::vec4 tint;
 
-    glm::vec4 tint = glowColor;
-
-    if(State::FlashSpawn == m_State)
+    if(State::Flaming == m_State)
     {
-        // Saturate even more to make it flash.
-        constexpr glm::vec4 kFlashColor = kColorTint * 10.0f;
-
-        tint = glm::vec4{ glm::vec3{ glowColor } + glm::vec3{ kFlashColor }, tintAlpha };
+        constexpr glm::vec4 kFlameSaturation{ 5, 5, 5, 0 };
+        tint = baseTint + kFlameSaturation;
     }
-    else if(State::FadingIn == m_State)
+    else
     {
-        const float fadeProgress =
-            (m_Timer.GetDuration() - m_Timer.GetRemaining()) / m_Timer.GetDuration();
+        // Saturate the base tint color to make it glow.
+        const glm::vec4 glowColor =
+            glm::vec4{ glm::vec3{ baseTint } + glm::vec3{ kColorTint }, kTranslucentTintAlpha };
 
-        tint.a *= fadeProgress;
+        tint = glowColor;
+
+        if(State::FlashSpawn == m_State)
+        {
+            // Saturate even more to make it flash.
+            constexpr glm::vec4 kFlashColor = kColorTint * 10.0f;
+
+            tint = glm::vec4{ glm::vec3{ glowColor } + glm::vec3{ kFlashColor }, kTranslucentTintAlpha };
+        }
+        else if(State::FadingIn == m_State)
+        {
+            const float fadeProgress =
+                (m_Timer.GetDuration() - m_Timer.GetRemaining()) / m_Timer.GetDuration();
+
+            tint.a *= fadeProgress;
+        }
     }
 
     spriteFrame.SetTint(tint);
@@ -147,38 +190,64 @@ LostSoul::EnterFadingIn(Game& /*game*/)
 void
 LostSoul::EnterIdle(Game& game)
 {
-    const float idleTime = game.GetEntityRng().NextInRange(kMinIdleTime, kMaxIdleTime);
+    const float idleTime = game.GetRng().NextInRange(kMinIdleTime, kMaxIdleTime);
 
     m_State = State::Idle;
     m_Timer.Start(idleTime);
     const float phase = m_CurSprite.GetPhase();
     m_CurSprite = m_Sprites.Hover;
+    m_CurSprite.SetPeriod(kAnimPeriod);
     m_CurSprite.SetPhase(phase);
 }
 
 void
 LostSoul::EnterMoving(Game& game)
 {
-    const float moveTime = game.GetEntityRng().NextInRange(kMinMoveTime, kMaxMoveTime);
+    const float moveTime = game.GetRng().NextInRange(kMinMoveTime, kMaxMoveTime);
 
     m_State = State::Moving;
     m_Timer.Start(moveTime);
     const float phase = m_CurSprite.GetPhase();
     m_CurSprite = m_Sprites.Hover;
+    m_CurSprite.SetPeriod(kAnimPeriod);
     m_CurSprite.SetPhase(phase);
 }
 
 void
 LostSoul::EnterTurning(Game& game)
 {
-    const float turnTime = game.GetEntityRng().NextInRange(kMinTurnTime, kMaxTurnTime);
+    const float turnTime = game.GetRng().NextInRange(kMinTurnTime, kMaxTurnTime);
 
-    m_TurnDir = game.GetEntityRng().NextBool(0.5f) ? 1.0f : -1.0f;
+    m_TurnDir = game.GetRng().NextBool(0.5f) ? 1.0f : -1.0f;
 
     m_State = State::Turning;
     m_Timer.Start(turnTime);
 
     // Keep the current animation as is for turning.
+}
+
+void
+LostSoul::EnterAboutToFlame(Game& game)
+{
+    m_State = State::AboutToFlame;
+    const float aboutToFlameTime =
+        game.GetRng().NextInRange(kAboutToFlameMinTime, kAboutToFlameMaxTime);
+    m_Timer.Start(aboutToFlameTime);
+}
+
+void
+LostSoul::EnterFlaming(Game& game)
+{
+    GG_VERIFYB(game.GetAudioPlayer().Play(*m_AudioClips.FlameWhoosh),
+        "Failed to play audio clip: {}",
+        m_AudioClips.FlameWhoosh->GetName());
+
+    m_State = State::Flaming;
+    m_Timer.Start(kFlamingTime);
+    m_CurSprite = m_Sprites.FirePillar;
+    m_CurSprite.SetPeriod(kFlamingTime);
+    m_CurSprite.SetPhase(0);
+    m_CurSprite.SetWrapMode(Sprite::Instance::WrapMode::Once);
 }
 
 void
@@ -210,7 +279,7 @@ LostSoul::TickIdle(const float /*deltaTime*/, Game& game)
 {
     if(m_Timer.IsExpired())
     {
-        if(game.GetEntityRng().NextBool(0.5f)) // NOLINT
+        if(game.GetRng().NextBool(0.5f)) // NOLINT
         {
             EnterMoving(game);
         }
@@ -227,7 +296,7 @@ LostSoul::TickMoving(const float deltaTime, Game& game)
 {
     if(m_Timer.IsExpired())
     {
-        if(game.GetEntityRng().NextBool(0.3f)) // NOLINT
+        if(game.GetRng().NextBool(0.3f)) // NOLINT
         {
             EnterIdle(game);
         }
@@ -246,7 +315,7 @@ LostSoul::TickTurning(const float deltaTime, Game& game)
 {
     if(m_Timer.IsExpired())
     {
-        if(game.GetEntityRng().NextBool(0.3f)) // NOLINT
+        if(game.GetRng().NextBool(0.3f)) // NOLINT
         {
             EnterIdle(game);
         }
@@ -258,4 +327,31 @@ LostSoul::TickTurning(const float deltaTime, Game& game)
     }
 
     RotateBy(Angle(m_TurnDir * kTurnsPerSec * deltaTime));
+}
+
+void
+LostSoul::TickAboutToFlame(const float deltaTime, Game& game)
+{
+    if(m_Timer.IsExpired())
+    {
+        EnterFlaming(game);
+        return;
+    }
+
+    MoveBy(GetForward() * kMoveSpeed * deltaTime);
+}
+
+void
+LostSoul::TickFlaming(const float deltaTime, Game& game)
+{
+    // Float upwards while flaming.
+    // It's actually moving forward in the map space.
+    MoveBy(glm::vec2{0,2} * kMoveSpeed * deltaTime);
+
+    if(m_Timer.IsExpired())
+    {
+        GG_VERIFYB(game.QueueDespawn(GetEntityId()),
+            "Failed to queue despawn for entity {}",
+            GetEntityId());
+    }
 }

@@ -205,6 +205,11 @@ Caretaker::OnCollided(Game& game,
     const glm::vec2& /*collisionNormal*/,
     const float /*penDepth*/)
 {
+    if(game.GetMatchTimeRemaining() <= 0.0f)
+    {
+        return;
+    }
+
     // If collided with the tombstone that owns our lost soul then drop it off.
     if(CarryingLostSoul() && entityId == *m_TombstoneId)
     {
@@ -291,7 +296,7 @@ Caretaker::PlayFootstepSound(Game& game)
     // Try to select a footstep audio clip that is different from the last one played.
     for(int i = 0; i < kMaxAttempts; ++i)
     {
-        const uint32_t clipIndex = game.GetEntityRng().NextBelow(numClips);
+        const uint32_t clipIndex = game.GetRng().NextBelow(numClips);
 
         if(i < kMaxAttempts - 1 && clipIndex == m_LastFootstepIndex)
         {

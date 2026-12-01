@@ -29,13 +29,13 @@ public:
 private:
     struct AudioClips
     {
-        const AudioClip* Crickets;
-        const AudioClip* Crow[2];
-        const AudioClip* Owl[3];
-        const AudioClip* Wolf[4];
-        const AudioClip* Peacock[2];
-        const AudioClip* Dog[1];
-        const AudioClip* Rooster[1];
+        const AudioClip* Crickets{};
+        const AudioClip* Crow[2]{};
+        const AudioClip* Owl[3]{};
+        const AudioClip* Wolf[4]{};
+        const AudioClip* Peacock[2]{};
+        const AudioClip* Dog[1]{};
+        const AudioClip* Rooster[1]{};
     };
 
     explicit AmbientAudio(const AudioClips& audioClips);

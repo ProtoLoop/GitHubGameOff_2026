@@ -26,7 +26,7 @@ void
 StartSpawnTimer(Game& game, CountdownTimer& timer)
 {
     const float duration =
-        game.GetEntityRng().NextInRange(kMinLostSoulSpawnWait, kMaxLostSoulSpawnWait);
+        game.GetRng().NextInRange(kMinLostSoulSpawnWait, kMaxLostSoulSpawnWait);
     timer.Start(duration);
 }
 
@@ -68,7 +68,7 @@ Tombstone::Tick(const float deltaTime, Game& game)
     {
         case State::Init:
             EnterWaitingToSpawnLostSoul(game);
-            m_CurSprite.SetPhase(game.GetEntityRng().NextFloat());
+            m_CurSprite.SetPhase(game.GetRng().NextFloat());
             break;
         case State::WaitingToSpawnLostSoul:
             TickWaitingToSpawnLostSoul(deltaTime, game);
@@ -178,6 +178,11 @@ Tombstone::EnterDormant(Game& /*game*/)
 void
 Tombstone::TickWaitingToSpawnLostSoul(const float deltaTime, Game& game)
 {
+    if(game.GetMatchTimeRemaining() <= 0.0f)
+    {
+        return;
+    }
+
     m_SpawnTimer.Tick(deltaTime);
 
     if(m_SpawnTimer.IsExpired())

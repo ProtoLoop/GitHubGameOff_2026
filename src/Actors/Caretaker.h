@@ -58,8 +58,8 @@ private:
 
     struct AudioClips
     {
-        const AudioClip* LostSoulCollect;
-        const AudioClip* LostSoulDropoff;
+        const AudioClip* LostSoulCollect{};
+        const AudioClip* LostSoulDropoff{};
         const AudioClip* Footsteps[kFootstepAudioClipCount]{};
     };
 

@@ -40,8 +40,13 @@ constexpr uint32_t kTextSpritePriority{ 100 };
 constexpr float kPreMatchDuration{ 2.0f };
 constexpr float kPreMatchFadeDuration = kPreMatchDuration / 2;
 
-// Small delay after the target score is reached before showing the post-match screen.
-constexpr float kEndOfMatchDelay{ 1.5f };
+// Small delay after the end of match before showing the post-match screen.
+
+// Delay when the match was won.
+constexpr float kEndOfMatchWinnerDelay{ 1.5f };
+
+// Delay when the match was lost.  More time to show the lost soul flame outs.
+constexpr float kEndOfMatchLoserDelay{ 3.0f };
 
 Result<Sprite>
 CreateTextSprite(const Level& level,
@@ -273,12 +278,6 @@ Game::AddOneToScore()
     if(GG_VERIFYB(scoreLabelResult, "Failed to create score label"))
     {
         m_LevelState->m_ScoreLabel = std::move(*scoreLabelResult);
-    }
-
-    if(m_LevelState->m_Score >= m_LevelState->m_TargetScore && !m_LevelState->m_TargetScoreReached)
-    {
-        m_LevelState->m_TargetScoreReached = true;
-        m_LevelState->m_EndOfMatchDelayTimer.Start(kEndOfMatchDelay);
     }
 }
 
@@ -677,6 +676,9 @@ Game::EnterRunning()
     // Release the parsed level as it is no longer needed.
     m_ParsedLevel.reset();
 
+    // Use the same RNG seed and stream for the each level.
+    m_Rng = Random(m_CurrentLevel, m_CurrentLevel);
+
     m_Stage = Stage::Running;
 
     return Result<>::Ok;
@@ -842,7 +844,7 @@ Game::TickRunning(float deltaTime)
 
     m_Renderer->SetCameraPos(caretaker.GetPos());
 
-    if(!m_LevelState->m_TargetScoreReached)
+    if(!m_LevelState->m_MatchEnded)
     {
         GG_CHECK(TickMatchTimer(deltaTime));
     }
@@ -850,11 +852,17 @@ Game::TickRunning(float deltaTime)
     GG_CHECK(RenderScore());
     GG_CHECK(RenderMatchTimer());
 
-    if(m_LevelState->m_MatchTimer.IsExpired())
+    if(m_LevelState->m_Score >= m_LevelState->m_TargetScore && !m_LevelState->m_MatchEnded)
     {
-        GG_CHECKB(EnterPostMatchScreen(), "Failed to enter post match screen");
+        m_LevelState->m_MatchEnded = true;
+        m_LevelState->m_EndOfMatchDelayTimer.Start(kEndOfMatchWinnerDelay);
     }
-    else if(m_LevelState->m_TargetScoreReached)
+    else if(m_LevelState->m_MatchTimer.IsExpired() && !m_LevelState->m_MatchEnded)
+    {
+        m_LevelState->m_MatchEnded = true;
+        m_LevelState->m_EndOfMatchDelayTimer.Start(kEndOfMatchLoserDelay);
+    }
+    else if(m_LevelState->m_MatchEnded)
     {
         // Delay before entering the post-match screen after reaching the target score.
         m_LevelState->m_EndOfMatchDelayTimer.Tick(deltaTime);

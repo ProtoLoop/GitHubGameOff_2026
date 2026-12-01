@@ -207,9 +207,28 @@ Sprite::Instance::GetPeriod() const
 }
 
 void
+Sprite::Instance::SetWrapMode(const WrapMode wrapMode)
+{
+    m_WrapMode = wrapMode;
+}
+
+Sprite::Instance::WrapMode
+Sprite::Instance::GetWrapMode() const
+{
+    return m_WrapMode;
+}
+
+void
 Sprite::Instance::SetPhase(const float phase)
 {
-    m_Phase = phase - std::floor(phase);
+    if(m_WrapMode == WrapMode::Once && phase >= 1.0f)
+    {
+        m_Phase = 1.0f - std::numeric_limits<float>::epsilon();
+    }
+    else
+    {
+        m_Phase = phase - std::floor(phase);
+    }
 }
 
 float

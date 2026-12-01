@@ -95,11 +95,11 @@ AmbientAudio::Create(Game& game)
 
     AmbientAudio ambientAudio{ audioClips };
 
-    const float crowInterval = game.GetEntityRng().NextInRange(kCrowMinInterval, kCrowMaxInterval);
-    const float owlInterval = game.GetEntityRng().NextInRange(kOwlMinInterval, kOwlMaxInterval);
-    const float wolfInterval = game.GetEntityRng().NextInRange(kWolfMinInterval, kWolfMaxInterval);
-    const float peacockInterval = game.GetEntityRng().NextInRange(kPeacockMinInterval, kPeacockMaxInterval);
-    const float dogInterval = game.GetEntityRng().NextInRange(kDogMinInterval, kDogMaxInterval);
+    const float crowInterval = game.GetRng().NextInRange(kCrowMinInterval, kCrowMaxInterval);
+    const float owlInterval = game.GetRng().NextInRange(kOwlMinInterval, kOwlMaxInterval);
+    const float wolfInterval = game.GetRng().NextInRange(kWolfMinInterval, kWolfMaxInterval);
+    const float peacockInterval = game.GetRng().NextInRange(kPeacockMinInterval, kPeacockMaxInterval);
+    const float dogInterval = game.GetRng().NextInRange(kDogMinInterval, kDogMaxInterval);
 
     ambientAudio.m_CrowTimer.Start(crowInterval);
     ambientAudio.m_OwlTimer.Start(owlInterval);
@@ -135,14 +135,14 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     {
         const uint32_t count = static_cast<uint32_t>(std::size(m_AudioClips.Crow));
 
-        const uint32_t index = game.GetEntityRng().NextBelow(count);
+        const uint32_t index = game.GetRng().NextBelow(count);
         const AudioClip* clip = m_AudioClips.Crow[index];
 
         GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
             "Failed to play audio clip: {}",
             clip->GetName());
 
-        const float interval = game.GetEntityRng().NextInRange(kCrowMinInterval, kCrowMaxInterval);
+        const float interval = game.GetRng().NextInRange(kCrowMinInterval, kCrowMaxInterval);
         m_CrowTimer.Start(interval);
     }
 
@@ -150,14 +150,14 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     {
         const uint32_t count = static_cast<uint32_t>(std::size(m_AudioClips.Owl));
 
-        const uint32_t index = game.GetEntityRng().NextBelow(count);
+        const uint32_t index = game.GetRng().NextBelow(count);
         const AudioClip* clip = m_AudioClips.Owl[index];
 
         GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
             "Failed to play audio clip: {}",
             clip->GetName());
 
-        const float interval = game.GetEntityRng().NextInRange(kOwlMinInterval, kOwlMaxInterval);
+        const float interval = game.GetRng().NextInRange(kOwlMinInterval, kOwlMaxInterval);
         m_OwlTimer.Start(interval);
     }
 
@@ -165,14 +165,14 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     {
         const uint32_t count = static_cast<uint32_t>(std::size(m_AudioClips.Wolf));
 
-        const uint32_t index = game.GetEntityRng().NextBelow(count);
+        const uint32_t index = game.GetRng().NextBelow(count);
         const AudioClip* clip = m_AudioClips.Wolf[index];
 
         GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
             "Failed to play audio clip: {}",
             clip->GetName());
 
-        const float interval = game.GetEntityRng().NextInRange(kWolfMinInterval, kWolfMaxInterval);
+        const float interval = game.GetRng().NextInRange(kWolfMinInterval, kWolfMaxInterval);
         m_WolfTimer.Start(interval);
     }
 
@@ -180,14 +180,14 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     {
         const uint32_t count = static_cast<uint32_t>(std::size(m_AudioClips.Peacock));
 
-        const uint32_t index = game.GetEntityRng().NextBelow(count);
+        const uint32_t index = game.GetRng().NextBelow(count);
         const AudioClip* clip = m_AudioClips.Peacock[index];
 
         GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
             "Failed to play audio clip: {}",
             clip->GetName());
 
-        const float interval = game.GetEntityRng().NextInRange(kPeacockMinInterval, kPeacockMaxInterval);
+        const float interval = game.GetRng().NextInRange(kPeacockMinInterval, kPeacockMaxInterval);
         m_PeacockTimer.Start(interval);
     }
 
@@ -195,14 +195,14 @@ AmbientAudio::Tick(const float deltaTime, Game& game)
     {
         const uint32_t count = static_cast<uint32_t>(std::size(m_AudioClips.Dog));
 
-        const uint32_t index = game.GetEntityRng().NextBelow(count);
+        const uint32_t index = game.GetRng().NextBelow(count);
         const AudioClip* clip = m_AudioClips.Dog[index];
 
         GG_VERIFYB(game.GetAudioPlayer().Play(*clip, kAudioPlayParams),
             "Failed to play audio clip: {}",
             clip->GetName());
 
-        const float interval = game.GetEntityRng().NextInRange(kDogMinInterval, kDogMaxInterval);
+        const float interval = game.GetRng().NextInRange(kDogMinInterval, kDogMaxInterval);
         m_DogTimer.Start(interval);
     }
 
