@@ -137,14 +137,68 @@ ValidateScale(const std::span<const ActorInstanceDef>& actorInstDefs)
     return Result<>::Ok;
 }
 
+/// Prunes the list of sprite defs down to those actually used in the level by
+/// props/actors.
+Result<BoundedVector<SpriteDef>>
+PruneSpriteDefs(const LevelDef& levelDef)
+{
+    BoundedVector<SpriteDef> pruned(levelDef.SpriteDefs.size());
+
+    for(const PropInstanceDef& propInstDef : levelDef.PropInstDefs)
+    {
+        // Fetch the prop type defintion.
+
+        const auto propTypeDefResult = levelDef.GetPropTypeDef(propInstDef.TypeName);
+        GG_CHECK(propTypeDefResult, "Failed to get prop type definition for {}", propInstDef.TypeName);
+
+        // Fetch the sprite definition associated with the prop type.
+
+        const auto spriteDefResult = levelDef.GetSpriteDef(propTypeDefResult->SpriteName);
+        GG_CHECK(spriteDefResult,
+            "Failed to get sprite definition for {}",
+            propTypeDefResult->SpriteName);
+
+        const bool have =
+            std::ranges::contains(pruned, propTypeDefResult->SpriteName, &SpriteDef::Name);
+        if(!have)
+        {
+            pruned.push_back(*spriteDefResult);
+        }
+    }
+
+    for(const ActorInstanceDef& actorInstDef : levelDef.ActorInstDefs)
+    {
+        // Fetch the actor type defintion.
+
+        const auto actorTypeDefResult = levelDef.GetActorTypeDef(actorInstDef.TypeName);
+        GG_CHECK(actorTypeDefResult, "Failed to get actor type definition for {}", actorInstDef.TypeName);
+
+        // Fetch the sprite definition associated with the actor type.
+
+        const auto spriteDefResult = levelDef.GetSpriteDef(actorTypeDefResult->SpriteName);
+        GG_CHECK(spriteDefResult,
+            "Failed to get sprite definition for {}",
+            actorTypeDefResult->SpriteName);
+
+        const bool have =
+            std::ranges::contains(pruned, actorTypeDefResult->SpriteName, &SpriteDef::Name);
+        if(!have)
+        {
+            pruned.push_back(*spriteDefResult);
+        }
+    }
+
+    return pruned;
+}
+
 /// Prunes the list of sprite frame sequences down to those actually used in the level by
 /// props/actors.
 Result<BoundedVector<SpriteFrameSequenceDef>>
-PruneSpriteSequences(const LevelDef& levelDef)
+PruneSpriteSequences(const LevelDef& levelDef, const std::span<const SpriteDef> spriteDefs)
 {
     BoundedVector<SpriteFrameSequenceDef> pruned(levelDef.SpriteSeqDefs.size());
 
-    for(const SpriteDef& spriteDef : levelDef.SpriteDefs)
+    for(const SpriteDef& spriteDef : spriteDefs)
     {
         for(const ResourceName& seqName : spriteDef.SequenceNames)
         {
@@ -161,47 +215,6 @@ PruneSpriteSequences(const LevelDef& levelDef)
             }
         }
     }
-
-    // Below is more aggressive, but some sprite usages aren't reflected in the prop or
-    // actor definitions.
-    // E.g. some actors are defined at run time (not in the level def) but still reference sprite
-    // sequences.
-
-    /*for(const PropDef& propDef : levelDef.PropDefs)
-    {
-        // Fetch the prop type defintion.
-
-        const auto propTypeDefResult = levelDef.GetPropTypeDef(propDef.TypeName);
-        GG_CHECK(propTypeDefResult, "Failed to get prop type definition for {}", propDef.TypeName);
-
-        // Fetch the sprite definition associated with the prop type.
-
-        const auto spriteDefResult = levelDef.GetSpriteDef(propTypeDefResult->SpriteName);
-        GG_CHECK(spriteDefResult,
-            "Failed to get sprite definition for {}",
-            propTypeDefResult->SpriteName);
-
-        // Iterate over each sequence name referenced by the sprite definition.
-
-        for(const ResourceName& seqName : spriteDefResult->SequenceNames)
-        {
-            // Find the sprite sequence definition corresponding to the sequence name.
-
-            const auto itSeqDef =
-                std::ranges::find(levelDef.SpriteSeqDefs, seqName, &SpriteFrameSequenceDef::Name);
-            GG_CHECK(itSeqDef != levelDef.SpriteSeqDefs.end(),
-                "Missing sprite sequence: {}",
-                seqName);
-
-            // Check if the sequence is already in the pruned list.
-
-            const bool have = std::ranges::contains(pruned, seqName, &SpriteFrameSequenceDef::Name);
-            if(!have)
-            {
-                pruned.push_back(*itSeqDef);
-            }
-        }
-    }*/
 
     return pruned;
 }
@@ -240,18 +253,14 @@ LevelLoader::Load(
     GG_CHECK(ValidateScale(levelDef.PropInstDefs));
     GG_CHECK(ValidateScale(levelDef.ActorInstDefs));
 
-    BoundedVector<SpriteDef> spriteDefs(levelDef.SpriteDefs.size());
+    // Prune the sprite definitions to those that are actually used by actors/props.
 
-    // Make a copy of the sprite defs that will be passed to the sprite loader.
+    auto prunedSpriteDefsResult = PruneSpriteDefs(levelDef);
+    GG_CHECK(prunedSpriteDefsResult, "Failed to prune sprite definitions");
 
-    for(const SpriteDef& spriteDef : levelDef.SpriteDefs)
-    {
-        spriteDefs.push_back(spriteDef);
-    }
+    // Prune sprite sequences to those actually used by the pruned sprite definitions.
 
-    // Prune then load the sprite sequences.
-
-    auto prunedSeqDefsResult = PruneSpriteSequences(levelDef);
+    auto prunedSeqDefsResult = PruneSpriteSequences(levelDef, *prunedSpriteDefsResult);
     GG_CHECK(prunedSeqDefsResult, "Failed to prune sprite sequences");
 
     auto spriteSeqLoadResult =
@@ -287,7 +296,7 @@ LevelLoader::Load(
         std::move(*spriteSeqLoadResult),
         std::move(audioClipLoaders),
         std::move(fontLoaders),
-        std::move(spriteDefs));
+        std::move(*prunedSpriteDefsResult));
 }
 
 bool

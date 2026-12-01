@@ -92,6 +92,8 @@ public:
     bool IsRunning() const { return m_Stage == Stage::Running; }
 
 private:
+    static constexpr uint32_t kNumLevels = 5;
+
     static constexpr size_t kMaxAmbientAudio = 1;
     static constexpr size_t kMaxCareTakers = 1;
     static constexpr size_t kMaxLostSouls = 16;

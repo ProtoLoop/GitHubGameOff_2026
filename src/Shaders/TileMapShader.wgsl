@@ -53,6 +53,7 @@ const cellUVs = array<vec2f, 6>(
 );
 
 const ambient : vec4f = vec4f(0.3, 0.3, 0.3, 1);
+//const ambient : vec4f = vec4f(255/255.0, 181/255.0, 120/255.0, 1);
 
 // lowbias32 hash function for generating pseudo-random numbers from a 32-bit integer input.
 fn hash(value: u32) -> u32

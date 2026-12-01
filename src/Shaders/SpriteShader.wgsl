@@ -50,6 +50,10 @@ const spriteVerts = array<vec2f, 6>(
 
 const shadowColor = vec4f(0,0,0, 0.5);
 
+const ambient : vec4f = vec4f(1, 1, 1, 1);
+//const ambient : vec4f = vec4f(0.3, 0.3, 0.3, 1);
+//const ambient : vec4f = vec4f(255/255.0, 181/255.0, 120/255.0, 1);
+
 @vertex
 fn vs_main(@builtin(vertex_index) vid : u32, @builtin(instance_index) spriteId: u32) -> VSOut
 {
@@ -135,7 +139,7 @@ fn fs_main_srgb(i : VSOut) -> @location(0) vec4<f32>
     }
     else
     {
-        p *= i.tint;
+        p *= i.tint * ambient;
     }
 
     //p = drawPivot(i, p);
@@ -155,7 +159,7 @@ fn fs_main_non_srgb(i : VSOut) -> @location(0) vec4<f32>
     }
     else
     {
-        p *= i.tint;
+        p *= i.tint * ambient;
     }
 
     //p = drawPivot(i, p);

@@ -18,8 +18,6 @@
 namespace
 {
 
-constexpr uint32_t kNumLevels = 2;
-
 constexpr const std::string_view kFontName_MainFont{ "Eater" };
 constexpr const std::string_view kFontName_ScoreFont{ "Henny_Penny" };
 
