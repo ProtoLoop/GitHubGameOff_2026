@@ -54,6 +54,7 @@ private:
     {
         Sprite::Instance Idle;
         Sprite::Instance Run;
+        Sprite::Instance FirePillar;
     };
 
     struct AudioClips

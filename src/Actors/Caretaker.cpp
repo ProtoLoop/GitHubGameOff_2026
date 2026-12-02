@@ -21,6 +21,7 @@ const Angle kIsoAngleOffset(0.125f);
 
 constexpr const std::string_view kSpriteName_Idle{ "Caretaker_Idle" };
 constexpr const std::string_view kSpriteName_Run{ "Caretaker_Run" };
+constexpr const std::string_view kSpriteName_FirePillar{ "fire_pillar" };
 
 constexpr const std::string_view kAudioClipName_LostSoulCollect{ "LostSoulCollect" };
 constexpr const std::string_view kAudioClipName_LostSoulDropoff{ "LostSoulDropoff" };
@@ -65,6 +66,11 @@ Caretaker::Create(Game& game)
         "Failed to create sprite anim instance for {}",
         kSpriteName_Run);
 
+    GG_TRY(firePillarSprite,
+        level.CreateSpriteInstance(kSpriteName_FirePillar),
+        "Failed to create sprite anim instance for {}",
+        kSpriteName_FirePillar);
+
     GG_TRY(clipLostSoulCollect,
         level.GetAudioClip(kAudioClipName_LostSoulCollect),
         "Failed to load audio clip: {}",
@@ -92,7 +98,9 @@ Caretaker::Create(Game& game)
         audioClips.Footsteps[i] = &clipFootstep;
     }
 
-    return Caretaker(Sprites{ .Idle = idleSprite, .Run = runSprite }, audioClips);
+    const Sprites sprites{ .Idle = idleSprite, .Run = runSprite, .FirePillar = firePillarSprite };
+
+    return Caretaker(sprites, audioClips);
 }
 
 Result<>
@@ -140,36 +148,50 @@ Caretaker::Tick(const float deltaTime, Game& game)
 
     MoveBy(m_Velocity * deltaTime);
 
-    const Sprite::Instance& desiredSprite = isMoving ? m_Sprites.Run : m_Sprites.Idle;
-
-    if(m_CurSprite.GetName() != desiredSprite.GetName())
+    if(game.GetMatchTimeRemaining() <= 0.0f && CarryingLostSoul())
     {
-        m_CurSprite = desiredSprite;
-        m_CurSprite.SetPhase(0);
-        m_CurSpritePeriod = isMoving ? kAnimPeriod_Run : kAnimPeriod_Idle;
-    }
-
-    const float phase0 = m_CurSprite.GetPhase();
-
-    m_CurSprite.SetPeriod(m_CurSpritePeriod);
-    m_CurSprite.SetAngle(GetRot());
-    m_CurSprite.Tick(deltaTime);
-
-    const float phase1 = m_CurSprite.GetPhase();
-
-    if(isMoving)
-    {
-        // Play a footstep sound if the animation phase crosses a contact point.
-        for(const float contact : { 0.25f, 0.75f })
+        if(m_CurSprite.GetName() != m_Sprites.FirePillar.GetName())
         {
-            const bool crossed = phase1 >= phase0
-                ? (phase0 < contact && contact <= phase1)
-                : (phase0 < contact || contact <= phase1); // Cycle wrapped from 1 to 0
+            m_CurSprite = m_Sprites.FirePillar;
+            m_CurSprite.SetPhase(0);
+            m_CurSprite.SetWrapMode(Sprite::Instance::WrapMode::Once);
+        }
 
-            if(crossed)
+        m_CurSprite.Tick(deltaTime);
+    }
+    else
+    {
+        const Sprite::Instance& desiredSprite = isMoving ? m_Sprites.Run : m_Sprites.Idle;
+
+        if(m_CurSprite.GetName() != desiredSprite.GetName())
+        {
+            m_CurSprite = desiredSprite;
+            m_CurSprite.SetPhase(0);
+            m_CurSpritePeriod = isMoving ? kAnimPeriod_Run : kAnimPeriod_Idle;
+        }
+
+        const float phase0 = m_CurSprite.GetPhase();
+
+        m_CurSprite.SetPeriod(m_CurSpritePeriod);
+        m_CurSprite.SetAngle(GetRot());
+        m_CurSprite.Tick(deltaTime);
+
+        const float phase1 = m_CurSprite.GetPhase();
+
+        if(isMoving)
+        {
+            // Play a footstep sound if the animation phase crosses a contact point.
+            for(const float contact : { 0.25f, 0.75f })
             {
-                PlayFootstepSound(game);
-                break;
+                const bool crossed = phase1 >= phase0
+                    ? (phase0 < contact && contact <= phase1)
+                    : (phase0 < contact || contact <= phase1); // Cycle wrapped from 1 to 0
+
+                if(crossed)
+                {
+                    PlayFootstepSound(game);
+                    break;
+                }
             }
         }
     }
